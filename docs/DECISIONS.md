@@ -79,3 +79,11 @@ self-contained or declared in `web_accessible_resources`, and Section 14 caps in
 **Decision:** Build `content.js` as a self-contained IIFE via Vite (`scripts/build.mjs`), lazy-load
 `avatar-loader.js` (Three.js + `@signbridge/avatar`) via `chrome.runtime.getURL`, and route API/WS calls
 through the background service worker + offscreen document (`chrome.tabCapture`).
+
+## ADR-0011 — Dual LiveKit token minting + built-in WebSocket room relay (Phase 3)
+**Context:** LiveKit is the default SFU (Section 6), but local dev without Docker shouldn't fail if a
+LiveKit server isn't running.
+**Decision:** `POST /v1/calls/rooms/{room_id}/token` mints standard LiveKit JWTs when
+`SIGNBRIDGE_LIVEKIT_*` is set, and falls back to a built-in FastAPI WebSocket room relay
+(`WS /v1/calls/{room_id}/ws`) + WebRTC signaling so two-browser calls work out of the box. LiveKit is
+available via `docker compose --profile livekit up`.

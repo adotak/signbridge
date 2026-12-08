@@ -18,3 +18,4 @@ as real capability.
 | S11 | `services/api/.../routes_phase1.py` (`_MEDIA_JOBS`) | Media job results stored in memory (fingerprints persisted in `media_cache`) | Phase 3 Redis + S3/MinIO job store |
 | S12 | `services/api/src/signbridge_api/ws.py` (`ws_transcribe_and_sign`) | Live audio WebSocket frames return an honest `degraded` notice (`stt_mode: "stub"`) while caption frames translate to `SignScript` in real time | Attach streaming `faster-whisper` / Silero VAD worker |
 | S13 | `apps/extension/src/shared/translate.ts` (`offlineTextToSignScript`) | Lightweight local fallback when API is unreachable or Private Mode is enabled | On-device quantized rule/ML gloss pack |
+| S14 | `apps/web/src/components/CallRoom.tsx` (Web Speech API + typed turn fallback) | Browser `SpeechRecognition` / typed speech turns used when LiveKit SFU + server-side Whisper tap aren't running | LiveKit SFU audio tap -> `services/stt` streaming Whisper |

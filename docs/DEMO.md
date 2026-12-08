@@ -40,3 +40,17 @@
    - Ads (`ad-showing`) pause the avatar automatically.
 4. On any generic `<video>` site: click the extension icon → **Activate on this tab** (optional host permission / activeTab).
 5. To test live tab-audio WebSocket mode: start the API (`./dev.ps1 api`), check the audio consent box in the popup, and click **Start live tab audio STT** (shows honest degraded notice in stub mode while translating any caption stream).
+
+---
+
+# Demo script — Phase 3 (Live Calls)
+
+1. Start API + Web (`./dev.ps1 local` or `make dev`).
+2. Browser A (Hearing): open http://localhost:3000/en/call → enter name `Imran`, role `Hearing participant`, check consent → **Join call**. Copy the **Room** code (e.g. `a1b2c3d4`).
+3. Browser B (Deaf): open http://localhost:3000/ur/call?room=a1b2c3d4 → enter name `Ayesha`, role `Deaf signer`, sign language `PSL`, check consent → **Join call**.
+4. Verify:
+   - Persistent **"Machine translation in use"** indicator is visible on both sides.
+   - In Browser A, type or speak via mic ("Are you coming to Peshawar tomorrow?") → Browser B shows color-coded caption beside Imran's tile and animates Ayesha's PSL avatar adjacent to the speaker tile (with `catchUp` keeping lag ≤ 2.5 s).
+   - In Browser B, send a signer reply ("Yes I am ready") → Browser A displays it in the transcript and speaks it via browser TTS.
+   - Toggle **Share speech/captions** off mid-call → server blocks further speech translation immediately.
+5. Run the 50-room load test: `.venv/Scripts/python.exe tests/load/ws_50_rooms.py` (or `k6 run tests/load/calls_load.js`).
