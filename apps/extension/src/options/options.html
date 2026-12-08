@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignBridge Extension Settings</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 24px auto;
+        padding: 0 16px;
+        background: #fbfaf6;
+        color: #111;
+        line-height: 1.6;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 16px;
+      }
+      input[type="text"],
+      input[type="number"],
+      select,
+      button {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 15px;
+        border-radius: 8px;
+        border: 2px solid #111;
+      }
+      button.primary {
+        background: #0b4f9c;
+        color: #fff;
+        border-color: #0b4f9c;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #fff;
+        color: #111;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SignBridge Extension Settings</h1>
+      <div class="field">
+        <label for="apiUrl"><strong>API URL</strong></label>
+        <input id="apiUrl" type="text" />
+      </div>
+      <div class="field">
+        <label for="signLanguage"><strong>Default sign language</strong></label>
+        <select id="signLanguage">
+          <option value="PSL">PSL (Pakistan Sign Language)</option>
+          <option value="ASL">ASL (American Sign Language)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="contrast"><strong>Caption contrast</strong></label>
+        <select id="contrast">
+          <option value="high">High contrast (yellow on black)</option>
+          <option value="standard">Standard</option>
+          <option value="inverted">Black on white</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fontSize"><strong>Caption font size (px)</strong></label>
+        <input id="fontSize" type="number" min="14" max="42" />
+      </div>
+      <div class="field">
+        <label><input id="highlightHands" type="checkbox" /> Highlight hands</label>
+      </div>
+      <div class="field">
+        <label
+          ><input id="privateMode" type="checkbox" /> Private mode (never stream audio/text to
+          API)</label
+        >
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <button id="save" class="primary" type="button">Save settings</button>
+        <button id="clearCache" class="secondary" type="button">Clear offline cache</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

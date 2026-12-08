@@ -1,0 +1,29 @@
+{
+  "name": "@signbridge/extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@signbridge/avatar": "workspace:*",
+    "@signbridge/sign-core": "workspace:*",
+    "three": "^0.171.0",
+    "webextension-polyfill": "^0.12.0"
+  },
+  "devDependencies": {
+    "@signbridge/config": "workspace:*",
+    "@types/chrome": "^0.0.287",
+    "@types/webextension-polyfill": "^0.12.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.0"
+  }
+}

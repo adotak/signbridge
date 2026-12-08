@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "SignBridge — Live Captions & Sign Avatar",
+  "version": "0.1.0",
+  "description": "Assistive sign-language avatar and accessible captions beside videos. Machine-generated output; not a certified interpreter.",
+  "permissions": ["activeTab", "tabCapture", "offscreen", "storage", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SignBridge"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://vimeo.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-avatar": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Toggle SignBridge avatar overlay"
+    },
+    "toggle-captions": {
+      "suggested_key": { "default": "Alt+C" },
+      "description": "Toggle SignBridge captions bar"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["avatar-loader.js", "chunks/*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

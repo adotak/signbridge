@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignBridge</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 14px;
+        width: 320px;
+        background: #fbfaf6;
+        color: #111;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      .row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      button,
+      select {
+        min-height: 44px;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 8px;
+        border: 2px solid #111;
+        padding: 6px 10px;
+      }
+      button.primary {
+        background: #0b4f9c;
+        color: #fff;
+        border-color: #0b4f9c;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #fff;
+        color: #111;
+        cursor: pointer;
+      }
+      .disclaimer {
+        font-size: 12px;
+        background: #fff4d6;
+        border-left: 6px solid #8a5a00;
+        padding: 8px;
+        border-radius: 6px;
+      }
+      .status {
+        font-size: 12px;
+        min-height: 18px;
+        color: #3d3d3d;
+      }
+      a {
+        color: #0b4f9c;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SignBridge</h1>
+      <div class="row">
+        <label for="lang"><strong>Sign language</strong></label>
+        <select id="lang">
+          <option value="PSL">PSL (Pakistan Sign Language)</option>
+          <option value="ASL">ASL (American Sign Language)</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="inject" class="primary" type="button">Activate on this tab</button>
+        <button id="toggle-avatar" class="secondary" type="button">Toggle avatar (Alt+S)</button>
+        <button id="toggle-captions" class="secondary" type="button">
+          Toggle captions (Alt+C)
+        </button>
+      </div>
+      <div class="row">
+        <label>
+          <input id="audio-consent" type="checkbox" />
+          I consent to capture tab audio for live captions
+        </label>
+        <button id="start-audio" class="secondary" type="button">Start live tab audio STT</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="disclaimer" role="note">
+        Sign output is machine-generated and may contain mistakes. For medical, legal or emergency
+        situations use a certified human interpreter.
+      </p>
+      <p><a href="./options.html" target="_blank">Extension settings</a></p>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
