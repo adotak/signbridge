@@ -9,7 +9,7 @@
       "lemma": "hello",
       "pos": "INTJ",
       "category": "greetings",
-      "synonyms": ["hi", "hey", "salam"],
+      "synonyms": ["hi", "hey", "salam", "assalam"],
       "definition": null,
       "status": "draft"
     },
@@ -19,7 +19,7 @@
       "lemma": "goodbye",
       "pos": "INTJ",
       "category": "greetings",
-      "synonyms": ["bye"],
+      "synonyms": ["bye", "farewell"],
       "definition": null,
       "status": "draft"
     },
@@ -39,7 +39,7 @@
       "lemma": "please",
       "pos": "INTJ",
       "category": "greetings",
-      "synonyms": [],
+      "synonyms": ["kindly"],
       "definition": null,
       "status": "draft"
     },
@@ -49,22 +49,72 @@
       "lemma": "sorry",
       "pos": "INTJ",
       "category": "greetings",
-      "synonyms": ["apologize"],
+      "synonyms": ["apologize", "apologies"],
       "definition": null,
       "status": "draft"
     },
     {
       "id": "psl_00006",
-      "gloss": "YES",
-      "lemma": "yes",
+      "gloss": "EXCUSE-ME",
+      "lemma": "excuse",
       "pos": "INTJ",
-      "category": "basics",
-      "synonyms": ["yeah"],
+      "category": "greetings",
+      "synonyms": ["pardon"],
       "definition": null,
       "status": "draft"
     },
     {
       "id": "psl_00007",
+      "gloss": "WELCOME",
+      "lemma": "welcome",
+      "pos": "INTJ",
+      "category": "greetings",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00008",
+      "gloss": "GOOD-MORNING",
+      "lemma": "good-morning",
+      "pos": "INTJ",
+      "category": "greetings",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00009",
+      "gloss": "GOOD-NIGHT",
+      "lemma": "good-night",
+      "pos": "INTJ",
+      "category": "greetings",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00010",
+      "gloss": "CONGRATULATIONS",
+      "lemma": "congratulate",
+      "pos": "INTJ",
+      "category": "greetings",
+      "synonyms": ["congrats"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00011",
+      "gloss": "YES",
+      "lemma": "yes",
+      "pos": "INTJ",
+      "category": "basics",
+      "synonyms": ["yeah", "yep", "ok", "okay"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00012",
       "gloss": "NO",
       "lemma": "no",
       "pos": "INTJ",
@@ -74,17 +124,317 @@
       "status": "draft"
     },
     {
-      "id": "psl_00008",
+      "id": "psl_00013",
       "gloss": "NOT",
       "lemma": "not",
       "pos": "PART",
       "category": "basics",
-      "synonyms": ["never"],
+      "synonyms": ["never", "none"],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00009",
+      "id": "psl_00014",
+      "gloss": "MAYBE",
+      "lemma": "maybe",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": ["perhaps", "possibly"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00015",
+      "gloss": "NAME",
+      "lemma": "name",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": ["called"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00016",
+      "gloss": "WORD",
+      "lemma": "word",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": ["term"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00017",
+      "gloss": "LANGUAGE",
+      "lemma": "language",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00018",
+      "gloss": "QUESTION",
+      "lemma": "question",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00019",
+      "gloss": "ANSWER",
+      "lemma": "answer",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": ["reply"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00020",
+      "gloss": "EXAMPLE",
+      "lemma": "example",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00021",
+      "gloss": "PROBLEM",
+      "lemma": "problem",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": ["issue"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00022",
+      "gloss": "IDEA",
+      "lemma": "idea",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00023",
+      "gloss": "THING",
+      "lemma": "thing",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": ["item", "object"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00024",
+      "gloss": "ALL",
+      "lemma": "all",
+      "pos": "DET",
+      "category": "basics",
+      "synonyms": ["every", "everyone", "everything"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00025",
+      "gloss": "SOME",
+      "lemma": "some",
+      "pos": "DET",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00026",
+      "gloss": "MORE",
+      "lemma": "more",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": ["extra"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00027",
+      "gloss": "AGAIN",
+      "lemma": "again",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": ["repeat"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00028",
+      "gloss": "ALSO",
+      "lemma": "also",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": ["too"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00029",
+      "gloss": "VERY",
+      "lemma": "very",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": ["really"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00030",
+      "gloss": "ONLY",
+      "lemma": "only",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": ["just"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00031",
+      "gloss": "BECAUSE",
+      "lemma": "because",
+      "pos": "CONJ",
+      "category": "basics",
+      "synonyms": ["since"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00032",
+      "gloss": "IF",
+      "lemma": "if",
+      "pos": "CONJ",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00033",
+      "gloss": "BUT",
+      "lemma": "but",
+      "pos": "CONJ",
+      "category": "basics",
+      "synonyms": ["however"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00034",
+      "gloss": "AND",
+      "lemma": "and",
+      "pos": "CONJ",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00035",
+      "gloss": "OR",
+      "lemma": "or",
+      "pos": "CONJ",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00036",
+      "gloss": "WITH",
+      "lemma": "with",
+      "pos": "ADP",
+      "category": "basics",
+      "synonyms": ["together"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00037",
+      "gloss": "WITHOUT",
+      "lemma": "without",
+      "pos": "ADP",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00038",
+      "gloss": "FOR",
+      "lemma": "for",
+      "pos": "ADP",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00039",
+      "gloss": "FROM",
+      "lemma": "from",
+      "pos": "ADP",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00040",
+      "gloss": "IN",
+      "lemma": "in",
+      "pos": "ADP",
+      "category": "basics",
+      "synonyms": ["inside"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00041",
+      "gloss": "ON",
+      "lemma": "on",
+      "pos": "ADP",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00042",
+      "gloss": "HERE",
+      "lemma": "here",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00043",
+      "gloss": "THERE",
+      "lemma": "there",
+      "pos": "ADV",
+      "category": "basics",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00044",
       "gloss": "ME",
       "lemma": "i",
       "pos": "PRON",
@@ -94,7 +444,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00010",
+      "id": "psl_00045",
       "gloss": "YOU",
       "lemma": "you",
       "pos": "PRON",
@@ -104,27 +454,47 @@
       "status": "draft"
     },
     {
-      "id": "psl_00011",
+      "id": "psl_00046",
       "gloss": "HE-SHE",
       "lemma": "he",
       "pos": "PRON",
       "category": "pronouns",
-      "synonyms": ["she", "him", "her", "it", "they", "them"],
+      "synonyms": ["she", "him", "her", "his", "hers", "it", "they", "them", "their"],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00012",
+      "id": "psl_00047",
       "gloss": "WE",
       "lemma": "we",
       "pos": "PRON",
       "category": "pronouns",
-      "synonyms": ["us", "our"],
+      "synonyms": ["us", "our", "ours"],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00013",
+      "id": "psl_00048",
+      "gloss": "THIS",
+      "lemma": "this",
+      "pos": "PRON",
+      "category": "pronouns",
+      "synonyms": ["these"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00049",
+      "gloss": "THAT",
+      "lemma": "that",
+      "pos": "PRON",
+      "category": "pronouns",
+      "synonyms": ["those"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00050",
       "gloss": "MOTHER",
       "lemma": "mother",
       "pos": "NOUN",
@@ -134,7 +504,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00014",
+      "id": "psl_00051",
       "gloss": "FATHER",
       "lemma": "father",
       "pos": "NOUN",
@@ -144,7 +514,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00015",
+      "id": "psl_00052",
       "gloss": "BROTHER",
       "lemma": "brother",
       "pos": "NOUN",
@@ -154,7 +524,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00016",
+      "id": "psl_00053",
       "gloss": "SISTER",
       "lemma": "sister",
       "pos": "NOUN",
@@ -164,7 +534,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00017",
+      "id": "psl_00054",
       "gloss": "FAMILY",
       "lemma": "family",
       "pos": "NOUN",
@@ -174,9 +544,39 @@
       "status": "draft"
     },
     {
-      "id": "psl_00018",
+      "id": "psl_00055",
       "gloss": "FRIEND",
       "lemma": "friend",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["buddy"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00056",
+      "gloss": "CHILD",
+      "lemma": "child",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["kid", "children"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00057",
+      "gloss": "BABY",
+      "lemma": "baby",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["infant"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00058",
+      "gloss": "SON",
+      "lemma": "son",
       "pos": "NOUN",
       "category": "family",
       "synonyms": [],
@@ -184,27 +584,127 @@
       "status": "draft"
     },
     {
-      "id": "psl_00019",
-      "gloss": "TEACHER",
-      "lemma": "teacher",
+      "id": "psl_00059",
+      "gloss": "DAUGHTER",
+      "lemma": "daughter",
       "pos": "NOUN",
-      "category": "school",
+      "category": "family",
       "synonyms": [],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00020",
-      "gloss": "STUDENT",
-      "lemma": "student",
+      "id": "psl_00060",
+      "gloss": "HUSBAND",
+      "lemma": "husband",
       "pos": "NOUN",
-      "category": "school",
-      "synonyms": ["pupil"],
+      "category": "family",
+      "synonyms": [],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00021",
+      "id": "psl_00061",
+      "gloss": "WIFE",
+      "lemma": "wife",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00062",
+      "gloss": "GRANDMOTHER",
+      "lemma": "grandmother",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["grandma"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00063",
+      "gloss": "GRANDFATHER",
+      "lemma": "grandfather",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["grandpa"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00064",
+      "gloss": "PERSON",
+      "lemma": "person",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["people", "human"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00065",
+      "gloss": "MAN",
+      "lemma": "man",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["men"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00066",
+      "gloss": "WOMAN",
+      "lemma": "woman",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": ["women"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00067",
+      "gloss": "BOY",
+      "lemma": "boy",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00068",
+      "gloss": "GIRL",
+      "lemma": "girl",
+      "pos": "NOUN",
+      "category": "family",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00069",
+      "gloss": "TEACHER",
+      "lemma": "teacher",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["professor", "instructor"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00070",
+      "gloss": "STUDENT",
+      "lemma": "student",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["pupil", "learner"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00071",
       "gloss": "SCHOOL",
       "lemma": "school",
       "pos": "NOUN",
@@ -214,17 +714,27 @@
       "status": "draft"
     },
     {
-      "id": "psl_00022",
-      "gloss": "CLASS",
-      "lemma": "class",
+      "id": "psl_00072",
+      "gloss": "UNIVERSITY",
+      "lemma": "university",
       "pos": "NOUN",
       "category": "school",
-      "synonyms": ["lecture", "lesson"],
+      "synonyms": ["college"],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00023",
+      "id": "psl_00073",
+      "gloss": "CLASS",
+      "lemma": "class",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["lecture", "lesson", "course"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00074",
       "gloss": "BOOK",
       "lemma": "book",
       "pos": "NOUN",
@@ -234,7 +744,87 @@
       "status": "draft"
     },
     {
-      "id": "psl_00024",
+      "id": "psl_00075",
+      "gloss": "PAPER",
+      "lemma": "paper",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["page"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00076",
+      "gloss": "PEN",
+      "lemma": "pen",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["pencil"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00077",
+      "gloss": "TEST",
+      "lemma": "test",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["exam", "quiz"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00078",
+      "gloss": "HOMEWORK",
+      "lemma": "homework",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["assignment"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00079",
+      "gloss": "SCIENCE",
+      "lemma": "science",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00080",
+      "gloss": "MATH",
+      "lemma": "math",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["mathematics"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00081",
+      "gloss": "HISTORY",
+      "lemma": "history",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00082",
+      "gloss": "COMPUTER",
+      "lemma": "computer",
+      "pos": "NOUN",
+      "category": "school",
+      "synonyms": ["laptop"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00083",
       "gloss": "LEARN",
       "lemma": "learn",
       "pos": "VERB",
@@ -244,7 +834,27 @@
       "status": "draft"
     },
     {
-      "id": "psl_00025",
+      "id": "psl_00084",
+      "gloss": "TEACH",
+      "lemma": "teach",
+      "pos": "VERB",
+      "category": "school",
+      "synonyms": ["explain"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00085",
+      "gloss": "PRACTICE",
+      "lemma": "practice",
+      "pos": "VERB",
+      "category": "school",
+      "synonyms": ["train"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00086",
       "gloss": "TODAY",
       "lemma": "today",
       "pos": "ADV",
@@ -254,7 +864,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00026",
+      "id": "psl_00087",
       "gloss": "TOMORROW",
       "lemma": "tomorrow",
       "pos": "ADV",
@@ -264,7 +874,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00027",
+      "id": "psl_00088",
       "gloss": "YESTERDAY",
       "lemma": "yesterday",
       "pos": "ADV",
@@ -274,9 +884,29 @@
       "status": "draft"
     },
     {
-      "id": "psl_00028",
+      "id": "psl_00089",
       "gloss": "NOW",
       "lemma": "now",
+      "pos": "ADV",
+      "category": "time",
+      "synonyms": ["currently"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00090",
+      "gloss": "LATER",
+      "lemma": "later",
+      "pos": "ADV",
+      "category": "time",
+      "synonyms": ["afterward"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00091",
+      "gloss": "SOON",
+      "lemma": "soon",
       "pos": "ADV",
       "category": "time",
       "synonyms": [],
@@ -284,9 +914,49 @@
       "status": "draft"
     },
     {
-      "id": "psl_00029",
-      "gloss": "TIME",
-      "lemma": "time",
+      "id": "psl_00092",
+      "gloss": "BEFORE",
+      "lemma": "before",
+      "pos": "ADV",
+      "category": "time",
+      "synonyms": ["earlier"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00093",
+      "gloss": "AFTER",
+      "lemma": "after",
+      "pos": "ADV",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00094",
+      "gloss": "ALWAYS",
+      "lemma": "always",
+      "pos": "ADV",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00095",
+      "gloss": "SOMETIMES",
+      "lemma": "sometimes",
+      "pos": "ADV",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00096",
+      "gloss": "MORNING",
+      "lemma": "morning",
       "pos": "NOUN",
       "category": "time",
       "synonyms": [],
@@ -294,7 +964,67 @@
       "status": "draft"
     },
     {
-      "id": "psl_00030",
+      "id": "psl_00097",
+      "gloss": "AFTERNOON",
+      "lemma": "afternoon",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00098",
+      "gloss": "EVENING",
+      "lemma": "evening",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00099",
+      "gloss": "NIGHT",
+      "lemma": "night",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00100",
+      "gloss": "TIME",
+      "lemma": "time",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": ["clock"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00101",
+      "gloss": "MINUTE",
+      "lemma": "minute",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00102",
+      "gloss": "HOUR",
+      "lemma": "hour",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00103",
       "gloss": "DAY",
       "lemma": "day",
       "pos": "NOUN",
@@ -304,7 +1034,37 @@
       "status": "draft"
     },
     {
-      "id": "psl_00031",
+      "id": "psl_00104",
+      "gloss": "WEEK",
+      "lemma": "week",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00105",
+      "gloss": "MONTH",
+      "lemma": "month",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00106",
+      "gloss": "YEAR",
+      "lemma": "year",
+      "pos": "NOUN",
+      "category": "time",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00107",
       "gloss": "GO",
       "lemma": "go",
       "pos": "VERB",
@@ -314,7 +1074,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00032",
+      "id": "psl_00108",
       "gloss": "COME",
       "lemma": "come",
       "pos": "VERB",
@@ -324,17 +1084,97 @@
       "status": "draft"
     },
     {
-      "id": "psl_00033",
-      "gloss": "EAT",
-      "lemma": "eat",
+      "id": "psl_00109",
+      "gloss": "WALK",
+      "lemma": "walk",
       "pos": "VERB",
       "category": "verbs",
-      "synonyms": ["food"],
+      "synonyms": [],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00034",
+      "id": "psl_00110",
+      "gloss": "RUN",
+      "lemma": "run",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00111",
+      "gloss": "SIT",
+      "lemma": "sit",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00112",
+      "gloss": "STAND",
+      "lemma": "stand",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00113",
+      "gloss": "STOP",
+      "lemma": "stop",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["halt"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00114",
+      "gloss": "WAIT",
+      "lemma": "wait",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["pause"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00115",
+      "gloss": "START",
+      "lemma": "start",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["begin"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00116",
+      "gloss": "FINISH",
+      "lemma": "finish",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["end", "done", "complete"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00117",
+      "gloss": "EAT",
+      "lemma": "eat",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["food", "meal"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00118",
       "gloss": "DRINK",
       "lemma": "drink",
       "pos": "VERB",
@@ -344,7 +1184,27 @@
       "status": "draft"
     },
     {
-      "id": "psl_00035",
+      "id": "psl_00119",
+      "gloss": "SLEEP",
+      "lemma": "sleep",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["rest"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00120",
+      "gloss": "WAKE-UP",
+      "lemma": "wake",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00121",
       "gloss": "WANT",
       "lemma": "want",
       "pos": "VERB",
@@ -354,17 +1214,17 @@
       "status": "draft"
     },
     {
-      "id": "psl_00036",
+      "id": "psl_00122",
       "gloss": "NEED",
       "lemma": "need",
       "pos": "VERB",
       "category": "verbs",
-      "synonyms": ["must"],
+      "synonyms": ["must", "require"],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00037",
+      "id": "psl_00123",
       "gloss": "HAVE",
       "lemma": "have",
       "pos": "VERB",
@@ -374,7 +1234,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00038",
+      "id": "psl_00124",
       "gloss": "LIKE",
       "lemma": "like",
       "pos": "VERB",
@@ -384,7 +1244,17 @@
       "status": "draft"
     },
     {
-      "id": "psl_00039",
+      "id": "psl_00125",
+      "gloss": "LOVE",
+      "lemma": "love",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00126",
       "gloss": "KNOW",
       "lemma": "know",
       "pos": "VERB",
@@ -394,9 +1264,19 @@
       "status": "draft"
     },
     {
-      "id": "psl_00040",
-      "gloss": "UNDERSTAND",
-      "lemma": "understand",
+      "id": "psl_00127",
+      "gloss": "THINK",
+      "lemma": "think",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["believe"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00128",
+      "gloss": "REMEMBER",
+      "lemma": "remember",
       "pos": "VERB",
       "category": "verbs",
       "synonyms": [],
@@ -404,17 +1284,97 @@
       "status": "draft"
     },
     {
-      "id": "psl_00041",
-      "gloss": "HELP",
-      "lemma": "help",
+      "id": "psl_00129",
+      "gloss": "FORGET",
+      "lemma": "forget",
       "pos": "VERB",
       "category": "verbs",
-      "synonyms": ["assist"],
+      "synonyms": [],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00042",
+      "id": "psl_00130",
+      "gloss": "UNDERSTAND",
+      "lemma": "understand",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["comprehend"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00131",
+      "gloss": "SEE",
+      "lemma": "see",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["look", "watch"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00132",
+      "gloss": "HEAR",
+      "lemma": "hear",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["listen"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00133",
+      "gloss": "SPEAK",
+      "lemma": "speak",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["talk", "say", "tell"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00134",
+      "gloss": "ASK",
+      "lemma": "ask",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00135",
+      "gloss": "READ",
+      "lemma": "read",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00136",
+      "gloss": "WRITE",
+      "lemma": "write",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["type"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00137",
+      "gloss": "HELP",
+      "lemma": "help",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["assist", "support"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00138",
       "gloss": "WORK",
       "lemma": "work",
       "pos": "VERB",
@@ -424,7 +1384,187 @@
       "status": "draft"
     },
     {
-      "id": "psl_00043",
+      "id": "psl_00139",
+      "gloss": "PLAY",
+      "lemma": "play",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00140",
+      "gloss": "MAKE",
+      "lemma": "make",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["build", "create"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00141",
+      "gloss": "USE",
+      "lemma": "use",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00142",
+      "gloss": "GIVE",
+      "lemma": "give",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["offer"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00143",
+      "gloss": "TAKE",
+      "lemma": "take",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["get"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00144",
+      "gloss": "BUY",
+      "lemma": "buy",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["purchase"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00145",
+      "gloss": "PAY",
+      "lemma": "pay",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00146",
+      "gloss": "OPEN",
+      "lemma": "open",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00147",
+      "gloss": "CLOSE",
+      "lemma": "close",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["shut"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00148",
+      "gloss": "CALL",
+      "lemma": "call",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00149",
+      "gloss": "SEND",
+      "lemma": "send",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00150",
+      "gloss": "MEET",
+      "lemma": "meet",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00151",
+      "gloss": "TRY",
+      "lemma": "try",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["attempt"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00152",
+      "gloss": "CHECK",
+      "lemma": "check",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["verify"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00153",
+      "gloss": "SHOW",
+      "lemma": "show",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["display"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00154",
+      "gloss": "FIND",
+      "lemma": "find",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["search"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00155",
+      "gloss": "CAN",
+      "lemma": "can",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["able"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00156",
+      "gloss": "WILL",
+      "lemma": "will",
+      "pos": "VERB",
+      "category": "verbs",
+      "synonyms": ["future"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00157",
       "gloss": "WHAT",
       "lemma": "what",
       "pos": "PRON",
@@ -434,7 +1574,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00044",
+      "id": "psl_00158",
       "gloss": "WHERE",
       "lemma": "where",
       "pos": "ADV",
@@ -444,7 +1584,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00045",
+      "id": "psl_00159",
       "gloss": "WHO",
       "lemma": "who",
       "pos": "PRON",
@@ -454,7 +1594,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00046",
+      "id": "psl_00160",
       "gloss": "WHEN",
       "lemma": "when",
       "pos": "ADV",
@@ -464,7 +1604,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00047",
+      "id": "psl_00161",
       "gloss": "WHY",
       "lemma": "why",
       "pos": "ADV",
@@ -474,7 +1614,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00048",
+      "id": "psl_00162",
       "gloss": "HOW",
       "lemma": "how",
       "pos": "ADV",
@@ -484,7 +1624,27 @@
       "status": "draft"
     },
     {
-      "id": "psl_00049",
+      "id": "psl_00163",
+      "gloss": "WHICH",
+      "lemma": "which",
+      "pos": "DET",
+      "category": "questions",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00164",
+      "gloss": "HOW-MUCH",
+      "lemma": "cost",
+      "pos": "NOUN",
+      "category": "questions",
+      "synonyms": ["price"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00165",
       "gloss": "HOME",
       "lemma": "home",
       "pos": "NOUN",
@@ -494,7 +1654,17 @@
       "status": "draft"
     },
     {
-      "id": "psl_00050",
+      "id": "psl_00166",
+      "gloss": "ROOM",
+      "lemma": "room",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00167",
       "gloss": "HOSPITAL",
       "lemma": "hospital",
       "pos": "NOUN",
@@ -504,7 +1674,147 @@
       "status": "draft"
     },
     {
-      "id": "psl_00051",
+      "id": "psl_00168",
+      "gloss": "PHARMACY",
+      "lemma": "pharmacy",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00169",
+      "gloss": "OFFICE",
+      "lemma": "office",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00170",
+      "gloss": "SHOP",
+      "lemma": "shop",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": ["store", "market"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00171",
+      "gloss": "BANK",
+      "lemma": "bank",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00172",
+      "gloss": "CITY",
+      "lemma": "city",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": ["town"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00173",
+      "gloss": "COUNTRY",
+      "lemma": "country",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": ["nation"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00174",
+      "gloss": "PAKISTAN",
+      "lemma": "pakistan",
+      "pos": "PROPN",
+      "category": "places",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00175",
+      "gloss": "ROAD",
+      "lemma": "road",
+      "pos": "NOUN",
+      "category": "places",
+      "synonyms": ["street"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00176",
+      "gloss": "WATER",
+      "lemma": "water",
+      "pos": "NOUN",
+      "category": "food",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00177",
+      "gloss": "TEA",
+      "lemma": "tea",
+      "pos": "NOUN",
+      "category": "food",
+      "synonyms": ["chai"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00178",
+      "gloss": "BREAD",
+      "lemma": "bread",
+      "pos": "NOUN",
+      "category": "food",
+      "synonyms": ["roti"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00179",
+      "gloss": "RICE",
+      "lemma": "rice",
+      "pos": "NOUN",
+      "category": "food",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00180",
+      "gloss": "MILK",
+      "lemma": "milk",
+      "pos": "NOUN",
+      "category": "food",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00181",
+      "gloss": "FRUIT",
+      "lemma": "fruit",
+      "pos": "NOUN",
+      "category": "food",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00182",
       "gloss": "DEAF",
       "lemma": "deaf",
       "pos": "ADJ",
@@ -514,7 +1824,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00052",
+      "id": "psl_00183",
       "gloss": "HEARING",
       "lemma": "hearing",
       "pos": "ADJ",
@@ -524,7 +1834,7 @@
       "status": "draft"
     },
     {
-      "id": "psl_00053",
+      "id": "psl_00184",
       "gloss": "SIGN",
       "lemma": "sign",
       "pos": "VERB",
@@ -534,29 +1844,179 @@
       "status": "draft"
     },
     {
-      "id": "psl_00054",
-      "gloss": "NAME",
-      "lemma": "name",
+      "id": "psl_00185",
+      "gloss": "INTERPRETER",
+      "lemma": "interpreter",
       "pos": "NOUN",
-      "category": "basics",
+      "category": "community",
+      "synonyms": ["translator"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00186",
+      "gloss": "CAPTION",
+      "lemma": "caption",
+      "pos": "NOUN",
+      "category": "community",
+      "synonyms": ["subtitle", "captions"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00187",
+      "gloss": "AVATAR",
+      "lemma": "avatar",
+      "pos": "NOUN",
+      "category": "community",
       "synonyms": [],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00055",
+      "id": "psl_00188",
+      "gloss": "VIDEO",
+      "lemma": "video",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": ["clip"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00189",
+      "gloss": "CAMERA",
+      "lemma": "camera",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00190",
+      "gloss": "PHONE",
+      "lemma": "phone",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": ["mobile"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00191",
+      "gloss": "INTERNET",
+      "lemma": "internet",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": ["online"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00192",
+      "gloss": "MESSAGE",
+      "lemma": "message",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": ["text"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00193",
+      "gloss": "VOICE",
+      "lemma": "voice",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": ["speech", "audio"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00194",
+      "gloss": "SOUND",
+      "lemma": "sound",
+      "pos": "NOUN",
+      "category": "media",
+      "synonyms": ["noise"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00195",
       "gloss": "GOOD",
       "lemma": "good",
       "pos": "ADJ",
       "category": "descriptions",
-      "synonyms": ["fine", "great", "well"],
+      "synonyms": ["fine", "great", "well", "nice"],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00056",
+      "id": "psl_00196",
       "gloss": "BAD",
       "lemma": "bad",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["poor", "wrong"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00197",
+      "gloss": "RIGHT",
+      "lemma": "right",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["correct", "true"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00198",
+      "gloss": "BIG",
+      "lemma": "big",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["large"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00199",
+      "gloss": "SMALL",
+      "lemma": "small",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["little"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00200",
+      "gloss": "FAST",
+      "lemma": "fast",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["quick", "quickly"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00201",
+      "gloss": "SLOW",
+      "lemma": "slow",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["slowly"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00202",
+      "gloss": "NEW",
+      "lemma": "new",
       "pos": "ADJ",
       "category": "descriptions",
       "synonyms": [],
@@ -564,17 +2024,97 @@
       "status": "draft"
     },
     {
-      "id": "psl_00057",
-      "gloss": "HAPPY",
-      "lemma": "happy",
+      "id": "psl_00203",
+      "gloss": "OLD",
+      "lemma": "old",
       "pos": "ADJ",
-      "category": "feelings",
-      "synonyms": ["glad"],
+      "category": "descriptions",
+      "synonyms": [],
       "definition": null,
       "status": "draft"
     },
     {
-      "id": "psl_00058",
+      "id": "psl_00204",
+      "gloss": "EASY",
+      "lemma": "easy",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["simple"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00205",
+      "gloss": "HARD",
+      "lemma": "hard",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": ["difficult"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00206",
+      "gloss": "IMPORTANT",
+      "lemma": "important",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00207",
+      "gloss": "READY",
+      "lemma": "ready",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00208",
+      "gloss": "CLEAR",
+      "lemma": "clear",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00209",
+      "gloss": "FREE",
+      "lemma": "free",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00210",
+      "gloss": "SAFE",
+      "lemma": "safe",
+      "pos": "ADJ",
+      "category": "descriptions",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00211",
+      "gloss": "HAPPY",
+      "lemma": "happy",
+      "pos": "ADJ",
+      "category": "feelings",
+      "synonyms": ["glad", "joy"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00212",
       "gloss": "SAD",
       "lemma": "sad",
       "pos": "ADJ",
@@ -584,9 +2124,59 @@
       "status": "draft"
     },
     {
-      "id": "psl_00059",
+      "id": "psl_00213",
+      "gloss": "ANGRY",
+      "lemma": "angry",
+      "pos": "ADJ",
+      "category": "feelings",
+      "synonyms": ["mad"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00214",
+      "gloss": "TIRED",
+      "lemma": "tired",
+      "pos": "ADJ",
+      "category": "feelings",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00215",
+      "gloss": "AFRAID",
+      "lemma": "afraid",
+      "pos": "ADJ",
+      "category": "feelings",
+      "synonyms": ["scared"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00216",
+      "gloss": "SURPRISED",
+      "lemma": "surprised",
+      "pos": "ADJ",
+      "category": "feelings",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00217",
       "gloss": "EMERGENCY",
       "lemma": "emergency",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": ["urgent"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00218",
+      "gloss": "DOCTOR",
+      "lemma": "doctor",
       "pos": "NOUN",
       "category": "emergency",
       "synonyms": [],
@@ -594,11 +2184,101 @@
       "status": "draft"
     },
     {
-      "id": "psl_00060",
-      "gloss": "DOCTOR",
-      "lemma": "doctor",
+      "id": "psl_00219",
+      "gloss": "NURSE",
+      "lemma": "nurse",
       "pos": "NOUN",
       "category": "emergency",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00220",
+      "gloss": "AMBULANCE",
+      "lemma": "ambulance",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00221",
+      "gloss": "POLICE",
+      "lemma": "police",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00222",
+      "gloss": "MEDICINE",
+      "lemma": "medicine",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": ["drug"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00223",
+      "gloss": "PAIN",
+      "lemma": "pain",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": ["hurt", "ache", "headache"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00224",
+      "gloss": "SICK",
+      "lemma": "sick",
+      "pos": "ADJ",
+      "category": "emergency",
+      "synonyms": ["ill"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00225",
+      "gloss": "FIRE",
+      "lemma": "fire",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00226",
+      "gloss": "DANGER",
+      "lemma": "danger",
+      "pos": "NOUN",
+      "category": "emergency",
+      "synonyms": [],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00227",
+      "gloss": "MONEY",
+      "lemma": "money",
+      "pos": "NOUN",
+      "category": "basics",
+      "synonyms": ["cash"],
+      "definition": null,
+      "status": "draft"
+    },
+    {
+      "id": "psl_00228",
+      "gloss": "NUMBER",
+      "lemma": "number",
+      "pos": "NOUN",
+      "category": "basics",
       "synonyms": [],
       "definition": null,
       "status": "draft"

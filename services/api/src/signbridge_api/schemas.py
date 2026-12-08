@@ -8,7 +8,7 @@ from typing import Generic, Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .models import ConsentType
+from .models import ConsentType, ReviewTargetType
 
 
 class Health(BaseModel):
@@ -115,3 +115,61 @@ class ConsentOut(BaseModel):
     version: str
     granted_at: datetime
     revoked_at: datetime | None
+
+
+class TranslateRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    sign_language: str = Field(default="PSL", pattern=r"^[A-Z]{2,5}$")
+    source_lang: str = Field(default="en", max_length=16)
+    t_start: float | None = Field(default=None, ge=0.0)
+    t_end: float | None = Field(default=None, ge=0.0)
+    speaker_id: str | None = Field(default=None, max_length=40)
+
+
+class CaptionCueOut(BaseModel):
+    t_start: float
+    t_end: float
+    text: str
+    speaker: str | None = None
+
+
+class MediaProcessIn(BaseModel):
+    sign_language: str = Field(default="PSL", pattern=r"^[A-Z]{2,5}$")
+    source_lang: str = Field(default="en", max_length=16)
+    source_url: str | None = Field(default=None, max_length=1024)
+    captions_text: str | None = Field(default=None, max_length=500_000)
+    title: str | None = Field(default=None, max_length=200)
+
+
+class MediaJobOut(BaseModel):
+    job_id: str
+    status: Literal["ready", "needs_captions"]
+    fingerprint: str
+    sign_language: str
+    cues: list[CaptionCueOut]
+    sign_scripts: list[dict[str, object]]
+    notice: str | None = None
+
+
+class ReviewIn(BaseModel):
+    target_type: ReviewTargetType
+    target_id: str = Field(min_length=1, max_length=120)
+    rating_understandable: int = Field(ge=1, le=5)
+    rating_natural: int = Field(ge=1, le=5)
+    error_tag: (
+        Literal["handshape", "location", "movement", "nms", "timing", "wrong_gloss", "other"]
+        | None
+    ) = None
+    comment: str | None = Field(default=None, max_length=1000)
+
+
+class ReviewOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: uuid.UUID
+    target_type: ReviewTargetType
+    target_id: str
+    rating_understandable: int
+    rating_natural: int
+    error_tag: str | None
+    comment: str | None
+    created_at: datetime

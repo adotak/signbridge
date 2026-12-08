@@ -1,0 +1,204 @@
+# ASL (American Sign Language) baseline text -> gloss rules.
+# Data-driven so adding or refining a sign language is a data task (Section 4.4 / 7.3).
+# STATUS: draft — pending review by Deaf ASL signers.
+
+sign_language: ASL
+version: "0.1.0-draft"
+
+# Function words typically omitted in ASL glosses (unless carrying stress/negation).
+drop_words:
+  - a
+  - an
+  - the
+  - am
+  - is
+  - are
+  - was
+  - were
+  - be
+  - been
+  - being
+  - do
+  - does
+  - did
+  - to
+  - of
+  - that
+
+# Contractions expanded before analysis.
+contractions:
+  "don't": "do not"
+  "doesn't": "does not"
+  "didn't": "did not"
+  "can't": "cannot"
+  "cannot": "can not"
+  "won't": "will not"
+  "isn't": "is not"
+  "aren't": "are not"
+  "wasn't": "was not"
+  "weren't": "were not"
+  "i'm": "i am"
+  "you're": "you are"
+  "we're": "we are"
+  "they're": "they are"
+  "he's": "he is"
+  "she's": "she is"
+  "it's": "it is"
+  "i've": "i have"
+  "you've": "you have"
+  "we've": "we have"
+  "i'll": "i will"
+  "you'll": "you will"
+  "what's": "what is"
+  "where's": "where is"
+  "who's": "who is"
+  "let's": "let us"
+
+# Common irregular verb/noun lemmas.
+lemmas:
+  coming: come
+  going: go
+  went: go
+  eating: eat
+  ate: eat
+  drinking: drink
+  drank: drink
+  learning: learn
+  learned: learn
+  studying: learn
+  studied: learn
+  working: work
+  worked: work
+  helping: help
+  helped: help
+  signing: sign
+  signed: sign
+  speaking: speak
+  spoke: speak
+  talking: talk
+  talked: talk
+  listening: listen
+  reading: read
+  writing: write
+  wrote: write
+  walking: walk
+  running: run
+  ran: run
+  sleeping: sleep
+  slept: sleep
+  buying: buy
+  bought: buy
+  paying: pay
+  paid: pay
+  giving: give
+  gave: give
+  taking: take
+  took: take
+  seeing: see
+  saw: see
+  making: make
+  made: make
+  knowing: know
+  knew: know
+  understanding: understand
+  understood: understand
+  brothers: brother
+  sisters: sister
+  friends: friend
+  teachers: teacher
+  students: student
+  classes: class
+  books: book
+  days: day
+  hours: hour
+  minutes: minute
+  years: year
+  children: child
+  people: person
+  doctors: doctor
+  hospitals: hospital
+  schools: school
+  houses: house
+  names: name
+  questions: question
+  answers: answer
+  words: word
+  signs: sign
+  videos: video
+  phones: phone
+  numbers: number
+
+time_words:
+  - yesterday
+  - today
+  - tomorrow
+  - now
+  - later
+  - morning
+  - afternoon
+  - evening
+  - night
+  - always
+  - sometimes
+  - soon
+  - before
+  - after
+  - week
+  - month
+  - year
+
+wh_words:
+  - what
+  - where
+  - who
+  - when
+  - why
+  - how
+  - which
+
+negation_words:
+  - not
+  - never
+  - "no"
+  - none
+  - nothing
+
+yes_no_starters:
+  - are
+  - is
+  - am
+  - do
+  - does
+  - did
+  - can
+  - could
+  - will
+  - would
+  - have
+  - has
+  - should
+
+# Grammar ordering rules:
+# - time_first: move time expressions to the start of the clause
+# - wh_position: "final" (ASL puts WH-words at clause end)
+# - negation_position: "final" (place NOT at clause end or after verb)
+ordering:
+  time_first: true
+  wh_position: final
+  negation_position: final
+
+# Non-manual signals attached by sentence type.
+nms:
+  yes_no_question:
+    - { track: brows, action: raise, scope: all }
+    - { track: head, action: tilt_forward, scope: last }
+  wh_question:
+    - { track: brows, action: furrow, scope: all }
+    - { track: head, action: tilt_forward, scope: last }
+  negation:
+    - { track: head, action: shake, scope: negation_and_after }
+    - { track: brows, action: furrow, scope: negation_and_after }
+  conditional:
+    - { track: brows, action: raise, scope: first_half }
+  exclamation:
+    - { track: brows, action: raise, scope: all }

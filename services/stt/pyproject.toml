@@ -1,0 +1,17 @@
+[project]
+name = "signbridge-stt"
+version = "0.1.0"
+description = "SignBridge STT adapters (faster-whisper + stub)"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/signbridge_stt"]

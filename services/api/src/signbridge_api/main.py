@@ -17,6 +17,7 @@ from .config import Settings, get_settings
 from .db import Database
 from .errors import install_error_handlers
 from .routes import health_router, v1
+from .routes_phase1 import phase1
 
 logger = logging.getLogger("signbridge.api")
 
@@ -103,6 +104,7 @@ def create_app(settings: Settings | None = None, db: Database | None = None) -> 
     install_error_handlers(app)
     app.include_router(health_router)
     app.include_router(v1)
+    app.include_router(phase1)
     return app
 
 

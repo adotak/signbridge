@@ -221,6 +221,13 @@ class MediaCache(Base):
     last_used_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class ReviewTargetType(enum.StrEnum):
+    sign = "sign"
+    clip = "clip"
+    translation = "translation"
+    recognition = "recognition"
+
+
 class AuditLog(Base):
     __tablename__ = "audit_log"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -230,3 +237,20 @@ class AuditLog(Base):
     entity_id: Mapped[str | None] = mapped_column(String(64))
     meta: Mapped[dict[str, Any]] = mapped_column(JSONType, default=dict)
     ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Review(Base):
+    __tablename__ = "reviews"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    reviewer_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    target_type: Mapped[ReviewTargetType] = mapped_column(
+        _enum(ReviewTargetType, "review_target_type")
+    )
+    target_id: Mapped[str] = mapped_column(String(120))
+    rating_understandable: Mapped[int] = mapped_column(Integer)
+    rating_natural: Mapped[int] = mapped_column(Integer)
+    error_tag: Mapped[str | None] = mapped_column(String(40))
+    comment: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
