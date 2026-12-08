@@ -1,0 +1,38 @@
+# deps
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# build
+dist/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# data / models (DVC-managed, never commit raw media)
+ml/datasets/raw/
+*.onnx
+*.tflite
+*.mp4
+*.webm
+
+# os / editor
+*.db
+*.sqlite
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

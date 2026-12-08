@@ -1,0 +1,56 @@
+[project]
+name = "signbridge-workspace"
+version = "0.1.0"
+description = "SignBridge Python workspace (services + ml)"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["services/nlp", "services/api"]
+
+[tool.uv.sources]
+signbridge-nlp = { workspace = true }
+signbridge-api = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "signbridge-nlp",
+  "signbridge-api",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "httpx>=0.28",
+  "jsonschema>=4.23",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "datamodel-code-generator>=0.26",
+  "types-PyYAML>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["**/generated/**", "**/alembic/versions/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF"]
+ignore = ["S101", "B008", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "N802"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/versions/", "generated/"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["services/nlp/tests", "services/api/tests"]
+addopts = "-q"
