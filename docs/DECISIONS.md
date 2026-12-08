@@ -87,3 +87,11 @@ LiveKit server isn't running.
 `SIGNBRIDGE_LIVEKIT_*` is set, and falls back to a built-in FastAPI WebSocket room relay
 (`WS /v1/calls/{room_id}/ws`) + WebRTC signaling so two-browser calls work out of the box. LiveKit is
 available via `docker compose --profile livekit up`.
+
+## ADR-0012 — Landmark-only recognition + honest synthetic benchmark (Phase 4)
+**Context:** Real Deaf-signer video datasets require ethical consent and partner collection (Section 8.2),
+which has not been completed yet.
+**Decision:** Build the full normalized-landmark pipeline (`services/recognition`), consent-gated
+`recognition_events` storage (`0003_recognition_events`), cached TTS adapter (`services/tts`), and
+browser MediaPipe + Counter Mode UI (`apps/web`), while labeling the `ml/artifacts/*.npz` model card
+and `EVAL.md` explicitly as a synthetic signer-independent benchmark until human video data is collected.

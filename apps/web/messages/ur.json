@@ -9,7 +9,8 @@
       "home": "ہوم",
       "helloAvatar": "ہیلو اوتار",
       "watch": "ویڈیو دیکھیں",
-      "call": "براہِ راست کال"
+      "call": "براہِ راست کال",
+      "counter": "کاؤنٹر موڈ"
     }
   },
   "home": {
@@ -154,5 +155,42 @@
     "transcriptTitle": "کال کی تحریری نقل",
     "noTurnsYet": "ابھی کوئی گفتگو نہیں ہوئی۔",
     "joinedAnnouncement": "کال روم میں شامل ہو گئے۔"
+  },
+  "counter": {
+    "title": "کاؤنٹر موڈ (آمنے سامنے دو طرفہ گفتگو)",
+    "intro": "آمنے سامنے بات چیت کے لیے دو حصوں والی اسکرین: اشارے متن اور آواز بنتے ہیں، اور بول چال اشاروں اور کیپشن میں۔",
+    "signLanguage": "اشاروں کی زبان",
+    "outputLanguage": "متن / آواز کی زبان",
+    "signerPaneTitle": "اشارہ کار ← متن اور آواز",
+    "landmarksLive": "لینڈ مارکس فعال (آلے پر)",
+    "cameraLive": "کیمرہ فعال",
+    "cameraConsentLabel": "میں آلے پر لینڈ مارکس نکالنے کی اجازت دیتا/دیتی ہوں",
+    "cameraConsentDesc": "خام ویڈیو آپ کے آلے سے باہر نہیں جاتی؛ صرف ہاتھ کے نقاط پروسیس ہوتے ہیں۔",
+    "cameraConsentRequired": "پہلے کیمرے کی اجازت دیں۔",
+    "cameraPlaceholder": "کیمرہ بند ہے۔ اجازت دے کر کیمرہ چلائیں یا نیچے نمونہ اشارے آزمائیں۔",
+    "cameraUnavailable": "کیمرہ دستیاب نہیں — نیچے نمونہ بٹن استعمال کریں۔",
+    "startCamera": "کیمرہ چلائیں",
+    "stopCamera": "کیمرہ بند کریں",
+    "clearSentence": "صاف کریں",
+    "simulateSignsLabel": "نمونہ لینڈ مارکس کے ساتھ آزمائیں:",
+    "glossLabel": "اشارے",
+    "waitingForSigns": "اشاروں کا انتظار…",
+    "recognizedAnnouncement": "اشارہ شناخت ہوا: {gloss}۔",
+    "speakAuto": "خودکار آواز",
+    "speakNow": "بولیں",
+    "ttsRate": "آواز کی رفتار",
+    "ttsPitch": "آواز کا سر",
+    "thatsWrong": "یہ غلط ہے",
+    "correctionConsentLabel": "میں شناخت بہتر بنانے کے لیے یہ اصلاح محفوظ کرنے کی اجازت دیتا/دیتی ہوں",
+    "correctionPlaceholder": "صحیح اشارہ لکھیں…",
+    "submitCorrection": "اصلاح محفوظ کریں",
+    "correctionDenied": "اصلاح محفوظ نہیں ہوئی: اجازت ضروری ہے۔",
+    "correctionSaved": "اصلاح اجازت کے ساتھ محفوظ ہو گئی۔ شکریہ!",
+    "apiOffline": "اے پی آئی دستیاب نہیں — مقامی متبادل استعمال ہو رہا ہے۔",
+    "hearingPaneTitle": "سننے والا ← اشارہ کار اوتار اور کیپشن",
+    "hearingAvatarAria": "{lang} کاؤنٹر اوتار، اشارہ: {gloss}",
+    "hearingCaptionPlaceholder": "سننے والے کا پیغام یہاں نظر آئے گا…",
+    "hearingInputPlaceholder": "اشارہ کار کے لیے جواب لکھیں…",
+    "sendToSigner": "اشارے دکھائیں"
   }
 }

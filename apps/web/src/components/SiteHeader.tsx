@@ -59,6 +59,15 @@ export function SiteHeader() {
                 {t("nav.call")}
               </Link>
             </li>
+            <li>
+              <Link
+                href="/counter"
+                className="underline-offset-4 hover:underline"
+                aria-current={pathname === "/counter" ? "page" : undefined}
+              >
+                {t("nav.counter")}
+              </Link>
+            </li>
           </ul>
         </nav>
         <label className="flex items-center gap-2">

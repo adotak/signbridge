@@ -9,7 +9,8 @@
       "home": "کور",
       "helloAvatar": "سلام اوتار",
       "watch": "ویډیو وګورئ",
-      "call": "ژوندۍ اړیکه"
+      "call": "ژوندۍ اړیکه",
+      "counter": "کاونټر حالت"
     }
   },
   "home": {
@@ -154,5 +155,42 @@
     "transcriptTitle": "د اړیکې لیکلی متن",
     "noTurnsYet": "تر اوسه خبرې نشته.",
     "joinedAnnouncement": "د اړیکې خونې سره یوځای شو."
+  },
+  "counter": {
+    "title": "کاونټر حالت (مخامخ دوه اړخیزه خبرې)",
+    "intro": "د مخامخ خبرو اترو وسیله: اشارې متن او غږ ته اوړي؛ خبرې اشارو او سرلیکونو ته.",
+    "signLanguage": "د اشارو ژبه",
+    "outputLanguage": "د متن / غږ ژبه",
+    "signerPaneTitle": "اشاره کوونکی ← متن او غږ",
+    "landmarksLive": "نښې فعالې دي (په وسیله کې)",
+    "cameraLive": "کمره فعاله ده",
+    "cameraConsentLabel": "زه په وسیله کې د لاس نښو اخیستلو اجازه ورکوم",
+    "cameraConsentDesc": "اصلي ویډیو له وسیلې نه وځي؛ یوازې د لاس نښې پروسس کېږي.",
+    "cameraConsentRequired": "مهرباني وکړئ لومړی د کمرې اجازه ورکړئ.",
+    "cameraPlaceholder": "کمره بنده ده. اجازه ورکړئ یا لاندې نمونه اشارې وازمایئ.",
+    "cameraUnavailable": "کمره نشته — لاندې نمونه تڼۍ وکاروئ.",
+    "startCamera": "کمره پیل کړئ",
+    "stopCamera": "کمره بنده کړئ",
+    "clearSentence": "پاکول",
+    "simulateSignsLabel": "د نمونې نښو سره ازموینه:",
+    "glossLabel": "اشارې",
+    "waitingForSigns": "د اشارو په تمه…",
+    "recognizedAnnouncement": "اشاره وپېژندل شوه: {gloss}.",
+    "speakAuto": "په اتومات ډول غږ",
+    "speakNow": "وغږېږه",
+    "ttsRate": "د غږ سرعت",
+    "ttsPitch": "د غږ لوړوالی",
+    "thatsWrong": "دا ناسمه ده",
+    "correctionConsentLabel": "زه د پېژندنې د ښه والي لپاره د دې سمون خوندي کولو اجازه ورکوم",
+    "correctionPlaceholder": "سمه اشاره ولیکئ…",
+    "submitCorrection": "سمون خوندي کړئ",
+    "correctionDenied": "سمون خوندي نه شو: اجازه اړینه ده.",
+    "correctionSaved": "سمون له اجازې سره خوندي شو. مننه!",
+    "apiOffline": "API نه رسېږي — سیمه‌ییز بدیل کارول کېږي.",
+    "hearingPaneTitle": "اورېدونکی ← اشارې اوتار او سرلیکونه",
+    "hearingAvatarAria": "{lang} کاونټر اوتار، نښه: {gloss}",
+    "hearingCaptionPlaceholder": "د اورېدونکي پیغام دلته ښکاري…",
+    "hearingInputPlaceholder": "د اشاره کوونکي لپاره ځواب ولیکئ…",
+    "sendToSigner": "اشاره وښایاست"
   }
 }

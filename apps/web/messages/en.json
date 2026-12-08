@@ -9,7 +9,8 @@
       "home": "Home",
       "helloAvatar": "Hello avatar",
       "watch": "Watch video",
-      "call": "Live call"
+      "call": "Live call",
+      "counter": "Counter mode"
     }
   },
   "home": {
@@ -154,5 +155,42 @@
     "transcriptTitle": "Live call transcript",
     "noTurnsYet": "No utterances yet.",
     "joinedAnnouncement": "Joined the call room."
+  },
+  "counter": {
+    "title": "Counter mode (face-to-face two-way)",
+    "intro": "Split-screen conversation tool: signer's camera/landmarks become text and speech; hearing person's speech becomes signs and captions.",
+    "signLanguage": "Sign language",
+    "outputLanguage": "Text / speech language",
+    "signerPaneTitle": "Signer → Text & Speech",
+    "landmarksLive": "Landmarks live (on-device)",
+    "cameraLive": "Camera active",
+    "cameraConsentLabel": "I consent to on-device landmark extraction",
+    "cameraConsentDesc": "Raw webcam video never leaves your device; only normalized 3D hand landmarks are processed.",
+    "cameraConsentRequired": "Please grant camera landmark consent first.",
+    "cameraPlaceholder": "Camera off. Enable consent and start camera, or use the sample sign buttons below.",
+    "cameraUnavailable": "Camera is unavailable here — use the sample sign buttons below to test.",
+    "startCamera": "Start camera",
+    "stopCamera": "Stop camera",
+    "clearSentence": "Clear",
+    "simulateSignsLabel": "Test with sample landmark frames:",
+    "glossLabel": "Glosses",
+    "waitingForSigns": "Waiting for signs…",
+    "recognizedAnnouncement": "Recognized sign {gloss}.",
+    "speakAuto": "Speak automatically",
+    "speakNow": "Speak",
+    "ttsRate": "Speech rate",
+    "ttsPitch": "Speech pitch",
+    "thatsWrong": "That's wrong",
+    "correctionConsentLabel": "I consent to save this correction to improve sign recognition",
+    "correctionPlaceholder": "Type the intended sign gloss…",
+    "submitCorrection": "Save correction",
+    "correctionDenied": "Correction not saved: improvement consent is required.",
+    "correctionSaved": "Correction saved with consent. Thank you!",
+    "apiOffline": "API unreachable — using local fallback.",
+    "hearingPaneTitle": "Hearing → Sign Avatar & Captions",
+    "hearingAvatarAria": "{lang} counter avatar, token: {gloss}",
+    "hearingCaptionPlaceholder": "Hearing person's message appears here…",
+    "hearingInputPlaceholder": "Type reply for the Deaf signer…",
+    "sendToSigner": "Sign it"
   }
 }

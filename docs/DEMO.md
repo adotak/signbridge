@@ -54,3 +54,17 @@
    - In Browser B, send a signer reply ("Yes I am ready") → Browser A displays it in the transcript and speaks it via browser TTS.
    - Toggle **Share speech/captions** off mid-call → server blocks further speech translation immediately.
 5. Run the 50-room load test: `.venv/Scripts/python.exe tests/load/ws_50_rooms.py` (or `k6 run tests/load/calls_load.js`).
+
+---
+
+# Demo script — Phase 4 (Sign → Text → Speech & Counter Mode)
+
+1. Start API + Web (`./dev.ps1 local` or `make dev`).
+2. Open http://localhost:3000/en/counter (or `/ur/counter`).
+3. On the **Signer → Text & Speech** side:
+   - Grant **I consent to on-device landmark extraction** and click **Start camera** (if a webcam is present, MediaPipe extracts 21-point landmarks locally; raw video never leaves the device).
+   - Or click sample landmark frames (`HELLO`, `HELP`, `MEDICINE`, `DOCTOR`) → displays recognized glosses, fluent sentence, confidence, top-k, and latency (< 150 ms/step), and speaks via TTS.
+   - Click **That's wrong** → verify that submitting without **I consent to save this correction** returns `403`, and with consent returns `201`.
+4. On the **Hearing → Sign Avatar & Captions** side:
+   - Type a reply ("Where is the pharmacy?") and click **Sign it** → translates via `/v1/translate/text-to-sign` and animates the avatar + high-contrast caption.
+5. Reproduce the signer-independent benchmark: `.venv/Scripts/python.exe ml/training/train_landmark_mlp.py`.
