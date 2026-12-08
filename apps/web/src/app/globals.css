@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Caption/avatar surfaces target WCAG AAA (>= 7:1). Two themes:
+ * default (light, high contrast) and `prefers-contrast: more` / dark.
+ */
+:root {
+  --sb-bg: #fbfaf6;
+  --sb-surface: #ffffff;
+  --sb-fg: #111111;
+  --sb-muted: #3d3d3d;
+  --sb-accent: #0b4f9c;
+  --sb-on-accent: #ffffff;
+  --sb-focus: #ffbf00;
+  --sb-warn: #8a5a00;
+  --sb-warn-bg: #fff4d6;
+  --sb-font-latin:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Atkinson Hyperlegible", sans-serif;
+  --sb-font-nastaliq: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
+  --sb-font-naskh: "Noto Naskh Arabic", "Bahij Nassim", "Segoe UI", Tahoma, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sb-bg: #0f1115;
+    --sb-surface: #1a1d23;
+    --sb-fg: #f5f5f5;
+    --sb-muted: #cfcfcf;
+    --sb-accent: #8cc4ff;
+    --sb-on-accent: #0a0a0a;
+    --sb-warn: #ffcc4d;
+    --sb-warn-bg: #2a2310;
+  }
+}
+
+html {
+  background: var(--sb-bg);
+  color: var(--sb-fg);
+  font-family: var(--sb-font-latin);
+  font-size: 112.5%; /* 18px base for legibility */
+  line-height: 1.6;
+}
+
+/* Urdu: Nastaliq needs extra line height; Pashto: Naskh. */
+html[lang="ur"] body {
+  font-family: var(--sb-font-nastaliq);
+  line-height: 2.2;
+}
+html[lang="ps"] body {
+  font-family: var(--sb-font-naskh);
+  line-height: 1.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--sb-focus);
+  outline-offset: 2px;
+}

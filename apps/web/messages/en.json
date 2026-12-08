@@ -1,0 +1,51 @@
+{
+  "common": {
+    "appName": "SignBridge",
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "disclaimer": "Sign output is machine-generated and may contain mistakes. For medical, legal or emergency situations use a certified human interpreter.",
+    "nav": {
+      "label": "Main navigation",
+      "home": "Home",
+      "helloAvatar": "Hello avatar"
+    }
+  },
+  "home": {
+    "title": "Speech and text to sign language, and back",
+    "tagline": "An assistive tool for Deaf, hard-of-hearing and non-speaking people: live captions, a signing avatar, and sign-to-text with synthesized speech.",
+    "cta": "Open the avatar preview",
+    "principlesTitle": "Our principles",
+    "principles": {
+      "community": "Nothing about us without us: Deaf signers review every sign.",
+      "assistive": "Assistive, not a replacement for certified interpreters.",
+      "privacy": "Private by default: processing on your device wherever possible."
+    },
+    "status": "Development preview (Phase 0). The sign vocabulary is not yet validated by Deaf reviewers."
+  },
+  "avatar": {
+    "title": "Hello avatar",
+    "intro": "A preview of the signing avatar's rig in T-pose. Use the controls to check visibility of hands and face.",
+    "canvasLabel": "3D signing avatar, currently in {pose}",
+    "controls": "Avatar controls",
+    "pose": "Pose",
+    "poses": { "t-pose": "T-pose", "neutral": "Neutral" },
+    "background": "Background",
+    "backgrounds": { "cream": "Cream (high contrast)", "dark": "Dark", "blue": "Light blue" },
+    "skinTone": "Skin tone",
+    "skinTones": {
+      "light": "Light",
+      "medium": "Medium",
+      "tan": "Tan",
+      "brown": "Brown",
+      "dark": "Dark"
+    },
+    "highlightHands": "Highlight hands",
+    "highlightHandsDesc": "Draws a yellow outline around the hands to make handshapes easier to see.",
+    "zoom": "Zoom to hands",
+    "brows": "Eyebrows (question/negation marker)",
+    "fps": "{fps} frames per second",
+    "ready": "Avatar ready in {pose}.",
+    "webglUnavailable": "3D rendering is not available on this device. A lightweight 2D mode will be offered in a later release.",
+    "stubNotice": "This is a placeholder avatar used for development. A production avatar with full facial expressions will replace it."
+  }
+}
