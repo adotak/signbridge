@@ -192,5 +192,14 @@
     "hearingCaptionPlaceholder": "د اورېدونکي پیغام دلته ښکاري…",
     "hearingInputPlaceholder": "د اشاره کوونکي لپاره ځواب ولیکئ…",
     "sendToSigner": "اشاره وښایاست"
+  },
+  "ar": {
+    "title": "د AR HUD او WebXR تجربه",
+    "intro": "د HUD سرلیکونو او اشارو بدیل سره تجربوي WebXR ازموینه.",
+    "checking": "د WebXR ملاتړ کتل کېږي…",
+    "xrSupported": "په دې وسیله کې WebXR شته.",
+    "xrFallback": "په دې براوزر کې WebXR نشته — د HUD حالت کارول کېږي.",
+    "startHud": "د HUD مخکتنه پیل کړئ",
+    "stopHud": "HUD ودروئ"
   }
 }

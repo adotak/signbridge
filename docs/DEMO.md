@@ -68,3 +68,14 @@
 4. On the **Hearing → Sign Avatar & Captions** side:
    - Type a reply ("Where is the pharmacy?") and click **Sign it** → translates via `/v1/translate/text-to-sign` and animates the avatar + high-contrast caption.
 5. Reproduce the signer-independent benchmark: `.venv/Scripts/python.exe ml/training/train_landmark_mlp.py`.
+
+---
+
+# Demo script — Phase 5 (Mobile App + AR)
+
+1. Run mobile unit tests: `pnpm --filter @signbridge/mobile test`.
+2. Start Expo dev server: `pnpm --filter @signbridge/mobile start` (scan QR with Expo Go / Android emulator).
+3. Test **HUD AR** tab: grant camera permission, tap **Simulate Speech** (HUD captions + glosses over camera), tap **Test Doorbell** / **Test Alarm** (visual alert + haptic vibration).
+4. Test **Counter** tab: two-way split screen with `expo-speech` TTS.
+5. Test **Emergency** tab: switch between `EN` / `UR` / `PS`, tap **Call an ambulance**, test **Speak** and **Share (WhatsApp)**.
+6. In the web app, open http://localhost:3000/en/ar to test the WebXR `immersive-ar` check and HUD fallback.

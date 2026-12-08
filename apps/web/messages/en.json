@@ -192,5 +192,14 @@
     "hearingCaptionPlaceholder": "Hearing person's message appears here…",
     "hearingInputPlaceholder": "Type reply for the Deaf signer…",
     "sendToSigner": "Sign it"
+  },
+  "ar": {
+    "title": "AR HUD & WebXR experiment",
+    "intro": "Experimental WebXR immersive-ar check with HUD captions + sign gloss fallback.",
+    "checking": "Checking WebXR immersive-ar support…",
+    "xrSupported": "WebXR immersive-ar is supported on this device.",
+    "xrFallback": "WebXR immersive-ar is not available in this browser — using HUD overlay mode.",
+    "startHud": "Start HUD preview",
+    "stopHud": "Stop HUD preview"
   }
 }
