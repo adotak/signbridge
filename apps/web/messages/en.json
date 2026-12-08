@@ -7,7 +7,8 @@
     "nav": {
       "label": "Main navigation",
       "home": "Home",
-      "helloAvatar": "Hello avatar"
+      "helloAvatar": "Hello avatar",
+      "watch": "Watch video"
     }
   },
   "home": {
@@ -47,5 +48,59 @@
     "ready": "Avatar ready in {pose}.",
     "webglUnavailable": "3D rendering is not available on this device. A lightweight 2D mode will be offered in a later release.",
     "stubNotice": "This is a placeholder avatar used for development. A production avatar with full facial expressions will replace it."
+  },
+  "watch": {
+    "title": "Watch with sign avatar & captions",
+    "intro": "Play the built-in 2-minute sample lesson or upload a video and .vtt/.srt caption file. The avatar stays synced on play, pause, seek, and speed changes.",
+    "sourceControls": "Video and caption source",
+    "signLanguage": "Sign language",
+    "uploadVideo": "Upload video (optional)",
+    "uploadCaptions": "Upload captions (.vtt / .srt)",
+    "sampleVideoTitle": "Built-in 2-minute sample lesson",
+    "sampleVideoHint": "Press Play or scrub the timeline to test synced captions, signs, and fingerspelling (or upload your own video above).",
+    "captionsRegion": "Live captions",
+    "noCaptionAtTime": "No speech at this timestamp.",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Timeline",
+    "replay5s": "Replay last 5 s (slow)",
+    "replayingSlow": "Replaying the last 5 seconds at 0.7× speed.",
+    "reportWrongSign": "Report a wrong sign",
+    "avatarLabel": "{lang} signing avatar, current token: {gloss}",
+    "loadedCount": "Loaded {count} caption segments for {lang}.",
+    "offlineFallback": "API unreachable — using local fallback glosses. Start the API for full rule-based translation.",
+    "reviewTitle": "Deaf-reviewer feedback",
+    "reviewTarget": "Reviewing segment",
+    "ratingUnderstandable": "Understandable",
+    "ratingNatural": "Natural",
+    "errorTag": "Error category",
+    "errors": {
+      "wrong_gloss": "Wrong gloss / translation",
+      "handshape": "Handshape",
+      "location": "Location",
+      "movement": "Movement",
+      "nms": "Facial expression (NMS)",
+      "timing": "Timing / sync",
+      "other": "Other"
+    },
+    "reviewComment": "Comment (optional)",
+    "submitReview": "Submit feedback",
+    "reviewSaved": "Feedback saved. Thank you!",
+    "reviewError": "Could not reach API to save feedback.",
+    "settingsTitle": "Caption & avatar settings",
+    "signingSpeed": "Signing speed",
+    "captionSize": "Caption size",
+    "captionContrast": "Caption contrast",
+    "contrasts": {
+      "high": "High contrast (yellow on black)",
+      "standard": "Standard",
+      "inverted": "Black on white"
+    },
+    "avatarPosition": "Avatar position",
+    "positions": { "right": "Right of video", "left": "Left of video" },
+    "avatarSize": "Avatar size",
+    "sizes": { "sm": "Small", "md": "Medium", "lg": "Large" },
+    "skinTone": "Skin tone",
+    "highlightHands": "Highlight hands"
   }
 }

@@ -11,4 +11,8 @@ as real capability.
 | S4 | `data/lexicon_seed/build_seed.py` (`URDU`) | The list of PSL Urdu manual-alphabet letters is a placeholder — which letters have distinct PSL handshapes must be confirmed by Deaf reviewers | Reviewer-validated alphabet |
 | S5 | `apps/web/messages/ur.json`, `ps.json` | Urdu/Pashto UI strings are machine-drafted, not yet reviewed by native speakers | Native-speaker + Deaf-community review |
 | S6 | `DELETE /v1/me` | Soft-delete + immediate removal of prefs/consents; scheduled hard-delete job not yet built | Phase 6 worker |
-| S7 | Redis, MinIO | Started by Docker Compose but not used by any code yet | Phase 1 (cache, clip storage) |
+| S7 | Redis, MinIO | Started by Docker Compose but not used by any code yet | Phase 2/3 (cache, clip storage) |
+| S8 | `services/nlp/src/signbridge_nlp/gloss.py` (`LearnedTranslatorStub`) | Delegates to the rule-based baseline until a trained text→gloss model exists | Phase 6 fine-tuned seq2seq/LLM |
+| S9 | `services/stt/src/signbridge_stt/__init__.py` (`StubTranscriber`) | Used when `faster-whisper` is not installed; returns empty transcript rather than faking text | Install optional `[whisper]` extra or GPU worker |
+| S10 | `packages/avatar/src/player.ts` (`LexiconMotionGenerator`, `NeuralMotionGeneratorStub`) | Deterministic procedural signing-space poses & manual-alphabet finger curls; not mocap/Deaf-validated clips | Mocap / Deaf-reviewed keyframed clips + optional neural generator |
+| S11 | `services/api/.../routes_phase1.py` (`_MEDIA_JOBS`) | Media job results stored in memory (fingerprints persisted in `media_cache`) | Phase 2/3 Redis + S3/MinIO job store |

@@ -65,3 +65,10 @@ CI fails if generated code is stale. Tokens are a tagged union (`sign` | `finger
 ## ADR-0008 — Python 3.14 locally, 3.12 in containers/CI, `requires-python >= 3.11`
 **Decision:** The code targets 3.11 syntax (no PEP 695 generics). Containers/CI use 3.12 for wheel
 availability of ML libraries; local dev works on any ≥ 3.11 interpreter.
+
+## ADR-0009 — Data-driven YAML grammar rules + procedural placeholder clips (Phase 1)
+**Context:** Phase 1 needs end-to-end text → gloss → synced avatar playback for both ASL and PSL without
+hardcoding sign-language grammar or faking mocap clips.
+**Decision:** Store grammar rules in `data/rules/{asl,psl}.yaml`, expand starter draft lexicon to 228
+concepts + alphabets, and drive the Three.js rig with a `TimelinePlayer` using SLERP co-articulation over
+clearly labelled placeholder poses (`isPlaceholder: true`). All unvalidated signs remain `draft`.

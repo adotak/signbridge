@@ -7,7 +7,8 @@
     "nav": {
       "label": "اصلي لارښود",
       "home": "کور",
-      "helloAvatar": "سلام اوتار"
+      "helloAvatar": "سلام اوتار",
+      "watch": "ویډیو وګورئ"
     }
   },
   "home": {
@@ -47,5 +48,59 @@
     "ready": "اوتار په {pose} کې چمتو دی.",
     "webglUnavailable": "په دې وسیله درې اړخیز انځور نه شته. سپک دوه اړخیز حالت به په راتلونکې نسخه کې وړاندې شي.",
     "stubNotice": "دا د پراختیا لپاره لنډمهاله اوتار دی. د مخ د بشپړو څرګندونو لرونکی اوتار به یې ځای ونیسي."
+  },
+  "watch": {
+    "title": "د اشارې اوتار او سرلیکونو سره ویډیو وګورئ",
+    "intro": "جوړ شوی دوه دقیقې نمونه درس وچلوئ یا خپله ویډیو او سرلیک فایل پورته کړئ.",
+    "sourceControls": "د ویډیو او سرلیک سرچینه",
+    "signLanguage": "د اشارو ژبه",
+    "uploadVideo": "ویډیو پورته کړئ (اختیاري)",
+    "uploadCaptions": "سرلیکونه پورته کړئ (.vtt / .srt)",
+    "sampleVideoTitle": "جوړ شوی دوه دقیقې نمونه درس",
+    "sampleVideoHint": "د سرلیکونو او اشارو د ازموینې لپاره چلول کیکاږئ یا مهالوېش وخوځوئ.",
+    "captionsRegion": "ژوندي سرلیکونه",
+    "noCaptionAtTime": "په دې وخت کې خبرې نشته.",
+    "play": "چلول",
+    "pause": "درول",
+    "seek": "مهالوېش",
+    "replay5s": "وروستۍ 5 ثانیې ورو بیا وګورئ",
+    "replayingSlow": "وروستۍ 5 ثانیې په 0.7× سرعت بیا چلېږي.",
+    "reportWrongSign": "د ناسمې اشارې راپور ورکړئ",
+    "avatarLabel": "{lang} اشاره کوونکی اوتار، اوسنۍ اشاره: {gloss}",
+    "loadedCount": "د {lang} لپاره {count} سرلیک برخې پورته شوې.",
+    "offlineFallback": "API نه رسېږي — سیمه‌ییز بدیل کارول کېږي.",
+    "reviewTitle": "د کڼو کتونکو نظر",
+    "reviewTarget": "د کتنې برخه",
+    "ratingUnderstandable": "د پوهېدو وړ",
+    "ratingNatural": "طبیعي",
+    "errorTag": "د تېروتنې ډول",
+    "errors": {
+      "wrong_gloss": "ناسمه ژباړه",
+      "handshape": "د لاس بڼه",
+      "location": "ځای",
+      "movement": "حرکت",
+      "nms": "د مخ څرګندونه",
+      "timing": "وخت / همغږي",
+      "other": "نور"
+    },
+    "reviewComment": "تبصره (اختیاري)",
+    "submitReview": "نظر واستوئ",
+    "reviewSaved": "نظر خوندي شو. مننه!",
+    "reviewError": "د نظر خوندي کولو لپاره API ته لاسرسی ونه شو.",
+    "settingsTitle": "د سرلیک او اوتار ترتیبات",
+    "signingSpeed": "د اشارې سرعت",
+    "captionSize": "د سرلیک اندازه",
+    "captionContrast": "د سرلیک تضاد",
+    "contrasts": {
+      "high": "لوړ تضاد (پر تور ژړ)",
+      "standard": "معیاري",
+      "inverted": "پر سپین تور"
+    },
+    "avatarPosition": "د اوتار ځای",
+    "positions": { "right": "د ویډیو ښي خوا", "left": "د ویډیو کیڼ خوا" },
+    "avatarSize": "د اوتار اندازه",
+    "sizes": { "sm": "کوچنی", "md": "منځنی", "lg": "لوی" },
+    "skinTone": "د پوستکي رنګ",
+    "highlightHands": "لاسونه روښانه کړئ"
   }
 }

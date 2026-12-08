@@ -41,6 +41,15 @@ export function SiteHeader() {
                 {t("nav.helloAvatar")}
               </Link>
             </li>
+            <li>
+              <Link
+                href="/watch"
+                className="underline-offset-4 hover:underline"
+                aria-current={pathname === "/watch" ? "page" : undefined}
+              >
+                {t("nav.watch")}
+              </Link>
+            </li>
           </ul>
         </nav>
         <label className="flex items-center gap-2">
