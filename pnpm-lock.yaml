@@ -359,6 +359,25 @@ importers:
 
   packages/config: {}
 
+  packages/sdk:
+    dependencies:
+      '@signbridge/sign-core':
+        specifier: workspace:*
+        version: link:../sign-core
+    devDependencies:
+      '@signbridge/config':
+        specifier: workspace:*
+        version: link:../config
+      jsdom:
+        specifier: ^25.0.1
+        version: 25.0.1(supports-color@8.1.1)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@26.6.11)(jiti@2.7.0)(jsdom@25.0.1(supports-color@8.1.1))(lightningcss@1.33.0)(supports-color@8.1.1)(terser@5.51.4)
+
   packages/sign-core:
     devDependencies:
       '@signbridge/config':
