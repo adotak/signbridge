@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     rules_dir: Path = REPO_ROOT / "data" / "rules"
     lexicon_dir: Path = REPO_ROOT / "data" / "lexicon_seed"
     seed_on_startup: bool = True
+    livekit_url: str | None = None
+    livekit_api_key: str | None = None
+    livekit_api_secret: str | None = None
 
     @property
     def cors_origin_list(self) -> list[str]:

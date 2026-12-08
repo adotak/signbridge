@@ -173,3 +173,31 @@ class ReviewOut(BaseModel):
     error_tag: str | None
     comment: str | None
     created_at: datetime
+
+
+class CallRoomCreateIn(BaseModel):
+    title: str = Field(default="SignBridge Call", min_length=1, max_length=120)
+    sign_language: str = Field(default="PSL", pattern=r"^[A-Z]{2,5}$")
+
+
+class CallRoomOut(BaseModel):
+    room_id: str
+    title: str
+    sign_language: str
+    transport: Literal["livekit", "ws_relay"]
+    livekit_url: str | None = None
+
+
+class CallTokenIn(BaseModel):
+    display_name: str = Field(default="Participant", min_length=1, max_length=60)
+    role: Literal["deaf_signer", "hard_of_hearing", "hearing"] = "deaf_signer"
+    consent_granted: bool = False
+
+
+class CallTokenOut(BaseModel):
+    room_id: str
+    participant_id: str
+    transport: Literal["livekit", "ws_relay"]
+    token: str
+    ws_url: str
+    livekit_url: str | None = None

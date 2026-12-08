@@ -13,6 +13,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import __version__
+from .calls import calls_router
 from .config import Settings, get_settings
 from .db import Database
 from .errors import install_error_handlers
@@ -107,6 +108,7 @@ def create_app(settings: Settings | None = None, db: Database | None = None) -> 
     app.include_router(v1)
     app.include_router(phase1)
     app.include_router(ws_router)
+    app.include_router(calls_router)
     return app
 
 
