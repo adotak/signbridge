@@ -3,12 +3,14 @@
  * shadow-free lighting and the render loop. Respects `prefers-reduced-motion`.
  */
 import * as THREE from "three";
+import type { SignScript, Timeline } from "@signbridge/sign-core";
 import {
   createPlaceholderAvatar,
   DEFAULT_APPEARANCE,
   type AvatarAppearance,
   type PlaceholderAvatar,
 } from "./placeholder.js";
+import { TimelinePlayer, type ActiveSignState } from "./player.js";
 import { applyNeutralPose, resetToRestPose } from "./rig.js";
 
 export type PosePreset = "t-pose" | "neutral";
@@ -28,6 +30,9 @@ export interface AvatarRenderer {
   setAppearance(a: Partial<AvatarAppearance>): void;
   /** Zoom 1 = waist-up framing; >1 zooms toward the signing space. */
   setZoom(z: number): void;
+  /** Load scripts for NMS tracks and sync the avatar to media time `t` (seconds). */
+  loadScripts(scripts: SignScript[]): void;
+  syncTime(timeline: Timeline, t: number): ActiveSignState;
   resize(width: number, height: number): void;
   dispose(): void;
 }
@@ -50,6 +55,7 @@ export function createAvatarRenderer(
 
   const avatar = createPlaceholderAvatar({ ...DEFAULT_APPEARANCE, ...opts.appearance });
   scene.add(avatar.object);
+  const player = new TimelinePlayer();
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 20);
   const target = new THREE.Vector3(0, 1.3, 0);
@@ -112,6 +118,12 @@ export function createAvatarRenderer(
     setZoom(z) {
       zoom = THREE.MathUtils.clamp(z, 1, 2.5);
       frame();
+    },
+    loadScripts(scripts) {
+      player.loadScripts(scripts);
+    },
+    syncTime(timeline, t) {
+      return player.applyAt(avatar.rig, avatar.face, timeline, t);
     },
     resize(w, h) {
       renderer.setSize(w, h, false);

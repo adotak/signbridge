@@ -263,6 +263,9 @@ importers:
 
   packages/avatar:
     dependencies:
+      '@signbridge/sign-core':
+        specifier: workspace:*
+        version: link:../sign-core
       three:
         specifier: ^0.171.0
         version: 0.171.0
