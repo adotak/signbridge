@@ -15,4 +15,6 @@ as real capability.
 | S8 | `services/nlp/src/signbridge_nlp/gloss.py` (`LearnedTranslatorStub`) | Delegates to the rule-based baseline until a trained text→gloss model exists | Phase 6 fine-tuned seq2seq/LLM |
 | S9 | `services/stt/src/signbridge_stt/__init__.py` (`StubTranscriber`) | Used when `faster-whisper` is not installed; returns empty transcript rather than faking text | Install optional `[whisper]` extra or GPU worker |
 | S10 | `packages/avatar/src/player.ts` (`LexiconMotionGenerator`, `NeuralMotionGeneratorStub`) | Deterministic procedural signing-space poses & manual-alphabet finger curls; not mocap/Deaf-validated clips | Mocap / Deaf-reviewed keyframed clips + optional neural generator |
-| S11 | `services/api/.../routes_phase1.py` (`_MEDIA_JOBS`) | Media job results stored in memory (fingerprints persisted in `media_cache`) | Phase 2/3 Redis + S3/MinIO job store |
+| S11 | `services/api/.../routes_phase1.py` (`_MEDIA_JOBS`) | Media job results stored in memory (fingerprints persisted in `media_cache`) | Phase 3 Redis + S3/MinIO job store |
+| S12 | `services/api/src/signbridge_api/ws.py` (`ws_transcribe_and_sign`) | Live audio WebSocket frames return an honest `degraded` notice (`stt_mode: "stub"`) while caption frames translate to `SignScript` in real time | Attach streaming `faster-whisper` / Silero VAD worker |
+| S13 | `apps/extension/src/shared/translate.ts` (`offlineTextToSignScript`) | Lightweight local fallback when API is unreachable or Private Mode is enabled | On-device quantized rule/ML gloss pack |

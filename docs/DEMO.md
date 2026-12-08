@@ -27,3 +27,16 @@
 5. Test **Pause**, **Seek** slider, **Signing speed** (0.5×–1.5×), **Replay last 5 s (slow)**, **Avatar position** (left/right), **Size**, and **Caption contrast/size**.
 6. Optionally upload any local `.mp4`/`.webm` video + `.vtt`/`.srt` file.
 7. Click **Report a wrong sign** → rate Understandable/Natural, pick an error tag, submit → persisted via `POST /v1/reviews`.
+
+---
+
+# Demo script — Phase 2 (Browser Extension MV3)
+
+1. Build the extension: `pnpm --filter @signbridge/extension build` (outputs `apps/extension/dist/`).
+2. Open Chrome/Edge → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `apps/extension/dist`.
+3. Open a YouTube video with captions (e.g. CC enabled):
+   - Closed Shadow DOM overlay mounts automatically with avatar panel + high-contrast caption bar + mandatory disclaimer.
+   - Keyboard shortcuts: `Alt+S` (toggle avatar), `Alt+C` (toggle captions), `Alt+↑`/`↓` (speed).
+   - Ads (`ad-showing`) pause the avatar automatically.
+4. On any generic `<video>` site: click the extension icon → **Activate on this tab** (optional host permission / activeTab).
+5. To test live tab-audio WebSocket mode: start the API (`./dev.ps1 api`), check the audio consent box in the popup, and click **Start live tab audio STT** (shows honest degraded notice in stub mode while translating any caption stream).

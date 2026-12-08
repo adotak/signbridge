@@ -72,3 +72,10 @@ hardcoding sign-language grammar or faking mocap clips.
 **Decision:** Store grammar rules in `data/rules/{asl,psl}.yaml`, expand starter draft lexicon to 228
 concepts + alphabets, and drive the Three.js rig with a `TimelinePlayer` using SLERP co-articulation over
 clearly labelled placeholder poses (`isPlaceholder: true`). All unvalidated signs remain `draft`.
+
+## ADR-0010 — MV3 extension build with Vite IIFE content script + lazy avatar chunk (Phase 2)
+**Context:** Strict CSP on video sites (YouTube) blocks arbitrary ES module chunks in content scripts unless
+self-contained or declared in `web_accessible_resources`, and Section 14 caps initial bundle size at 1.5 MB.
+**Decision:** Build `content.js` as a self-contained IIFE via Vite (`scripts/build.mjs`), lazy-load
+`avatar-loader.js` (Three.js + `@signbridge/avatar`) via `chrome.runtime.getURL`, and route API/WS calls
+through the background service worker + offscreen document (`chrome.tabCapture`).
