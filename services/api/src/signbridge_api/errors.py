@@ -23,7 +23,9 @@ class ProblemError(Exception):
         self.extra = extra
 
 
-def _problem(request: Request, status: int, title: str, detail: Any = None, **extra: Any) -> JSONResponse:
+def _problem(
+    request: Request, status: int, title: str, detail: Any = None, **extra: Any
+) -> JSONResponse:
     body: dict[str, Any] = {
         "type": "about:blank",
         "title": title,

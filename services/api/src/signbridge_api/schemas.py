@@ -20,7 +20,7 @@ class Health(BaseModel):
 
 class TokenResponse(BaseModel):
     access_token: str
-    token_type: Literal["bearer"] = "bearer"
+    token_type: Literal["bearer"] = "bearer"  # noqa: S105
     expires_in: int
     user_id: uuid.UUID
     guest: bool
@@ -67,7 +67,7 @@ class SignOut(BaseModel):
 T = TypeVar("T")
 
 
-class Page(BaseModel, Generic[T]):  # noqa: UP046 (keep 3.11 compatible)
+class Page(BaseModel, Generic[T]):
     items: list[T]
     total: int
     limit: int

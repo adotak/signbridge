@@ -87,8 +87,9 @@ def test_preferences_roundtrip(client: TestClient, auth: dict[str, str]) -> None
 
 
 def test_consents_append_only_and_revocation(client: TestClient, auth: dict[str, str]) -> None:
-    assert client.post("/v1/me/consents", headers=auth, json={"type": "mic", "granted": True}).status_code == 201
-    assert client.post("/v1/me/consents", headers=auth, json={"type": "mic", "granted": False}).status_code == 201
+    r1 = client.post("/v1/me/consents", headers=auth, json={"type": "mic", "granted": True})
+    r2 = client.post("/v1/me/consents", headers=auth, json={"type": "mic", "granted": False})
+    assert r1.status_code == 201 and r2.status_code == 201
     rows = client.get("/v1/me/consents", headers=auth).json()
     assert len(rows) == 2
     assert rows[0]["granted"] is True and rows[0]["revoked_at"] is not None

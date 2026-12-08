@@ -27,7 +27,10 @@
       "additionalProperties": false,
       "required": ["lang", "text"],
       "properties": {
-        "lang": { "type": "string", "description": "BCP-47 language of the source text, or 'auto'." },
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 language of the source text, or 'auto'."
+        },
         "text": { "type": "string" },
         "t_start": { "type": "number", "minimum": 0 },
         "t_end": { "type": "number", "minimum": 0 }

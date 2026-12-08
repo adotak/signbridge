@@ -37,10 +37,14 @@ def test_pydantic_roundtrip_is_schema_valid() -> None:
     doc = json.loads((SCHEMA_DIR / "examples" / "valid_yes_no_question.json").read_text("utf-8"))
     dumped = SignScript.model_validate(doc).model_dump(mode="json", exclude_none=True)
     jsonschema.validate(dumped, SCHEMA)
-    assert dumped["segments"][0]["tokens"][4] == {"type": "fingerspell", "text": "ALI", "confidence": 1.0}
+    assert dumped["segments"][0]["tokens"][4] == {
+        "type": "fingerspell",
+        "text": "ALI",
+        "confidence": 1.0,
+    }
 
 
 def test_generated_models_are_up_to_date() -> None:
     script = ROOT / "services" / "nlp" / "scripts" / "gen_models.py"
-    r = subprocess.run([sys.executable, str(script), "--check"], capture_output=True, text=True)  # noqa: S603
+    r = subprocess.run([sys.executable, str(script), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr

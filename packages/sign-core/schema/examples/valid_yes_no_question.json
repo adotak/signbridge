@@ -1,7 +1,12 @@
 {
   "version": "1.0",
   "sign_language": "PSL",
-  "source": { "lang": "en", "text": "Are you coming to class tomorrow?", "t_start": 12.4, "t_end": 14.1 },
+  "source": {
+    "lang": "en",
+    "text": "Are you coming to class tomorrow?",
+    "t_start": 12.4,
+    "t_end": 14.1
+  },
   "segments": [
     {
       "id": "seg_001",

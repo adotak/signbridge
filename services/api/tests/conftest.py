@@ -12,7 +12,10 @@ from signbridge_api.main import create_app
 
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(database_url="sqlite+pysqlite:///:memory:", jwt_secret="test-secret-0123456789-abcdefghijklmnop")
+    return Settings(
+        database_url="sqlite+pysqlite:///:memory:",
+        jwt_secret="test-secret-0123456789-abcdefghijklmnop",
+    )
 
 
 @pytest.fixture

@@ -65,7 +65,9 @@ def healthz(session: DbSession, settings: SettingsDep) -> Health:
 
 
 @v1.post("/auth/guest", response_model=TokenResponse, tags=["auth"])
-def auth_guest(session: DbSession, settings: SettingsDep, body: GuestRequest | None = None) -> TokenResponse:
+def auth_guest(
+    session: DbSession, settings: SettingsDep, body: GuestRequest | None = None
+) -> TokenResponse:
     locale = body.locale if body else "en"
     user = User(display_name="Guest", auth_provider="guest", locale=locale)
     session.add(user)

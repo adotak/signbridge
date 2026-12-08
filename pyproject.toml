@@ -39,6 +39,9 @@ extend-exclude = ["**/generated/**", "**/alembic/versions/**"]
 select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF"]
 ignore = ["S101", "B008", "RUF012"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["signbridge_api", "signbridge_nlp"]
+
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S", "N802"]
 

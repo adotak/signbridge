@@ -24,7 +24,9 @@ class Principal:
     is_guest: bool
 
 
-def issue_token(settings: Settings, user_id: uuid.UUID, role: str, *, guest: bool) -> tuple[str, int]:
+def issue_token(
+    settings: Settings, user_id: uuid.UUID, role: str, *, guest: bool
+) -> tuple[str, int]:
     ttl = settings.guest_ttl_seconds if guest else settings.jwt_ttl_seconds
     now = datetime.now(UTC)
     payload = {

@@ -51,5 +51,7 @@ def test_flag_rollout_is_deterministic() -> None:
     assert 400 < hits < 600
     f_off = FeatureFlag(key="x", enabled=False, rollout_percent=100, audience={})
     assert not is_enabled(f_off, "u")
-    f_role = FeatureFlag(key="x", enabled=True, rollout_percent=100, audience={"roles": ["reviewer"]})
+    f_role = FeatureFlag(
+        key="x", enabled=True, rollout_percent=100, audience={"roles": ["reviewer"]}
+    )
     assert is_enabled(f_role, "u", "reviewer") and not is_enabled(f_role, "u", "user")
