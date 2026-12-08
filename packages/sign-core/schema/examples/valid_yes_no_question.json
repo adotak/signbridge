@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "sign_language": "PSL",
+  "source": { "lang": "en", "text": "Are you coming to class tomorrow?", "t_start": 12.4, "t_end": 14.1 },
+  "segments": [
+    {
+      "id": "seg_001",
+      "tokens": [
+        { "type": "sign", "gloss": "TOMORROW", "sign_id": "psl_00231", "confidence": 0.97 },
+        { "type": "sign", "gloss": "CLASS", "sign_id": "psl_00877", "confidence": 0.93 },
+        { "type": "sign", "gloss": "YOU", "sign_id": "psl_00012", "confidence": 0.99 },
+        { "type": "sign", "gloss": "COME", "sign_id": "psl_00145", "confidence": 0.95 },
+        { "type": "fingerspell", "text": "ALI", "confidence": 1.0 }
+      ],
+      "nms": [
+        { "track": "brows", "action": "raise", "from_token": 0, "to_token": 3 },
+        { "track": "head", "action": "tilt_forward", "from_token": 3, "to_token": 3 }
+      ],
+      "sentence_type": "yes_no_question",
+      "emotion": { "label": "neutral", "intensity": 0.2 },
+      "speaker_id": "spk_1"
+    }
+  ]
+}

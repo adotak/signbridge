@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "sign_language": "ASL",
+  "source": { "lang": "en", "text": "I have 3 brothers." },
+  "segments": [
+    {
+      "id": "seg_001",
+      "tokens": [
+        { "type": "sign", "gloss": "ME", "sign_id": null, "confidence": 0.9 },
+        { "type": "sign", "gloss": "HAVE", "sign_id": "asl_have", "confidence": 0.9 },
+        { "type": "number", "value": "3", "mode": "cardinal", "confidence": 1.0 },
+        { "type": "sign", "gloss": "BROTHER", "sign_id": "asl_brother", "confidence": 0.9 }
+      ],
+      "nms": [],
+      "sentence_type": "statement"
+    }
+  ]
+}

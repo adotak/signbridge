@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://signbridge.dev/schema/signscript/1.0.json",
+  "title": "SignScript",
+  "description": "Contract between the NLP/gloss service and the motion planner. Single source of truth: Pydantic models and TypeScript types are generated from this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "sign_language", "source", "segments"],
+  "properties": {
+    "version": { "type": "string", "const": "1.0" },
+    "sign_language": {
+      "type": "string",
+      "description": "Sign language code, e.g. PSL, ASL, BSL, ISL.",
+      "pattern": "^[A-Z]{2,5}$"
+    },
+    "source": { "$ref": "#/$defs/Source" },
+    "segments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Segment" }
+    },
+    "rules_version": { "type": "string" },
+    "model_version": { "type": "string" }
+  },
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lang", "text"],
+      "properties": {
+        "lang": { "type": "string", "description": "BCP-47 language of the source text, or 'auto'." },
+        "text": { "type": "string" },
+        "t_start": { "type": "number", "minimum": 0 },
+        "t_end": { "type": "number", "minimum": 0 }
+      }
+    },
+    "SignToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "gloss", "confidence"],
+      "properties": {
+        "type": { "type": "string", "const": "sign" },
+        "gloss": { "type": "string", "minLength": 1 },
+        "sign_id": { "type": ["string", "null"] },
+        "source_word": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "FingerspellToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text", "confidence"],
+      "properties": {
+        "type": { "type": "string", "const": "fingerspell" },
+        "text": { "type": "string", "minLength": 1 },
+        "source_word": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "NumberToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value", "confidence"],
+      "properties": {
+        "type": { "type": "string", "const": "number" },
+        "value": { "type": "string", "pattern": "^[0-9]+$" },
+        "mode": { "type": "string", "enum": ["cardinal", "digits"] },
+        "source_word": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "Token": {
+      "oneOf": [
+        { "$ref": "#/$defs/SignToken" },
+        { "$ref": "#/$defs/FingerspellToken" },
+        { "$ref": "#/$defs/NumberToken" }
+      ]
+    },
+    "NmsTrack": {
+      "type": "string",
+      "enum": ["brows", "head", "eyes", "mouth", "shoulders", "body"]
+    },
+    "NonManualSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track", "action", "from_token", "to_token"],
+      "properties": {
+        "track": { "$ref": "#/$defs/NmsTrack" },
+        "action": { "type": "string", "minLength": 1 },
+        "from_token": { "type": "integer", "minimum": 0 },
+        "to_token": { "type": "integer", "minimum": 0 },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "SentenceType": {
+      "type": "string",
+      "enum": [
+        "statement",
+        "yes_no_question",
+        "wh_question",
+        "negation",
+        "conditional",
+        "imperative",
+        "exclamation"
+      ]
+    },
+    "Emotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "intensity"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": ["neutral", "happy", "sad", "angry", "surprised", "fearful", "urgent"]
+        },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "Segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tokens", "nms", "sentence_type"],
+      "properties": {
+        "id": { "type": "string" },
+        "tokens": { "type": "array", "items": { "$ref": "#/$defs/Token" } },
+        "nms": { "type": "array", "items": { "$ref": "#/$defs/NonManualSignal" } },
+        "sentence_type": { "$ref": "#/$defs/SentenceType" },
+        "emotion": { "$ref": "#/$defs/Emotion" },
+        "speaker_id": { "type": ["string", "null"] },
+        "source_text": { "type": "string" }
+      }
+    }
+  }
+}

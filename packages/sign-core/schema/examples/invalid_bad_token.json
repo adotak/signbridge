@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "sign_language": "PSL",
+  "source": { "lang": "en", "text": "bad" },
+  "segments": [
+    {
+      "id": "seg_001",
+      "tokens": [{ "type": "sign", "gloss": "", "confidence": 1.7 }],
+      "nms": [],
+      "sentence_type": "statement"
+    }
+  ]
+}
