@@ -8,7 +8,8 @@
       "label": "مرکزی نیویگیشن",
       "home": "ہوم",
       "helloAvatar": "ہیلو اوتار",
-      "watch": "ویڈیو دیکھیں"
+      "watch": "ویڈیو دیکھیں",
+      "call": "براہِ راست کال"
     }
   },
   "home": {
@@ -102,5 +103,56 @@
     "sizes": { "sm": "چھوٹا", "md": "درمیانہ", "lg": "بڑا" },
     "skinTone": "جلد کی رنگت",
     "highlightHands": "ہاتھ نمایاں کریں"
+  },
+  "call": {
+    "title": "اشارہ کار اوتار اور کیپشن کے ساتھ براہِ راست کال",
+    "intro": "دو طرفہ قابلِ رسائی کال روم میں شامل ہوں۔ بول چال براہِ راست کیپشن اور اشاروں میں تبدیل ہوتی ہے؛ اشاروں کے جواب متن اور آواز میں۔",
+    "joinTitle": "کال روم میں شامل ہوں یا نیا بنائیں",
+    "displayName": "نام",
+    "roomCode": "روم کوڈ (خالی = نیا بنائیں)",
+    "roomCodePlaceholder": "نیا بنانے کے لیے خالی چھوڑیں",
+    "roleLabel": "آپ کا کردار",
+    "roles": {
+      "deaf_signer": "بہرا اشارہ کار",
+      "hard_of_hearing": "کم سننے والا",
+      "hearing": "سننے والا شریک"
+    },
+    "signLanguage": "اشاروں کی زبان",
+    "consentLabel": "میں اس کال میں براہِ راست گفتگو/کیپشن کے ترجمے کی اجازت دیتا/دیتی ہوں",
+    "consentDesc": "شرکا کو 'مشینی ترجمہ فعال ہے' نظر آتا ہے اور وہ کسی بھی وقت الگ ہو سکتے ہیں۔",
+    "consentRequired": "کال میں شامل ہونے سے پہلے اجازت دیں۔",
+    "apiUnreachable": "روم بنانے کے لیے سائن برج اے پی آئی سے رابطہ نہیں ہو سکا۔",
+    "joinButton": "کال میں شامل ہوں",
+    "leaveButton": "کال چھوڑیں",
+    "roomLabel": "روم",
+    "machineTranslationActive": "مشینی ترجمہ فعال ہے",
+    "conn": {
+      "idle": "فارغ",
+      "connecting": "رابطہ ہو رہا ہے…",
+      "connected": "منسلک",
+      "reconnecting": "دوبارہ رابطہ ہو رہا ہے…",
+      "disconnected": "منقطع"
+    },
+    "midCallConsent": "گفتگو/کیپشن شیئر کریں",
+    "you": "آپ",
+    "consentActive": "ترجمے کی اجازت فعال",
+    "consentOptedOut": "ترجمے سے الگ",
+    "avatarTileTitle": "براہِ راست {lang} اوتار",
+    "summarizedBadge": "خلاصہ (رفتار تیز)",
+    "avatarAria": "{lang} کال اوتار، اشارہ: {gloss}",
+    "signingSpeed": "اشارے کی رفتار",
+    "originalAudioVol": "اصل آواز کا والیوم",
+    "speechInputTitle": "بولیں یا لکھیں (سننے والا فریق)",
+    "speechInputPlaceholder": "جملہ لکھیں یا مائیک شروع کریں…",
+    "sendSpeech": "بھیجیں",
+    "startMic": "براؤزر مائیک شروع کریں",
+    "stopMic": "مائیک بند کریں",
+    "speechRecUnsupported": "اس براؤزر میں مائیک شناخت دستیاب نہیں — اوپر پیغام لکھیں۔",
+    "deafReplyTitle": "اشارہ کار کا جواب (متن + آواز)",
+    "deafReplyPlaceholder": "سننے والے فریق کے لیے پیغام…",
+    "sendDeafReply": "جواب دیں",
+    "transcriptTitle": "کال کی تحریری نقل",
+    "noTurnsYet": "ابھی کوئی گفتگو نہیں ہوئی۔",
+    "joinedAnnouncement": "کال روم میں شامل ہو گئے۔"
   }
 }

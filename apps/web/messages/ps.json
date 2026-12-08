@@ -8,7 +8,8 @@
       "label": "اصلي لارښود",
       "home": "کور",
       "helloAvatar": "سلام اوتار",
-      "watch": "ویډیو وګورئ"
+      "watch": "ویډیو وګورئ",
+      "call": "ژوندۍ اړیکه"
     }
   },
   "home": {
@@ -102,5 +103,56 @@
     "sizes": { "sm": "کوچنی", "md": "منځنی", "lg": "لوی" },
     "skinTone": "د پوستکي رنګ",
     "highlightHands": "لاسونه روښانه کړئ"
+  },
+  "call": {
+    "title": "د اشارې اوتار او سرلیکونو سره ژوندۍ اړیکه",
+    "intro": "دوه اړخیزه د لاسرسي وړ اړیکې خونې سره یوځای شئ. خبرې ژوندي سرلیکونو او اشارو ته اوړي؛ د اشارو ځوابونه متن او غږ ته.",
+    "joinTitle": "د اړیکې خونه جوړه یا پکې ګډون وکړئ",
+    "displayName": "نوم",
+    "roomCode": "د خونې کوډ (تش = نوې خونه)",
+    "roomCodePlaceholder": "د نوې جوړولو لپاره تش پرېږدئ",
+    "roleLabel": "ستاسو رول",
+    "roles": {
+      "deaf_signer": "کوڼ اشاره کوونکی",
+      "hard_of_hearing": "لږ اورېدونکی",
+      "hearing": "اورېدونکی ګډونوال"
+    },
+    "signLanguage": "د اشارو ژبه",
+    "consentLabel": "زه په دې اړیکه کې د خبرو/سرلیک ژباړې ته اجازه ورکوم",
+    "consentDesc": "ګډونوال د 'ماشیني ژباړه فعاله ده' نښه ويني او هر وخت وتلی شي.",
+    "consentRequired": "مهرباني وکړئ له ګډون مخکې اجازه ورکړئ.",
+    "apiUnreachable": "د خونې جوړولو لپاره SignBridge API ته لاسرسی ونه شو.",
+    "joinButton": "اړیکې ته ننوځئ",
+    "leaveButton": "اړیکه پرېږدئ",
+    "roomLabel": "خونه",
+    "machineTranslationActive": "ماشیني ژباړه فعاله ده",
+    "conn": {
+      "idle": "چمتو",
+      "connecting": "نښلول کېږي…",
+      "connected": "نښلول شوی",
+      "reconnecting": "بیا نښلول کېږي…",
+      "disconnected": "پرې شوی"
+    },
+    "midCallConsent": "خبرې/سرلیک شریک کړئ",
+    "you": "تاسو",
+    "consentActive": "د ژباړې اجازه فعاله ده",
+    "consentOptedOut": "له ژباړې وتلی",
+    "avatarTileTitle": "ژوندی {lang} اوتار",
+    "summarizedBadge": "لنډیز (چټک)",
+    "avatarAria": "{lang} اړیکې اوتار، نښه: {gloss}",
+    "signingSpeed": "د اشارې سرعت",
+    "originalAudioVol": "اصلي غږ حجم",
+    "speechInputTitle": "وغږېږئ یا ولیکئ (اورېدونکی اړخ)",
+    "speechInputPlaceholder": "جمله ولیکئ یا مایک پیل کړئ…",
+    "sendSpeech": "واستوئ",
+    "startMic": "مایک پیل کړئ",
+    "stopMic": "مایک ودروئ",
+    "speechRecUnsupported": "په دې براوزر کې د مایک پېژندنه نشته — پورته پیغام ولیکئ.",
+    "deafReplyTitle": "د اشاره کوونکي ځواب (متن + غږ)",
+    "deafReplyPlaceholder": "د اورېدونکي لپاره پیغام…",
+    "sendDeafReply": "ځواب",
+    "transcriptTitle": "د اړیکې لیکلی متن",
+    "noTurnsYet": "تر اوسه خبرې نشته.",
+    "joinedAnnouncement": "د اړیکې خونې سره یوځای شو."
   }
 }

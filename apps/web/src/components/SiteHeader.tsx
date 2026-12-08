@@ -50,6 +50,15 @@ export function SiteHeader() {
                 {t("nav.watch")}
               </Link>
             </li>
+            <li>
+              <Link
+                href="/call"
+                className="underline-offset-4 hover:underline"
+                aria-current={pathname === "/call" ? "page" : undefined}
+              >
+                {t("nav.call")}
+              </Link>
+            </li>
           </ul>
         </nav>
         <label className="flex items-center gap-2">

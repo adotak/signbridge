@@ -8,7 +8,8 @@
       "label": "Main navigation",
       "home": "Home",
       "helloAvatar": "Hello avatar",
-      "watch": "Watch video"
+      "watch": "Watch video",
+      "call": "Live call"
     }
   },
   "home": {
@@ -102,5 +103,56 @@
     "sizes": { "sm": "Small", "md": "Medium", "lg": "Large" },
     "skinTone": "Skin tone",
     "highlightHands": "Highlight hands"
+  },
+  "call": {
+    "title": "Live call with sign avatar & captions",
+    "intro": "Join a two-way accessible call room. Hearing speech becomes live captions + SignScript for the Deaf participant's avatar; sign replies become text & speech.",
+    "joinTitle": "Join or create a call room",
+    "displayName": "Display name",
+    "roomCode": "Room code (blank = create new)",
+    "roomCodePlaceholder": "Leave blank to create",
+    "roleLabel": "Your role",
+    "roles": {
+      "deaf_signer": "Deaf signer",
+      "hard_of_hearing": "Hard-of-hearing",
+      "hearing": "Hearing participant"
+    },
+    "signLanguage": "Sign language",
+    "consentLabel": "I consent to live speech/caption translation in this call",
+    "consentDesc": "Participants see a 'Machine translation in use' indicator and can opt out anytime.",
+    "consentRequired": "Please grant consent before joining the call.",
+    "apiUnreachable": "Could not reach the SignBridge API to create the room.",
+    "joinButton": "Join call",
+    "leaveButton": "Leave call",
+    "roomLabel": "Room",
+    "machineTranslationActive": "Machine translation in use",
+    "conn": {
+      "idle": "Idle",
+      "connecting": "Connecting…",
+      "connected": "Connected",
+      "reconnecting": "Reconnecting…",
+      "disconnected": "Disconnected"
+    },
+    "midCallConsent": "Share speech/captions",
+    "you": "You",
+    "consentActive": "Translation consent active",
+    "consentOptedOut": "Opted out of translation",
+    "avatarTileTitle": "Live {lang} avatar",
+    "summarizedBadge": "Summarized (catch-up)",
+    "avatarAria": "{lang} call avatar, token: {gloss}",
+    "signingSpeed": "Signing speed",
+    "originalAudioVol": "Original audio volume",
+    "speechInputTitle": "Speak or type (hearing side)",
+    "speechInputPlaceholder": "Type speech or start mic…",
+    "sendSpeech": "Send",
+    "startMic": "Start browser mic STT",
+    "stopMic": "Stop mic",
+    "speechRecUnsupported": "Browser SpeechRecognition is unavailable here — type your message above.",
+    "deafReplyTitle": "Signer reply (text + speech)",
+    "deafReplyPlaceholder": "Sign gloss or message for hearing side…",
+    "sendDeafReply": "Reply",
+    "transcriptTitle": "Live call transcript",
+    "noTurnsYet": "No utterances yet.",
+    "joinedAnnouncement": "Joined the call room."
   }
 }
