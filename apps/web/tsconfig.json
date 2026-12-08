@@ -6,7 +6,11 @@
     "noEmit": true,
     "incremental": true,
     "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
   },
   "include": ["next-env.d.ts", "src", "test", ".next/types/**/*.ts", "*.ts"],
   "exclude": ["node_modules", "e2e"]
