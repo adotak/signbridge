@@ -1,0 +1,950 @@
+{
+ "sign_language": "ASL",
+ "source": "SignBridge starter concept list (unvalidated placeholders)",
+ "license": "Apache-2.0 (metadata only; no sign media)",
+ "signs": [
+  {
+   "id": "asl_00001",
+   "gloss": "HELLO",
+   "lemma": "hello",
+   "pos": "INTJ",
+   "category": "greetings",
+   "synonyms": [
+    "hi",
+    "hey",
+    "salam"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00002",
+   "gloss": "GOODBYE",
+   "lemma": "goodbye",
+   "pos": "INTJ",
+   "category": "greetings",
+   "synonyms": [
+    "bye"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00003",
+   "gloss": "THANK-YOU",
+   "lemma": "thank",
+   "pos": "INTJ",
+   "category": "greetings",
+   "synonyms": [
+    "thanks",
+    "shukriya"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00004",
+   "gloss": "PLEASE",
+   "lemma": "please",
+   "pos": "INTJ",
+   "category": "greetings",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00005",
+   "gloss": "SORRY",
+   "lemma": "sorry",
+   "pos": "INTJ",
+   "category": "greetings",
+   "synonyms": [
+    "apologize"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00006",
+   "gloss": "YES",
+   "lemma": "yes",
+   "pos": "INTJ",
+   "category": "basics",
+   "synonyms": [
+    "yeah"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00007",
+   "gloss": "NO",
+   "lemma": "no",
+   "pos": "INTJ",
+   "category": "basics",
+   "synonyms": [
+    "nope"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00008",
+   "gloss": "NOT",
+   "lemma": "not",
+   "pos": "PART",
+   "category": "basics",
+   "synonyms": [
+    "never"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00009",
+   "gloss": "ME",
+   "lemma": "i",
+   "pos": "PRON",
+   "category": "pronouns",
+   "synonyms": [
+    "me",
+    "my",
+    "mine",
+    "myself"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00010",
+   "gloss": "YOU",
+   "lemma": "you",
+   "pos": "PRON",
+   "category": "pronouns",
+   "synonyms": [
+    "your",
+    "yours",
+    "yourself"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00011",
+   "gloss": "HE-SHE",
+   "lemma": "he",
+   "pos": "PRON",
+   "category": "pronouns",
+   "synonyms": [
+    "she",
+    "him",
+    "her",
+    "it",
+    "they",
+    "them"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00012",
+   "gloss": "WE",
+   "lemma": "we",
+   "pos": "PRON",
+   "category": "pronouns",
+   "synonyms": [
+    "us",
+    "our"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00013",
+   "gloss": "MOTHER",
+   "lemma": "mother",
+   "pos": "NOUN",
+   "category": "family",
+   "synonyms": [
+    "mom",
+    "mum",
+    "ammi"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00014",
+   "gloss": "FATHER",
+   "lemma": "father",
+   "pos": "NOUN",
+   "category": "family",
+   "synonyms": [
+    "dad",
+    "abbu"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00015",
+   "gloss": "BROTHER",
+   "lemma": "brother",
+   "pos": "NOUN",
+   "category": "family",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00016",
+   "gloss": "SISTER",
+   "lemma": "sister",
+   "pos": "NOUN",
+   "category": "family",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00017",
+   "gloss": "FAMILY",
+   "lemma": "family",
+   "pos": "NOUN",
+   "category": "family",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00018",
+   "gloss": "FRIEND",
+   "lemma": "friend",
+   "pos": "NOUN",
+   "category": "family",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00019",
+   "gloss": "TEACHER",
+   "lemma": "teacher",
+   "pos": "NOUN",
+   "category": "school",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00020",
+   "gloss": "STUDENT",
+   "lemma": "student",
+   "pos": "NOUN",
+   "category": "school",
+   "synonyms": [
+    "pupil"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00021",
+   "gloss": "SCHOOL",
+   "lemma": "school",
+   "pos": "NOUN",
+   "category": "school",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00022",
+   "gloss": "CLASS",
+   "lemma": "class",
+   "pos": "NOUN",
+   "category": "school",
+   "synonyms": [
+    "lecture",
+    "lesson"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00023",
+   "gloss": "BOOK",
+   "lemma": "book",
+   "pos": "NOUN",
+   "category": "school",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00024",
+   "gloss": "LEARN",
+   "lemma": "learn",
+   "pos": "VERB",
+   "category": "school",
+   "synonyms": [
+    "study"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00025",
+   "gloss": "TODAY",
+   "lemma": "today",
+   "pos": "ADV",
+   "category": "time",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00026",
+   "gloss": "TOMORROW",
+   "lemma": "tomorrow",
+   "pos": "ADV",
+   "category": "time",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00027",
+   "gloss": "YESTERDAY",
+   "lemma": "yesterday",
+   "pos": "ADV",
+   "category": "time",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00028",
+   "gloss": "NOW",
+   "lemma": "now",
+   "pos": "ADV",
+   "category": "time",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00029",
+   "gloss": "TIME",
+   "lemma": "time",
+   "pos": "NOUN",
+   "category": "time",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00030",
+   "gloss": "DAY",
+   "lemma": "day",
+   "pos": "NOUN",
+   "category": "time",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00031",
+   "gloss": "GO",
+   "lemma": "go",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "leave"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00032",
+   "gloss": "COME",
+   "lemma": "come",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "arrive"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00033",
+   "gloss": "EAT",
+   "lemma": "eat",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "food"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00034",
+   "gloss": "DRINK",
+   "lemma": "drink",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00035",
+   "gloss": "WANT",
+   "lemma": "want",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "wish"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00036",
+   "gloss": "NEED",
+   "lemma": "need",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "must"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00037",
+   "gloss": "HAVE",
+   "lemma": "have",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "own",
+    "got"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00038",
+   "gloss": "LIKE",
+   "lemma": "like",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "enjoy"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00039",
+   "gloss": "KNOW",
+   "lemma": "know",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00040",
+   "gloss": "UNDERSTAND",
+   "lemma": "understand",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00041",
+   "gloss": "HELP",
+   "lemma": "help",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "assist"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00042",
+   "gloss": "WORK",
+   "lemma": "work",
+   "pos": "VERB",
+   "category": "verbs",
+   "synonyms": [
+    "job"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00043",
+   "gloss": "WHAT",
+   "lemma": "what",
+   "pos": "PRON",
+   "category": "questions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00044",
+   "gloss": "WHERE",
+   "lemma": "where",
+   "pos": "ADV",
+   "category": "questions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00045",
+   "gloss": "WHO",
+   "lemma": "who",
+   "pos": "PRON",
+   "category": "questions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00046",
+   "gloss": "WHEN",
+   "lemma": "when",
+   "pos": "ADV",
+   "category": "questions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00047",
+   "gloss": "WHY",
+   "lemma": "why",
+   "pos": "ADV",
+   "category": "questions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00048",
+   "gloss": "HOW",
+   "lemma": "how",
+   "pos": "ADV",
+   "category": "questions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00049",
+   "gloss": "HOME",
+   "lemma": "home",
+   "pos": "NOUN",
+   "category": "places",
+   "synonyms": [
+    "house"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00050",
+   "gloss": "HOSPITAL",
+   "lemma": "hospital",
+   "pos": "NOUN",
+   "category": "places",
+   "synonyms": [
+    "clinic"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00051",
+   "gloss": "DEAF",
+   "lemma": "deaf",
+   "pos": "ADJ",
+   "category": "community",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00052",
+   "gloss": "HEARING",
+   "lemma": "hearing",
+   "pos": "ADJ",
+   "category": "community",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00053",
+   "gloss": "SIGN",
+   "lemma": "sign",
+   "pos": "VERB",
+   "category": "community",
+   "synonyms": [
+    "signing"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00054",
+   "gloss": "NAME",
+   "lemma": "name",
+   "pos": "NOUN",
+   "category": "basics",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00055",
+   "gloss": "GOOD",
+   "lemma": "good",
+   "pos": "ADJ",
+   "category": "descriptions",
+   "synonyms": [
+    "fine",
+    "great",
+    "well"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00056",
+   "gloss": "BAD",
+   "lemma": "bad",
+   "pos": "ADJ",
+   "category": "descriptions",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00057",
+   "gloss": "HAPPY",
+   "lemma": "happy",
+   "pos": "ADJ",
+   "category": "feelings",
+   "synonyms": [
+    "glad"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00058",
+   "gloss": "SAD",
+   "lemma": "sad",
+   "pos": "ADJ",
+   "category": "feelings",
+   "synonyms": [
+    "unhappy"
+   ],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00059",
+   "gloss": "EMERGENCY",
+   "lemma": "emergency",
+   "pos": "NOUN",
+   "category": "emergency",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_00060",
+   "gloss": "DOCTOR",
+   "lemma": "doctor",
+   "pos": "NOUN",
+   "category": "emergency",
+   "synonyms": [],
+   "definition": null,
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_A",
+   "gloss": "FS-A",
+   "lemma": "a",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter A",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_B",
+   "gloss": "FS-B",
+   "lemma": "b",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter B",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_C",
+   "gloss": "FS-C",
+   "lemma": "c",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter C",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_D",
+   "gloss": "FS-D",
+   "lemma": "d",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter D",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_E",
+   "gloss": "FS-E",
+   "lemma": "e",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter E",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_F",
+   "gloss": "FS-F",
+   "lemma": "f",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter F",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_G",
+   "gloss": "FS-G",
+   "lemma": "g",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter G",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_H",
+   "gloss": "FS-H",
+   "lemma": "h",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter H",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_I",
+   "gloss": "FS-I",
+   "lemma": "i",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter I",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_J",
+   "gloss": "FS-J",
+   "lemma": "j",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter J",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_K",
+   "gloss": "FS-K",
+   "lemma": "k",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter K",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_L",
+   "gloss": "FS-L",
+   "lemma": "l",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter L",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_M",
+   "gloss": "FS-M",
+   "lemma": "m",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter M",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_N",
+   "gloss": "FS-N",
+   "lemma": "n",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter N",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_O",
+   "gloss": "FS-O",
+   "lemma": "o",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter O",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_P",
+   "gloss": "FS-P",
+   "lemma": "p",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter P",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_Q",
+   "gloss": "FS-Q",
+   "lemma": "q",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter Q",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_R",
+   "gloss": "FS-R",
+   "lemma": "r",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter R",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_S",
+   "gloss": "FS-S",
+   "lemma": "s",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter S",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_T",
+   "gloss": "FS-T",
+   "lemma": "t",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter T",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_U",
+   "gloss": "FS-U",
+   "lemma": "u",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter U",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_V",
+   "gloss": "FS-V",
+   "lemma": "v",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter V",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_W",
+   "gloss": "FS-W",
+   "lemma": "w",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter W",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_X",
+   "gloss": "FS-X",
+   "lemma": "x",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter X",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_Y",
+   "gloss": "FS-Y",
+   "lemma": "y",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter Y",
+   "status": "draft"
+  },
+  {
+   "id": "asl_fs_Z",
+   "gloss": "FS-Z",
+   "lemma": "z",
+   "pos": "LETTER",
+   "category": "alphabet_latin",
+   "synonyms": [],
+   "definition": "Manual alphabet letter Z",
+   "status": "draft"
+  }
+ ]
+}

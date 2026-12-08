@@ -1,0 +1,16 @@
+[
+  {
+    "code": "ASL",
+    "name": "American Sign Language",
+    "region": "United States, Canada (parts)",
+    "fingerspelling_set": "one_handed_latin",
+    "status": "active"
+  },
+  {
+    "code": "PSL",
+    "name": "Pakistan Sign Language",
+    "region": "Pakistan",
+    "fingerspelling_set": "psl_urdu_and_latin",
+    "status": "active"
+  }
+]
