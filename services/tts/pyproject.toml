@@ -1,0 +1,14 @@
+[project]
+name = "signbridge-tts"
+version = "0.1.0"
+description = "SignBridge TTS adapters with deterministic hash cache"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/signbridge_tts"]

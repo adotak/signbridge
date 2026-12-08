@@ -254,3 +254,18 @@ class Review(Base):
     error_tag: Mapped[str | None] = mapped_column(String(40))
     comment: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class RecognitionEvent(Base):
+    __tablename__ = "recognition_events"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    session_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("sessions.id", ondelete="SET NULL")
+    )
+    predicted_gloss: Mapped[str] = mapped_column(String(120))
+    top_k: Mapped[list[dict[str, Any]]] = mapped_column(JSONType, default=list)
+    sentence_text: Mapped[str | None] = mapped_column(Text)
+    confidence: Mapped[float] = mapped_column(Float)
+    user_correction: Mapped[str | None] = mapped_column(Text)
+    correction_consented: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -201,3 +201,54 @@ class CallTokenOut(BaseModel):
     token: str
     ws_url: str
     livekit_url: str | None = None
+
+
+class RecognitionFramesIn(BaseModel):
+    sign_language: str = Field(default="PSL", pattern=r"^[A-Z]{2,5}$")
+    target_lang: Literal["en", "ur", "ps"] = "en"
+    frames: list[list[list[float]]] = Field(min_length=1, max_length=120)
+    history_glosses: list[str] = Field(default_factory=list, max_length=32)
+    top_k: int = Field(default=5, ge=1, le=10)
+
+
+class RecognitionPredictionOut(BaseModel):
+    gloss: str
+    confidence: float
+
+
+class RecognitionOut(BaseModel):
+    predicted_gloss: str
+    top_k: list[RecognitionPredictionOut]
+    sentence_text: str
+    latency_ms: float
+    model_version: str
+
+
+class RecognitionCorrectionIn(BaseModel):
+    predicted_gloss: str = Field(min_length=1, max_length=120)
+    top_k: list[RecognitionPredictionOut] = Field(default_factory=list)
+    sentence_text: str | None = Field(default=None, max_length=500)
+    confidence: float = Field(ge=0.0, le=1.0)
+    user_correction: str = Field(min_length=1, max_length=120)
+    correction_consented: bool
+
+
+class RecognitionCorrectionOut(BaseModel):
+    stored: bool
+    event_id: uuid.UUID | None = None
+    notice: str
+
+
+class TTSIn(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+    voice: str = Field(default="en-US-default", max_length=64)
+    rate: float = Field(default=1.0, ge=0.5, le=2.0)
+
+
+class TTSOut(BaseModel):
+    cache_key: str
+    mode: Literal["audio_wav", "browser_speech_api"]
+    text: str
+    voice: str
+    rate: float
+    model_version: str
