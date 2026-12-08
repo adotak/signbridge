@@ -1,0 +1,67 @@
+# Architecture Decision Records
+
+ADR format: Context → Decision → Consequences. Defaults come from Section 21 of the master prompt
+(`signbridge_ide_prompt.md`). Every non-default choice gets its own ADR.
+
+---
+
+## ADR-0001 — Adopt the Section 21 defaults
+**Status:** accepted (Phase 0)
+
+| Topic | Decision |
+|---|---|
+| Sign languages | ASL (data-rich, validates the architecture) + PSL (local priority) |
+| UI languages | English, Urdu, Pashto (RTL for ur/ps) |
+| STT | `faster-whisper` small/medium in dev; Whisper tiny/base in-browser for edge demo |
+| Avatar | Open-licensed VRM/glTF humanoid; procedural placeholder until one is vetted (ADR-0004) |
+| Lexicon | 200–300 signs target; every unvalidated entry is `draft` and hidden in production |
+| Recognition | Fingerspelling alphabet + 100 isolated signs initially |
+| Hosting (demo) | Vercel (web) · Fly.io/Render (API) · Modal (GPU) · Cloudflare R2 · Neon/Supabase Postgres |
+| Auth | Supabase Auth / Auth0 later; **guest mode** with short-lived JWT now |
+| LLM | Optional, behind an interface; rule-based + local models by default |
+| License | Apache-2.0 for code; lexicon/data license to be decided with the Deaf community |
+
+## ADR-0002 — Development OS is Windows-native as well as Linux/macOS
+**Context:** The primary developer works on Windows; Section 21 assumes Linux/macOS (Windows via WSL2).
+**Decision:** Support Windows natively: `dev.ps1` mirrors every `Makefile` target, `.gitattributes`
+normalises line endings, and the API runs on SQLite without Docker (`./dev.ps1 local`).
+**Consequences:** Docker Compose remains the canonical full stack; SQLite mode is for dev/tests only
+(Postgres-specific features — pgvector, RLS, JSONB GIN — are exercised in CI's `python-postgres` job).
+
+## ADR-0003 — Portable ORM types; Alembic is the source of truth for Postgres
+**Decision:** ORM models use `JSON().with_variant(JSONB)` and `JSON().with_variant(Vector(768))`, so unit
+tests run on in-memory SQLite. The hand-written Alembic migration is canonical for Postgres
+(extension, enums, HNSW and GIN indexes, RLS policies). A test renders the migration offline and
+asserts it creates exactly the ORM's tables.
+
+## ADR-0004 — Procedural placeholder avatar (instead of a VRM) in Phase 0
+**Context:** No open-licensed VRM with ARKit-52 blendshapes and a full 15-bone/hand rig has been vetted
+for license and Deaf-reviewer legibility yet.
+**Decision:** `@signbridge/avatar` builds a procedural humanoid on a rig that uses **VRM 1.0 humanoid
+bone names**, so clips authored now retarget to a real VRM later. Plain Three.js (not react-three-fiber)
+is used inside the package to keep it framework-agnostic (it will also power the extension and SDK web
+component). Listed in `STUBS.md`.
+
+## ADR-0005 — Own accessible component library instead of shadcn/ui in Phase 0
+**Decision:** `@signbridge/ui` ships a small set of WCAG-first primitives (Button, Toggle-switch, Slider,
+Select, LiveRegion, Disclaimer) with 44px targets and visible focus. shadcn/ui may be adopted later via ADR
+if the component count grows.
+
+## ADR-0006 — Next.js 15 + next-intl 4 + Tailwind 4
+**Decision:** Pin Next 15 (App Router, `middleware.ts`), next-intl 4 with locale-prefixed routes
+(`/en`, `/ur`, `/ps`), Tailwind 4 (CSS-first config). Urdu uses a Nastaliq font stack with larger
+line-height; Pashto uses Naskh. Fonts come from the system/local stack (no build-time font download) so
+builds work offline.
+
+## ADR-0007 — Single source of truth for `SignScript`
+**Decision:** `packages/sign-core/schema/signscript.schema.json` (JSON Schema 2020-12) generates:
+- TypeScript: `json-schema-to-typescript` → `packages/sign-core/src/generated/signscript.ts`
+- Pydantic v2: `datamodel-code-generator` → `services/nlp/src/signbridge_nlp/generated/signscript.py`
+
+Shared fixtures in `schema/examples/` are validated by Ajv (TS), `jsonschema` and Pydantic (Python).
+CI fails if generated code is stale. Tokens are a tagged union (`sign` | `fingerspell` | `number`);
+`number` was added to the spec's example so number-sign logic (Section 7.4) has a typed home.
+
+## ADR-0008 — Python 3.14 locally, 3.12 in containers/CI, `requires-python >= 3.11`
+**Decision:** The code targets 3.11 syntax (no PEP 695 generics). Containers/CI use 3.12 for wheel
+availability of ML libraries; local dev works on any ≥ 3.11 interpreter.

@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check services data
+      - name: Typecheck
+        run: uv run mypy services/api/src services/nlp/src
+      - name: Unit + contract tests
+        run: uv run pytest
+
+  python-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: signbridge
+          POSTGRES_PASSWORD: signbridge
+          POSTGRES_DB: signbridge
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U signbridge" --health-interval 5s --health-retries 20
+    env:
+      SIGNBRIDGE_DATABASE_URL: postgresql+psycopg://signbridge:signbridge@localhost:5432/signbridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: Migrate up / down / up against real Postgres + pgvector
+        working-directory: services/api
+        run: |
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+      - name: Seed
+        run: uv run python -m signbridge_api.seed
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generated types are up to date
+        run: pnpm --filter @signbridge/sign-core check:types
+      - run: pnpm -r build
+      - run: pnpm -r typecheck
+      - run: pnpm -r test
+
+  e2e:
+    needs: js
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r build
+      - run: pnpm --filter @signbridge/web exec playwright install --with-deps chromium
+      - name: Playwright + axe
+        run: pnpm --filter @signbridge/web e2e
