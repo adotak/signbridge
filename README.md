@@ -38,6 +38,22 @@ On Windows you can run `./dev.ps1 local` to open both.
 - `services/api`: FastAPI gateway (guest JWT auth, preferences, append-only consents, right-to-erasure, feature flags, lexicon, Alembic migrations for Postgres+pgvector).
 - `data/`: Lexicon seed (`lexicon_seed/`) and sign-language grammar rules (`rules/`).
 
+## Supabase setup (accounts + persistent database)
+
+The API supports Supabase email/password signup and login at `POST /v1/auth/signup` and
+`POST /v1/auth/login`. Configure `SIGNBRIDGE_SUPABASE_URL` and `SIGNBRIDGE_SUPABASE_ANON_KEY`
+in the API environment. Supabase email confirmation may be enabled; signup then returns
+`confirmation_required: true`, and users can log in after confirming their address.
+
+For persistent application data, set `SIGNBRIDGE_DATABASE_URL` to the Supabase Postgres connection
+string from the project's **Connect** panel, using SQLAlchemy's `postgresql+psycopg://` driver
+scheme and TLS. With the connection string in `.env`, apply the existing Alembic migrations with
+`uv run --env-file .env alembic -c services/api/alembic.ini upgrade head` before starting the API.
+The API keeps user profiles and SignBridge data in Postgres; Supabase Auth remains the identity
+provider. Do not expose database credentials or a Supabase service-role key to the web client.
+For legacy HS256 Auth projects only, set `SIGNBRIDGE_SUPABASE_JWT_SECRET`; asymmetric signing keys
+are verified using the project's JWKS endpoint.
+
 ## How to add a sign language
 
 1. Add an entry to `data/lexicon_seed/sign_languages.json` (code, name, region, fingerspelling set).

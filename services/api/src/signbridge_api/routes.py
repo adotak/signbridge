@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import uuid
 from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import func, select, text
+from sqlalchemy.exc import IntegrityError
 
 from . import __version__
 from .config import Settings, get_settings
@@ -29,15 +31,19 @@ from .schemas import (
     FeatureFlagOut,
     GuestRequest,
     Health,
+    LoginRequest,
     Me,
     Page,
     PreferencesIn,
     PreferencesOut,
     SignLanguageOut,
     SignOut,
+    SignupRequest,
+    SignupResponse,
     TokenResponse,
 )
 from .security import CurrentPrincipal, issue_token
+from .supabase_auth import request_supabase_auth
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 
@@ -78,13 +84,144 @@ def auth_guest(
     return TokenResponse(access_token=token, expires_in=ttl, user_id=user.id, guest=True)
 
 
-@v1.post("/auth/login", tags=["auth"], status_code=501)
-def auth_login() -> None:
-    # STUB: OIDC provider (Supabase Auth / Auth0 / Keycloak) not configured yet. See docs/STUBS.md.
-    raise ProblemError(
-        501,
-        "Not implemented",
-        "Account login (OIDC) is not configured yet. Use POST /v1/auth/guest.",
+def _persist_supabase_user(
+    session: DbSession,
+    user_id: uuid.UUID,
+    email: str | None,
+    display_name: str | None = None,
+    locale: str = "en",
+) -> User:
+    user = session.get(User, user_id)
+    if user is not None:
+        if user.deleted_at is not None:
+            raise ProblemError(403, "Account deleted", "This account has been deleted.")
+        if email is not None:
+            user.email = email
+        if display_name:
+            user.display_name = display_name
+    else:
+        if email is not None and session.scalar(select(User.id).where(User.email == email)):
+            raise ProblemError(409, "Account conflict", "This email belongs to another account.")
+        user = User(
+            id=user_id,
+            email=email,
+            display_name=display_name or (email.split("@", 1)[0] if email else "User"),
+            auth_provider="supabase",
+            locale=locale,
+        )
+        session.add(user)
+        session.add(UserPreferences(user_id=user_id, ui_language=locale[:2]))
+    try:
+        session.commit()
+    except IntegrityError as exc:
+        session.rollback()
+        raise ProblemError(
+            409, "Account conflict", "Could not create the account profile."
+        ) from exc
+    return user
+
+
+@v1.post("/auth/signup", response_model=SignupResponse, status_code=201, tags=["auth"])
+def auth_signup(body: SignupRequest, session: DbSession, settings: SettingsDep) -> SignupResponse:
+    result = request_supabase_auth(
+        settings,
+        "signup",
+        {
+            "email": body.email,
+            "password": body.password.get_secret_value(),
+            "data": {"display_name": body.display_name, "locale": body.locale},
+        },
+    )
+    auth_user = result.get("user") or result
+    if not isinstance(auth_user, dict):
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid user."
+        )
+    try:
+        user_id = uuid.UUID(str(auth_user["id"]))
+    except (KeyError, ValueError, TypeError) as exc:
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid user."
+        ) from exc
+    email = auth_user.get("email")
+    if email is not None and not isinstance(email, str):
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid user."
+        )
+    email = email or body.email
+    token = result.get("access_token")
+    expires_in = result.get("expires_in")
+    if token is not None and (
+        not isinstance(token, str)
+        or not token
+        or not isinstance(expires_in, int)
+        or expires_in <= 0
+    ):
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid session."
+        )
+    if token:
+        _persist_supabase_user(session, user_id, email, body.display_name, body.locale)
+    return SignupResponse(
+        user_id=user_id,
+        email=email,
+        confirmation_required=not bool(token),
+        access_token=token,
+        expires_in=expires_in if token else None,
+    )
+
+
+@v1.post("/auth/login", response_model=TokenResponse, tags=["auth"])
+def auth_login(
+    body: LoginRequest, session: DbSession, settings: SettingsDep
+) -> TokenResponse:
+    result = request_supabase_auth(
+        settings,
+        "token?grant_type=password",
+        {"email": body.email, "password": body.password.get_secret_value()},
+    )
+    auth_user = result.get("user")
+    if not isinstance(auth_user, dict):
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid session."
+        )
+    try:
+        user_id = uuid.UUID(str(auth_user["id"]))
+    except (KeyError, ValueError, TypeError) as exc:
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid session."
+        ) from exc
+    access_token = result.get("access_token")
+    expires_in = result.get("expires_in")
+    if (
+        not isinstance(access_token, str)
+        or not access_token
+        or not isinstance(expires_in, int)
+        or expires_in <= 0
+    ):
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid session."
+        )
+    metadata = auth_user.get("user_metadata")
+    display_name = metadata.get("display_name") if isinstance(metadata, dict) else None
+    locale = metadata.get("locale") if isinstance(metadata, dict) else None
+    email = auth_user.get("email")
+    if email is not None and not isinstance(email, str):
+        raise ProblemError(
+            502, "Authentication provider error", "Supabase Auth returned an invalid user."
+        )
+    _persist_supabase_user(
+        session,
+        user_id,
+        email or body.email,
+        display_name if isinstance(display_name, str) else None,
+        locale if isinstance(locale, str) and locale in {"en", "ur", "ps"} else "en",
+    )
+    return TokenResponse(
+        access_token=access_token,
+        expires_in=expires_in,
+        user_id=user_id,
+        guest=False,
     )
 
 

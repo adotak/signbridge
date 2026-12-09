@@ -95,3 +95,13 @@ which has not been completed yet.
 `recognition_events` storage (`0003_recognition_events`), cached TTS adapter (`services/tts`), and
 browser MediaPipe + Counter Mode UI (`apps/web`), while labeling the `ml/artifacts/*.npz` model card
 and `EVAL.md` explicitly as a synthetic signer-independent benchmark until human video data is collected.
+
+## ADR-0013 — Supabase Auth with the existing SQLAlchemy persistence layer
+**Context:** Account authentication was a stub, while SignBridge already had a portable SQLAlchemy
+schema and Alembic migrations for users, preferences, consent, and session data.
+**Decision:** Use Supabase Auth for email/password signup and login. The API verifies Supabase access
+tokens through the project's JWKS endpoint (or an explicitly configured legacy HS256 secret) and
+creates/synchronizes the local `users` profile. Keep SQLAlchemy/Alembic as the persistence interface;
+point `SIGNBRIDGE_DATABASE_URL` at Supabase Postgres to persist SignBridge data there.
+**Consequences:** Supabase credentials remain API-side. The Supabase service-role key is not used;
+database migrations must be applied to the Supabase Postgres database before deployment.

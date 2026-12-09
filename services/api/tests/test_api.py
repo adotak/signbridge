@@ -1,6 +1,14 @@
 from __future__ import annotations
 
+import uuid
+from datetime import UTC, datetime, timedelta
+
+import httpx
+import jwt
 from fastapi.testclient import TestClient
+
+from signbridge_api.config import Settings, get_settings
+from signbridge_api.models import User, UserPreferences
 
 
 def test_health(client: TestClient) -> None:
@@ -33,10 +41,112 @@ def test_missing_and_bad_token_are_problem_json(client: TestClient) -> None:
     assert r.status_code == 401
 
 
-def test_login_is_honest_stub(client: TestClient) -> None:
-    r = client.post("/v1/auth/login")
-    assert r.status_code == 501
-    assert "guest" in r.json()["detail"]
+def test_login_requires_supabase_configuration(client: TestClient) -> None:
+    r = client.post("/v1/auth/login", json={"email": "user@example.com", "password": "password123"})
+    assert r.status_code == 503
+    assert "Supabase Auth is not configured" in r.json()["detail"]
+
+
+def test_supabase_invalid_login_is_reported_as_unauthorized(
+    client: TestClient, monkeypatch
+) -> None:
+    _configure_supabase_auth(client, "test-supabase-jwt-secret-1234567890")
+
+    def fake_post(url: str, *, headers: dict[str, str], json: dict[str, str], timeout: float):
+        assert url == "https://project.supabase.co/auth/v1/token?grant_type=password"
+        assert headers["apikey"] == "test-anon-key"
+        assert json["email"] == "person@example.com"
+        assert timeout == 10.0
+        return httpx.Response(400, json={"msg": "invalid credentials"})
+
+    monkeypatch.setattr("signbridge_api.supabase_auth.httpx.post", fake_post)
+    response = client.post(
+        "/v1/auth/login", json={"email": "person@example.com", "password": "password123"}
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Email or password is incorrect."
+
+
+def _configure_supabase_auth(client: TestClient, jwt_secret: str) -> None:
+    settings = Settings(
+        database_url="sqlite+pysqlite:///:memory:",
+        jwt_secret="test-secret-0123456789-abcdefghijklmnop",
+        supabase_url="https://project.supabase.co",
+        supabase_anon_key="test-anon-key",
+        supabase_jwt_secret=jwt_secret,
+    )
+    client.app.dependency_overrides[get_settings] = lambda: settings
+
+
+def test_supabase_signup_persists_profile_when_confirmation_is_required(
+    client: TestClient, monkeypatch
+) -> None:
+    user_id = uuid.uuid4()
+    _configure_supabase_auth(client, "test-supabase-jwt-secret-123456")
+
+    def fake_request(_settings, endpoint: str, payload: dict[str, object]) -> dict[str, object]:
+        assert endpoint == "signup"
+        assert payload["email"] == "person@example.com"
+        return {"user": {"id": str(user_id), "email": "person@example.com"}}
+
+    monkeypatch.setattr("signbridge_api.routes.request_supabase_auth", fake_request)
+    response = client.post(
+        "/v1/auth/signup",
+        json={
+            "email": "person@example.com",
+            "password": "correct-horse-battery",
+            "display_name": "Signer",
+            "locale": "ur",
+        },
+    )
+
+    assert response.status_code == 201
+    assert response.json()["confirmation_required"] is True
+    with client.app.state.db.session_factory() as session:
+        assert session.get(User, user_id) is None
+        assert session.get(UserPreferences, user_id) is None
+
+
+def test_supabase_login_token_authenticates_against_persisted_profile(
+    client: TestClient, monkeypatch
+) -> None:
+    user_id = uuid.uuid4()
+    jwt_secret = "test-supabase-jwt-secret-1234567890"
+    _configure_supabase_auth(client, jwt_secret)
+    now = datetime.now(UTC)
+    access_token = jwt.encode(
+        {
+            "sub": str(user_id),
+            "iss": "https://project.supabase.co/auth/v1",
+            "aud": "authenticated",
+            "role": "authenticated",
+            "iat": int(now.timestamp()),
+            "exp": int((now + timedelta(minutes=10)).timestamp()),
+        },
+        jwt_secret,
+        algorithm="HS256",
+    )
+
+    def fake_request(_settings, endpoint: str, _payload: dict[str, object]) -> dict[str, object]:
+        assert endpoint == "token?grant_type=password"
+        return {
+            "access_token": access_token,
+            "expires_in": 600,
+            "user": {"id": str(user_id), "email": "person@example.com"},
+        }
+
+    monkeypatch.setattr("signbridge_api.routes.request_supabase_auth", fake_request)
+    response = client.post(
+        "/v1/auth/login", json={"email": "person@example.com", "password": "password123"}
+    )
+    assert response.status_code == 200
+    assert response.json()["guest"] is False
+
+    me = client.get("/v1/me", headers={"Authorization": f"Bearer {access_token}"})
+    assert me.status_code == 200
+    assert me.json()["user_id"] == str(user_id)
+    assert me.json()["display_name"] == "person"
 
 
 def test_validation_error_shape(client: TestClient) -> None:

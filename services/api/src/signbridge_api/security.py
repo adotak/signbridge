@@ -5,16 +5,23 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from functools import lru_cache
 from typing import Annotated
 
 import jwt
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from jwt import PyJWKClient, PyJWKClientError
 
 from .config import Settings, get_settings
 from .errors import ProblemError
 
 bearer = HTTPBearer(auto_error=False)
+
+
+@lru_cache(maxsize=16)
+def _jwks_client(url: str) -> PyJWKClient:
+    return PyJWKClient(url)
 
 
 @dataclass(frozen=True)
@@ -43,19 +50,46 @@ def issue_token(
 
 def decode_token(settings: Settings, token: str) -> Principal:
     try:
-        claims = jwt.decode(
-            token,
-            settings.jwt_secret,
-            algorithms=[settings.jwt_algorithm],
-            issuer="signbridge",
-            options={"require": ["exp", "sub", "iss"]},
-        )
+        header = jwt.get_unverified_header(token)
+        unverified = jwt.decode(token, options={"verify_signature": False})
+        if unverified.get("iss") == "signbridge":
+            claims = jwt.decode(
+                token,
+                settings.jwt_secret,
+                algorithms=[settings.jwt_algorithm],
+                issuer="signbridge",
+                options={"require": ["exp", "sub", "iss"]},
+            )
+        else:
+            if not settings.supabase_url:
+                raise jwt.InvalidTokenError("Supabase is not configured.")
+            issuer = f"{settings.supabase_url.rstrip('/')}/auth/v1"
+            algorithm = header.get("alg")
+            if algorithm == "HS256" and settings.supabase_jwt_secret:
+                key = settings.supabase_jwt_secret
+            elif algorithm in {"ES256", "RS256", "EdDSA"}:
+                key = _jwks_client(f"{issuer}/.well-known/jwks.json").get_signing_key_from_jwt(
+                    token
+                ).key
+            else:
+                raise jwt.InvalidTokenError("Unsupported Supabase signing algorithm.")
+            claims = jwt.decode(
+                token,
+                key,
+                algorithms=[algorithm],
+                issuer=issuer,
+                audience="authenticated",
+                options={"require": ["exp", "sub", "iss", "aud"]},
+            )
+        app_metadata = claims.get("app_metadata")
+        app_role = app_metadata.get("signbridge_role") if isinstance(app_metadata, dict) else None
+        role = app_role if app_role in {"user", "reviewer", "admin", "developer"} else "user"
         return Principal(
             user_id=uuid.UUID(claims["sub"]),
-            role=str(claims.get("role", "user")),
+            role=role,
             is_guest=bool(claims.get("guest", False)),
         )
-    except (jwt.PyJWTError, ValueError) as exc:
+    except (jwt.PyJWTError, PyJWKClientError, ValueError) as exc:
         raise ProblemError(401, "Unauthorized", "Invalid or expired token.") from exc
 
 

@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_ttl_seconds: int = 3600
     guest_ttl_seconds: int = 900
+    supabase_url: str | None = None
+    supabase_anon_key: str | None = None
+    supabase_jwt_secret: str | None = None
     cors_origins: str = "http://localhost:3000"
     rules_dir: Path = REPO_ROOT / "data" / "rules"
     lexicon_dir: Path = REPO_ROOT / "data" / "lexicon_seed"
