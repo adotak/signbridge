@@ -105,3 +105,11 @@ creates/synchronizes the local `users` profile. Keep SQLAlchemy/Alembic as the p
 point `SIGNBRIDGE_DATABASE_URL` at Supabase Postgres to persist SignBridge data there.
 **Consequences:** Supabase credentials remain API-side. The Supabase service-role key is not used;
 database migrations must be applied to the Supabase Postgres database before deployment.
+
+## ADR-0014 — Urdu source words map to lexicon lemmas; negation is scoped per clause
+**Context:** Urdu and Pashto input produced no tokens at all, and moving every negation to the end of the
+sentence could reverse its meaning ("Do not stop, take the medicine").
+**Decision:** Map common Urdu words to lexicon lemmas in `data/rules/source_ur.yaml` and fingerspell every
+unknown word instead of dropping it. Reorder each clause separately (split at commas and
+`clause_connectors`). `NumberToken.value` now also accepts decimals such as `2.5`.
+**Consequences:** The Urdu list is a draft (see STUBS S17). Consumers of `NumberToken` must accept a dot.

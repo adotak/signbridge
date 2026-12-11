@@ -43,6 +43,13 @@ describe("fingerspelling", () => {
     expect(plan.letters[5]!.repeated).toBe(true);
   });
 
+  it("keeps Urdu letters instead of dropping them", () => {
+    const plan = planFingerspelling("آئی پشاور", { signLanguage: "PSL" });
+    expect(plan.text).toBe("ائیپشاور");
+    expect(plan.letters).toHaveLength(8);
+    expect(plan.letters[3]!.handshape).toBe("PSL_UR_پ");
+  });
+
   it("speed scales duration and is clamped to 0.5–1.5", () => {
     const slow = planFingerspelling("HELLO", { signLanguage: "ASL", speed: 0.1 });
     const normal = planFingerspelling("HELLO", { signLanguage: "ASL", speed: 1 });

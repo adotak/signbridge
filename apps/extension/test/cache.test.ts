@@ -25,4 +25,14 @@ describe("offlineTextToSignScript", () => {
     expect(tokens.some((t) => t.type === "fingerspell" && t.text === "PESHAWAR")).toBe(true);
     expect(script.segments[0]?.nms[0]?.action).toBe("raise");
   });
+
+  it("keeps negation, decimals and Urdu words", () => {
+    const say = (text: string) =>
+      offlineTextToSignScript(text, "PSL").segments[0]!.tokens.map((t) =>
+        t.type === "sign" ? t.gloss : t.type === "fingerspell" ? t.text : t.value,
+      );
+    expect(say("Don\u2019t take 2.5 mg")).toEqual(["NOT", "TAKE", "2.5", "MG"]);
+    expect(say("I can't go")).toEqual(["I", "CAN", "NOT", "GO"]);
+    expect(say("مجھے درد ہے")).toEqual(["مجھے", "درد", "ہے"]);
+  });
 });

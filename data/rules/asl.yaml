@@ -30,9 +30,16 @@ contractions:
   "don't": "do not"
   "doesn't": "does not"
   "didn't": "did not"
-  "can't": "cannot"
+  "can't": "can not"
   "cannot": "can not"
   "won't": "will not"
+  "couldn't": "could not"
+  "wouldn't": "would not"
+  "shouldn't": "should not"
+  "mustn't": "must not"
+  "haven't": "have not"
+  "hasn't": "has not"
+  "hadn't": "had not"
   "isn't": "is not"
   "aren't": "are not"
   "wasn't": "was not"
@@ -188,6 +195,13 @@ ordering:
   negation_position: final
 
 # Non-manual signals attached by sentence type.
+# Words that start a new clause. Reordering never moves a word across one of these (or a comma),
+# so "I did not come because I was sick" keeps NOT with COME.
+clause_connectors:
+  - but
+  - because
+  - if
+
 nms:
   yes_no_question:
     - { track: brows, action: raise, scope: all }

@@ -46,7 +46,7 @@ class NumberToken(BaseModel):
         extra='forbid',
     )
     type: Literal['number']
-    value: Annotated[str, Field(pattern='^[0-9]+$')]
+    value: Annotated[str, Field(pattern='^[0-9]+(\\.[0-9]+)?$')]
     mode: Literal['cardinal', 'digits'] | None = None
     source_word: str | None = None
     confidence: Annotated[float, Field(ge=0.0, le=1.0)]

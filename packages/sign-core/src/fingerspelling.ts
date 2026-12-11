@@ -31,6 +31,8 @@ export const BASE_LETTER_MS = 230;
 export const FINAL_HOLD_MS = 120;
 export const REPEAT_EXTRA_MS = 80;
 
+/** Letters of the Urdu/Pashto manual alphabets (Arabic script). */
+const ARABIC_LETTER = /^[\u0620-\u064a\u066e-\u06d3]$/;
 /** Characters supported by Latin manual alphabets (ASL/PSL Latin). */
 const LATIN = /^[A-Z]$/;
 const DIGIT = /^[0-9]$/;
@@ -39,8 +41,12 @@ export function normalizeForFingerspelling(word: string): string {
   return word
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC") // recompose Urdu letters such as ئ that NFKD splits
     .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "");
+    .replace(/آ/g, "ا")
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[^A-Z0-9\u0620-\u063f\u0641-\u064a\u066e\u066f\u0671-\u06d3]/g, "");
 }
 
 export function planFingerspelling(
@@ -55,14 +61,15 @@ export function planFingerspelling(
   let prev = "";
   for (let i = 0; i < text.length; i++) {
     const ch = text.charAt(i);
-    if (!LATIN.test(ch) && !DIGIT.test(ch)) continue;
+    const arabic = ARABIC_LETTER.test(ch);
+    if (!LATIN.test(ch) && !DIGIT.test(ch) && !arabic) continue;
     const repeated = ch === prev;
     let dur = BASE_LETTER_MS + (repeated ? REPEAT_EXTRA_MS : 0);
     if (i === text.length - 1) dur += FINAL_HOLD_MS;
     dur = Math.round(dur / speed);
     letters.push({
       char: ch,
-      handshape: `${prefix}_${DIGIT.test(ch) ? "NUM_" : ""}${ch}`,
+      handshape: `${prefix}_${DIGIT.test(ch) ? "NUM_" : arabic ? "UR_" : ""}${ch}`,
       offsetMs: offset,
       durationMs: dur,
       repeated,

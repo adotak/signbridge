@@ -1,0 +1,172 @@
+# Urdu source-text rules: Urdu word -> English lemma used by the lexicon in `signs_<lang>.json`.
+# This is a spoken-language word list, NOT a description of any sign.
+# STATUS: draft — machine-drafted, needs review by a native Urdu speaker and Deaf PSL reviewers.
+# Words not listed here are fingerspelled in Urdu letters; they are never dropped.
+# Spelling is normalized before lookup (diacritics removed, Arabic yeh/kaf/heh mapped to Urdu).
+
+source_lang: ur
+
+drop_words: [ہے, ہیں, ہوں, ہو, تھا, تھی, تھے, کا, کی, کے, کو, نے, رہا, رہی, رہے]
+
+# کیا opens a yes/no question, but means "what" elsewhere in a clause.
+question_particle: کیا
+
+# میں is "I" at the start of a clause and the postposition "in" elsewhere.
+clause_initial:
+  میں: i
+
+phrases:
+  السلام علیکم: hello
+  خدا حافظ: goodbye
+  اللہ حافظ: goodbye
+  جی نہیں: "no"
+  جی ہاں: "yes"
+  کبھی نہیں: not
+  کبھی کبھی: sometimes
+
+words:
+  # Greetings and basics
+  سلام: hello
+  شکریہ: thank
+  معاف: sorry
+  معذرت: sorry
+  جی: "yes"
+  ہاں: "yes"
+  نہیں: not
+  نہ: not
+  مت: not
+  شاید: maybe
+  نام: name
+  سوال: question
+  جواب: answer
+  مسئلہ: problem
+  سب: all
+  کچھ: some
+  زیادہ: more
+  دوبارہ: again
+  بھی: also
+  بہت: very
+  صرف: only
+  کیونکہ: because
+  اگر: if
+  لیکن: but
+  مگر: but
+  اور: and
+  یا: or
+  ساتھ: with
+  بغیر: without
+  میں: in
+  سے: from
+  پر: "on"
+  یہاں: here
+  وہاں: there
+  # People
+  مجھے: i
+  مجھ: i
+  میرا: i
+  میری: i
+  میرے: i
+  آپ: you
+  تم: you
+  تمہیں: you
+  ہم: we
+  ہمیں: we
+  یہ: this
+  اس: this
+  وہ: he
+  ماں: mother
+  امی: mother
+  والدہ: mother
+  باپ: father
+  ابو: father
+  والد: father
+  بھائی: brother
+  بہن: sister
+  بیٹا: son
+  بیٹی: daughter
+  بچہ: child
+  بچے: child
+  دوست: friend
+  استاد: teacher
+  # Questions
+  کیا: what
+  کہاں: where
+  کون: who
+  کب: when
+  کیوں: why
+  کیسے: how
+  # Time
+  آج: today
+  ابھی: now
+  صبح: morning
+  شام: evening
+  رات: night
+  دن: day
+  ہفتہ: week
+  مہینہ: month
+  سال: year
+  گھنٹہ: hour
+  گھنٹے: hour
+  منٹ: minute
+  پہلے: before
+  بعد: after
+  ہمیشہ: always
+  # Actions
+  لیں: take
+  لیجیے: take
+  لینا: take
+  لے: take
+  کھانا: eat
+  کھائیں: eat
+  پینا: drink
+  پئیں: drink
+  جانا: go
+  جائیں: go
+  آنا: come
+  آئیں: come
+  چاہیے: need
+  ضرورت: need
+  چاہتا: want
+  چاہتی: want
+  مدد: help
+  انتظار: wait
+  سمجھ: understand
+  # Places and things
+  گھر: home
+  کمرہ: room
+  ہسپتال: hospital
+  اسپتال: hospital
+  فارمیسی: pharmacy
+  سکول: school
+  اسکول: school
+  یونیورسٹی: university
+  کتاب: book
+  پانی: water
+  چائے: tea
+  دودھ: milk
+  روٹی: bread
+  چاول: rice
+  پاکستان: pakistan
+  # Health and safety
+  ڈاکٹر: doctor
+  نرس: nurse
+  ایمبولینس: ambulance
+  پولیس: police
+  دوا: medicine
+  دوائی: medicine
+  دوائیں: medicine
+  درد: pain
+  بیمار: sick
+  آگ: fire
+  خطرہ: danger
+  پیسے: money
+  # Descriptions
+  اچھا: good
+  اچھی: good
+  برا: bad
+  بڑا: big
+  چھوٹا: small
+  نیا: new
+  پرانا: old
+  خوش: happy
+  تھکا: tired

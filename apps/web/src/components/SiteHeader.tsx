@@ -15,18 +15,33 @@ export function SiteHeader() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <header className="border-b-2 border-[var(--sb-fg)] bg-[var(--sb-surface)]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="text-2xl font-bold">
-          <span aria-hidden="true">🤟 </span>
+    <header className="sticky top-0 z-40 border-b border-[var(--sb-border)] bg-[var(--sb-surface)]/90 shadow-sm backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-3">
+        <Link
+          href="/"
+          className="order-1 inline-flex min-h-11 items-center gap-2 rounded-full pe-3 text-xl font-extrabold tracking-tight text-[var(--sb-accent-strong)] focus-visible:outline-offset-4 sm:text-2xl"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sb-accent-soft)] text-xl"
+          >
+            🤟
+          </span>
           {t("appName")}
         </Link>
-        <nav aria-label={t("nav.label")}>
-          <ul className="flex gap-4">
+        <nav
+          aria-label={t("nav.label")}
+          className="order-3 w-full pb-1 md:order-2 md:w-auto md:max-w-[58%]"
+        >
+          <ul className="flex flex-wrap gap-1">
             <li>
               <Link
                 href="/"
-                className="underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
+                  pathname === "/"
+                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
+                    : "text-[var(--sb-muted)]"
+                }`}
                 aria-current={pathname === "/" ? "page" : undefined}
               >
                 {t("nav.home")}
@@ -35,7 +50,11 @@ export function SiteHeader() {
             <li>
               <Link
                 href="/hello-avatar"
-                className="underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
+                  pathname === "/hello-avatar"
+                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
+                    : "text-[var(--sb-muted)]"
+                }`}
                 aria-current={pathname === "/hello-avatar" ? "page" : undefined}
               >
                 {t("nav.helloAvatar")}
@@ -44,7 +63,11 @@ export function SiteHeader() {
             <li>
               <Link
                 href="/watch"
-                className="underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
+                  pathname === "/watch"
+                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
+                    : "text-[var(--sb-muted)]"
+                }`}
                 aria-current={pathname === "/watch" ? "page" : undefined}
               >
                 {t("nav.watch")}
@@ -53,7 +76,11 @@ export function SiteHeader() {
             <li>
               <Link
                 href="/call"
-                className="underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
+                  pathname === "/call"
+                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
+                    : "text-[var(--sb-muted)]"
+                }`}
                 aria-current={pathname === "/call" ? "page" : undefined}
               >
                 {t("nav.call")}
@@ -62,7 +89,11 @@ export function SiteHeader() {
             <li>
               <Link
                 href="/counter"
-                className="underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
+                  pathname === "/counter"
+                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
+                    : "text-[var(--sb-muted)]"
+                }`}
                 aria-current={pathname === "/counter" ? "page" : undefined}
               >
                 {t("nav.counter")}
@@ -70,15 +101,15 @@ export function SiteHeader() {
             </li>
           </ul>
         </nav>
-        <label className="flex items-center gap-2">
-          <span className="font-semibold">{t("language")}</span>
+        <label className="order-2 flex min-h-11 items-center gap-2 rounded-full border border-[var(--sb-border)] bg-[var(--sb-surface)] px-3 text-sm md:order-3">
+          <span className="font-semibold text-[var(--sb-muted)]">{t("language")}</span>
           <select
             value={locale}
             disabled={pending}
             onChange={(e) =>
               startTransition(() => router.replace(pathname, { locale: e.target.value }))
             }
-            className="min-h-11 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-2"
+            className="min-h-11 cursor-pointer bg-transparent font-semibold text-[var(--sb-fg)] outline-none"
           >
             {routing.locales.map((l) => (
               <option key={l} value={l} lang={l}>

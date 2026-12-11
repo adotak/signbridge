@@ -20,3 +20,4 @@ as real capability.
 | S14 | `apps/web/src/components/CallRoom.tsx` (Web Speech API + typed turn fallback) | Browser `SpeechRecognition` / typed speech turns used when LiveKit SFU + server-side Whisper tap aren't running | LiveKit SFU audio tap -> `services/stt` streaming Whisper |
 | S15 | `services/recognition` + `ml/artifacts/*.npz` | Landmark classifier trained on a **synthetic signer-independent benchmark** (not real Deaf-signer videos) | Phase 6 data collection with Deaf signers + BiLSTM/Transformer ONNX model |
 | S16 | `services/tts` (`StubTTSAdapter`) | Returns `mode: "browser_speech_api"` with `(text, voice, rate)` hash cache key rather than server WAV audio | Piper / Coqui XTTS / MMS-TTS for Urdu & Pashto |
+| S17 | `data/rules/source_ur.yaml` | Machine-drafted Urdu → lexicon word list (roughly 140 common words). Other Urdu words, and all Pashto words, are fingerspelled | Native Urdu/Pashto speaker + Deaf PSL reviewer validation |

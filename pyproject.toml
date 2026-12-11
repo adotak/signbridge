@@ -42,6 +42,8 @@ extend-exclude = ["**/generated/**", "**/alembic/versions/**"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF"]
 ignore = ["S101", "B008", "RUF012"]
+# Urdu text and typographic quotes are handled on purpose, not typos.
+allowed-confusables = ["۔", "۵", "’", "‘", "٫", "ہ", "ه"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["signbridge_api", "signbridge_nlp", "signbridge_recognition", "signbridge_tts", "signbridge_stt"]

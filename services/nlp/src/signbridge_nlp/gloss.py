@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Protocol
@@ -36,9 +37,54 @@ from .signscript import (
     Token,
 )
 
-CLAUSE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
-WORD_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?")
-DIGIT_RE = re.compile(r"^[0-9]+$")
+# Latin sentence marks need following whitespace ("2.5", "e.g."); Urdu ones do not.
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|(?<=[۔؟])\s*|\n+")
+# Commas/colons inside a number ("1,000", "10:30") do not separate clauses.
+PHRASE_SPLIT_RE = re.compile(r"[,;:،؛](?!\d)")
+WORD_RE = re.compile(r"[0-9]+(?:\.[0-9]+)+|[^\W_]+(?:'[^\W_]+)?")
+NUMBER_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)?$")
+THOUSANDS_RE = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,])")
+ARABIC_SCRIPT_RE = re.compile(r"[\u0620-\u064a\u066e-\u06d3]")
+PASHTO_ONLY_RE = re.compile(r"[ټډړږښځڅڼېۍګ]")
+
+_CHAR_MAP: dict[int, str | None] = {
+    ord("’"): "'",
+    ord("‘"): "'",
+    ord("٫"): ".",  # Arabic decimal separator
+    ord("٬"): ",",  # Arabic thousands separator
+    0x200C: None,  # zero-width non-joiner
+    0x200D: None,
+    0x0640: None,  # tatweel
+    0x0670: None,
+    **dict.fromkeys(range(0x064B, 0x0660)),  # Arabic diacritics
+    **{ord(c): str(i) for i, c in enumerate("٠١٢٣٤٥٦٧٨٩")},
+    **{ord(c): str(i) for i, c in enumerate("۰۱۲۳۴۵۶۷۸۹")},
+}
+
+
+# Arabic-keyboard letters that Urdu writes differently. Applied to Urdu only: Pashto keeps "ه".
+_URDU_SPELLING = str.maketrans({"ي": "ی", "ى": "ی", "ك": "ک", "ة": "ہ", "ه": "ہ"})
+
+
+def normalize_urdu(text: str) -> str:
+    return normalize_text(text).translate(_URDU_SPELLING)
+
+
+def normalize_text(text: str) -> str:
+    """Unify apostrophes, digits and Urdu spelling variants before tokenizing."""
+    out = unicodedata.normalize("NFC", text).translate(_CHAR_MAP)
+    return THOUSANDS_RE.sub(lambda m: m.group().replace(",", ""), out)
+
+
+SentenceKind = Literal[
+    "statement",
+    "yes_no_question",
+    "wh_question",
+    "negation",
+    "conditional",
+    "imperative",
+    "exclamation",
+]
 
 
 @dataclass(frozen=True)
@@ -93,6 +139,7 @@ class GrammarRules:
     negation_position: Literal["final", "keep"]
     prefer_sov: bool
     nms_rules: dict[str, list[dict[str, str]]]
+    clause_connectors: frozenset[str] = frozenset()
 
     @classmethod
     def from_yaml(cls, path: Path) -> GrammarRules:
@@ -115,7 +162,63 @@ class GrammarRules:
             negation_position=ordering.get("negation_position", "final"),
             prefer_sov=bool(ordering.get("prefer_sov", False)),
             nms_rules=raw.get("nms", {}),
+            clause_connectors=frozenset(str(w).lower() for w in raw.get("clause_connectors", [])),
         )
+
+
+@dataclass(frozen=True)
+class UrduSource:
+    """Maps Urdu words to the English lemmas the lexicon is keyed by."""
+
+    drop_words: frozenset[str]
+    question_particle: str
+    clause_initial: dict[str, str]
+    phrases: dict[str, str]
+    words: dict[str, str]
+
+    @classmethod
+    def from_yaml(cls, path: Path) -> UrduSource:
+        raw = yaml.safe_load(path.read_text("utf-8"))
+
+        def mapping(key: str) -> dict[str, str]:
+            return {normalize_urdu(str(k)): str(v) for k, v in raw.get(key, {}).items()}
+
+        return cls(
+            drop_words=frozenset(normalize_urdu(str(w)) for w in raw.get("drop_words", [])),
+            question_particle=normalize_urdu(str(raw["question_particle"])),
+            clause_initial=mapping("clause_initial"),
+            phrases=mapping("phrases"),
+            words=mapping("words"),
+        )
+
+    def is_yes_no(self, words: list[str]) -> bool:
+        return len(words) > 1 and words[0] == self.question_particle
+
+    def to_lemmas(self, words: list[str]) -> list[Word]:
+        """Translate known words; unknown words pass through and get fingerspelled."""
+        if self.is_yes_no(words):
+            words = words[1:]
+        out: list[Word] = []
+        i = 0
+        while i < len(words):
+            pair = " ".join(words[i : i + 2])
+            if pair in self.phrases:
+                out.append(Word(self.phrases[pair], pair))
+                i += 2
+                continue
+            w = words[i]
+            if i == 0 and w in self.clause_initial:
+                out.append(Word(self.clause_initial[w], w))
+            elif w not in self.drop_words:
+                out.append(Word(self.words.get(w, w), w))
+            i += 1
+        return out
+
+
+@dataclass(frozen=True)
+class Word:
+    lemma: str
+    source: str
 
 
 class TextToGlossTranslator(Protocol):
@@ -133,9 +236,12 @@ class TextToGlossTranslator(Protocol):
 class RuleBasedTranslator:
     """Data-driven baseline translator using YAML grammar rules + lexicon."""
 
-    def __init__(self, rules: GrammarRules, lexicon: Lexicon) -> None:
+    def __init__(
+        self, rules: GrammarRules, lexicon: Lexicon, urdu: UrduSource | None = None
+    ) -> None:
         self.rules = rules
         self.lexicon = lexicon
+        self.urdu = urdu
 
     def _normalize_words(self, clause: str) -> list[str]:
         raw_words = WORD_RE.findall(clause)
@@ -144,27 +250,19 @@ class RuleBasedTranslator:
             low = w.lower()
             if low in self.rules.contractions:
                 out.extend(self.rules.contractions[low].split())
+            elif low.endswith("'s"):
+                out.append(low[:-2])  # possessive
             else:
                 out.append(low)
         return out
 
-    def _detect_sentence_type(
-        self, clause: str, words: list[str]
-    ) -> Literal[
-        "statement",
-        "yes_no_question",
-        "wh_question",
-        "negation",
-        "conditional",
-        "imperative",
-        "exclamation",
-    ]:
+    def _detect_sentence_type(self, clause: str, words: list[str]) -> SentenceKind:
         stripped = clause.strip()
         if any(w in self.rules.wh_words for w in words) and (
-            stripped.endswith("?") or (words and words[0] in self.rules.wh_words)
+            stripped.endswith(("?", "؟")) or (words and words[0] in self.rules.wh_words)
         ):
             return "wh_question"
-        if stripped.endswith("?") or (words and words[0] in self.rules.yes_no_starters):
+        if stripped.endswith(("?", "؟")) or self._is_unpunctuated_question(stripped, words):
             return "yes_no_question"
         if words and words[0] == "if":
             return "conditional"
@@ -173,6 +271,18 @@ class RuleBasedTranslator:
         if stripped.endswith("!"):
             return "exclamation"
         return "statement"
+
+    def _is_unpunctuated_question(self, clause: str, words: list[str]) -> bool:
+        """Live captions often omit "?", so "do you have pain" still counts as a question.
+
+        "Do not take this" and "Have a seat." are commands or statements, not questions.
+        """
+        return (
+            len(words) > 1
+            and words[0] in self.rules.yes_no_starters
+            and words[1] not in self.rules.negation_words
+            and not clause.endswith((".", "!"))
+        )
 
     def _lemmatize(self, word: str) -> str:
         if word in self.rules.lemmas:
@@ -189,40 +299,96 @@ class RuleBasedTranslator:
                     return stem + "e"
         return word
 
-    def _reorder(self, words: list[str]) -> list[str]:
-        time_toks: list[str] = []
-        wh_toks: list[str] = []
-        neg_toks: list[str] = []
-        core: list[str] = []
+    def _split_at_connectors(self, words: list[Word]) -> list[list[Word]]:
+        chunks: list[list[Word]] = [[]]
+        for w in words:
+            if w.lemma in self.rules.clause_connectors and chunks[-1]:
+                chunks.append([])
+            chunks[-1].append(w)
+        return [c for c in chunks if c]
+
+    def _reorder(self, words: list[Word], *, prefer_sov: bool) -> list[Word]:
+        """Reorder one clause. A leading connector (because, but, if) stays in front."""
+        lead: list[Word] = []
+        time_toks: list[Word] = []
+        wh_toks: list[Word] = []
+        neg_toks: list[Word] = []
+        core: list[Word] = []
+
+        if words and words[0].lemma in self.rules.clause_connectors:
+            lead, words = words[:1], words[1:]
 
         for w in words:
-            if self.rules.time_first and w in self.rules.time_words:
+            if self.rules.time_first and w.lemma in self.rules.time_words:
                 time_toks.append(w)
-            elif self.rules.wh_position == "final" and w in self.rules.wh_words:
+            elif self.rules.wh_position == "final" and w.lemma in self.rules.wh_words:
                 wh_toks.append(w)
-            elif self.rules.negation_position == "final" and w in self.rules.negation_words:
+            elif (
+                self.rules.negation_position == "final" and w.lemma in self.rules.negation_words
+            ):
                 neg_toks.append(w)
             else:
                 core.append(w)
 
-        if self.rules.prefer_sov and len(core) >= 3:
+        if prefer_sov and len(core) >= 3:
             # Simple SOV heuristic for PSL: if core[1] is a VERB and core[2] is NOUN/PROPN, swap.
-            e1 = self.lexicon.by_word.get(core[1])
-            e2 = self.lexicon.by_word.get(core[2])
+            e1 = self.lexicon.by_word.get(core[1].lemma)
+            e2 = self.lexicon.by_word.get(core[2].lemma)
             if e1 and e1.pos == "VERB" and (e2 is None or e2.pos in {"NOUN", "PROPN", "ADJ"}):
                 core = [core[0], *core[2:], core[1]]
 
-        return [*time_toks, *core, *neg_toks, *wh_toks]
+        return [*lead, *time_toks, *core, *neg_toks, *wh_toks]
 
-    def _to_tokens(self, words: list[str]) -> list[Token]:
+    def _analyze(
+        self, sentence: str, source_lang: str
+    ) -> tuple[SentenceKind, list[list[Word]]]:
+        """Return the sentence type and its clauses, each already in sign order."""
+        phrases = [self._normalize_words(p) for p in PHRASE_SPLIT_RE.split(sentence)]
+        phrases = [p for p in phrases if p]
+        surface = [w for p in phrases for w in p]
+        is_urdu = (
+            self.urdu is not None
+            and ARABIC_SCRIPT_RE.search(sentence) is not None
+            and PASHTO_ONLY_RE.search(sentence) is None
+            and not source_lang.lower().startswith("ps")
+        )
+
+        clauses: list[list[Word]] = []
+        yes_no = False
+        for words in phrases:
+            if is_urdu and self.urdu is not None:
+                words = [normalize_urdu(w) for w in words]
+                yes_no = yes_no or self.urdu.is_yes_no(words)
+                mapped = self.urdu.to_lemmas(words)
+            else:
+                mapped = [
+                    Word(self._lemmatize(w), w) for w in words if w not in self.rules.drop_words
+                ]
+            clauses.extend(self._split_at_connectors(mapped))
+
+        if is_urdu:
+            surface = [w.lemma for c in clauses for w in c]
+        kind = self._detect_sentence_type(sentence, surface)
+        if yes_no and kind in ("statement", "negation"):
+            kind = "yes_no_question"
+        # Urdu is already verb-final, so only English-order input needs the SOV swap.
+        sov = self.rules.prefer_sov and not is_urdu
+        return kind, [self._reorder(c, prefer_sov=sov) for c in clauses]
+
+    def _to_tokens(self, words: list[Word]) -> list[Token]:
         tokens: list[Token] = []
-        for w in words:
-            if DIGIT_RE.match(w):
+        for word in words:
+            w = word.lemma
+            if NUMBER_RE.match(w):
                 mode: Literal["cardinal", "digits"] = "digits" if len(w) > 2 else "cardinal"
                 tokens.append(
                     Token(
                         root=NumberToken(
-                            type="number", value=w, mode=mode, source_word=w, confidence=1.0
+                            type="number",
+                            value=w,
+                            mode=mode,
+                            source_word=word.source,
+                            confidence=1.0,
                         )
                     )
                 )
@@ -237,55 +403,67 @@ class RuleBasedTranslator:
                             type="sign",
                             gloss=entry.gloss,
                             sign_id=entry.sign_id,
-                            source_word=w,
+                            source_word=word.source,
                             confidence=conf,
                         )
                     )
                 )
             else:
                 # Out-of-vocabulary word -> fingerspelling fallback (Section 4.1 C5).
-                clean = re.sub(r"[^A-Za-z0-9]", "", w).upper()
+                clean = "".join(c for c in w if c.isalnum()).upper()
                 if clean:
                     tokens.append(
                         Token(
                             root=FingerspellToken(
-                                type="fingerspell", text=clean, source_word=w, confidence=1.0
+                                type="fingerspell",
+                                text=clean,
+                                source_word=word.source,
+                                confidence=1.0,
                             )
                         )
                     )
         return tokens
 
     def _attach_nms(
-        self, sentence_type: str, tokens: list[Token], ordered_words: list[str]
+        self, sentence_type: str, tokens: list[Token], clauses: list[list[Word]]
     ) -> list[NonManualSignal]:
         if not tokens:
             return []
         last = len(tokens) - 1
-        specs = self.rules.nms_rules.get(sentence_type, [])
+        # One span per negated clause, so a headshake never covers a clause that isn't negated.
+        negated: list[tuple[int, int]] = []
+        offset = 0
+        for clause in clauses:
+            idx = next(
+                (i for i, w in enumerate(clause) if w.lemma in self.rules.negation_words), None
+            )
+            if idx is not None:
+                negated.append((offset + idx, offset + len(clause) - 1))
+            offset += len(clause)
+
         out: list[NonManualSignal] = []
-        neg_idx = next(
-            (i for i, w in enumerate(ordered_words) if w in self.rules.negation_words), 0
-        )
-        for spec in specs:
+        for spec in self.rules.nms_rules.get(sentence_type, []):
             scope = spec.get("scope", "all")
             if scope == "last":
-                start, end = last, last
+                spans = [(last, last)]
             elif scope == "negation_and_after":
-                start, end = min(neg_idx, last), last
+                spans = negated
             elif scope == "first_half":
-                start, end = 0, max(0, last // 2)
+                spans = [(0, max(0, last // 2))]
             else:
-                start, end = 0, last
+                spans = [(0, last)]
             track = spec["track"]
-            if track in ("brows", "head", "eyes", "mouth", "shoulders", "body"):
-                out.append(
-                    NonManualSignal(
-                        track=NmsTrack(root=track),
-                        action=spec["action"],
-                        from_token=start,
-                        to_token=end,
-                    )
+            if track not in ("brows", "head", "eyes", "mouth", "shoulders", "body"):
+                continue
+            out.extend(
+                NonManualSignal(
+                    track=NmsTrack(root=track),
+                    action=spec["action"],
+                    from_token=start,
+                    to_token=end,
                 )
+                for start, end in spans
+            )
         return out
 
     def translate(
@@ -297,15 +475,14 @@ class RuleBasedTranslator:
         t_end: float | None = None,
         speaker_id: str | None = None,
     ) -> SignScript:
-        clauses = [c.strip() for c in CLAUSE_SPLIT_RE.split(text.strip()) if c.strip()]
+        sentences = [
+            c.strip() for c in SENTENCE_SPLIT_RE.split(normalize_text(text).strip()) if c.strip()
+        ]
         segments: list[Segment] = []
-        for idx, clause in enumerate(clauses, start=1):
-            norm = self._normalize_words(clause)
-            sentence_type = self._detect_sentence_type(clause, norm)
-            simplified = [self._lemmatize(w) for w in norm if w not in self.rules.drop_words]
-            ordered = self._reorder(simplified)
-            tokens = self._to_tokens(ordered)
-            nms = self._attach_nms(sentence_type, tokens, ordered)
+        for idx, sentence in enumerate(sentences, start=1):
+            sentence_type, clauses = self._analyze(sentence, source_lang)
+            tokens = self._to_tokens([w for c in clauses for w in c])
+            nms = self._attach_nms(sentence_type, tokens, clauses)
             emotion = Emotion(
                 label="urgent" if sentence_type == "exclamation" else "neutral",
                 intensity=0.6 if sentence_type == "exclamation" else 0.1,
@@ -318,7 +495,7 @@ class RuleBasedTranslator:
                     sentence_type=SentenceType(root=sentence_type),
                     emotion=emotion,
                     speaker_id=speaker_id,
-                    source_text=clause,
+                    source_text=sentence,
                 )
             )
         return SignScript(
@@ -327,7 +504,7 @@ class RuleBasedTranslator:
             source=Source(lang=source_lang, text=text, t_start=t_start, t_end=t_end),
             segments=segments,
             rules_version=self.rules.version,
-            model_version="rule-based@0.1.0",
+            model_version="rule-based@0.2.0",
         )
 
 
@@ -363,4 +540,9 @@ def load_translator(sign_language: str, rules_dir: Path, lexicon_dir: Path) -> R
         raise FileNotFoundError(f"No grammar rules file for {code}: {rules_path}")
     if not lex_path.exists():
         raise FileNotFoundError(f"No lexicon seed file for {code}: {lex_path}")
-    return RuleBasedTranslator(GrammarRules.from_yaml(rules_path), Lexicon.from_seed_file(lex_path))
+    urdu_path = rules_dir / "source_ur.yaml"
+    return RuleBasedTranslator(
+        GrammarRules.from_yaml(rules_path),
+        Lexicon.from_seed_file(lex_path),
+        UrduSource.from_yaml(urdu_path) if urdu_path.exists() else None,
+    )
