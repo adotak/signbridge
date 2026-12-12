@@ -254,6 +254,7 @@ class RecognitionPredictionOut(BaseModel):
 
 class RecognitionOut(BaseModel):
     predicted_gloss: str
+    accepted: bool  # False = low-confidence guess, left out of sentence_text
     top_k: list[RecognitionPredictionOut]
     sentence_text: str
     latency_ms: float

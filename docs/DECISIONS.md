@@ -113,3 +113,12 @@ sentence could reverse its meaning ("Do not stop, take the medicine").
 unknown word instead of dropping it. Reorder each clause separately (split at commas and
 `clause_connectors`). `NumberToken.value` now also accepts decimals such as `2.5`.
 **Consequences:** The Urdu list is a draft (see STUBS S17). Consumers of `NumberToken` must accept a dot.
+
+## ADR-0015 — Low-confidence recognitions are shown but never spoken
+**Context:** Every prediction was added to the sentence and read aloud, including 20% guesses, and a held
+sign was added again every 500 ms.
+**Decision:** The API returns `accepted`, which is false when top-1 confidence is below `MIN_CONFIDENCE`
+(0.5). Clients show the guess and ask the signer to repeat, but leave it out of the sentence and TTS. A sign
+held in front of the camera counts once, until another sign is accepted or the hand leaves the frame.
+**Consequences:** The cutoff is tuned on synthetic samples only. A confident prediction can still be wrong,
+so it must be re-tuned on real signer data.

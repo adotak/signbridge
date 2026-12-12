@@ -55,10 +55,11 @@ def _recognizer(sign_language: str, lexicon_dir: str) -> PrototypeLandmarkRecogn
 def recognize_frames(body: RecognitionFramesIn, settings: SettingsDep) -> RecognitionOut:
     rec = _recognizer(body.sign_language.upper(), str(settings.lexicon_dir))
     res = rec.predict(body.frames, sign_language=body.sign_language, top_k=body.top_k)
-    seq = [*body.history_glosses, res.predicted_gloss]
+    seq = [*body.history_glosses, *([res.predicted_gloss] if res.accepted else [])]
     sentence = gloss_to_sentence(seq, target_lang=body.target_lang)
     return RecognitionOut(
         predicted_gloss=res.predicted_gloss,
+        accepted=res.accepted,
         top_k=[RecognitionPredictionOut(gloss=p.gloss, confidence=p.confidence) for p in res.top_k],
         sentence_text=sentence,
         latency_ms=res.latency_ms,
@@ -163,13 +164,14 @@ async def ws_live_recognize(
                 if not frames:
                     continue
                 res = rec.predict(frames, sign_language=sign_lang, top_k=5)
-                if not gloss_buffer or gloss_buffer[-1] != res.predicted_gloss:
+                if res.accepted and gloss_buffer[-1:] != [res.predicted_gloss]:
                     gloss_buffer.append(res.predicted_gloss)
                 sentence = gloss_to_sentence(gloss_buffer, target_lang=target_lang)
                 await websocket.send_json(
                     {
                         "type": "gloss",
                         "predicted_gloss": res.predicted_gloss,
+                        "accepted": res.accepted,
                         "top_k": [
                             {"gloss": p.gloss, "confidence": p.confidence} for p in res.top_k
                         ],

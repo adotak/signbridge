@@ -19,6 +19,10 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import NDArray
 
+# Below this, a prediction is a guess: show it, but never add it to the sentence or speak it.
+# Clean synthetic samples score 0.53 or more. Re-tune once real signer data exists.
+MIN_CONFIDENCE = 0.5
+
 
 @dataclass(frozen=True)
 class Prediction:
@@ -33,6 +37,10 @@ class RecognitionResult:
     latency_ms: float
     model_version: str
     is_experimental: bool = False
+
+    @property
+    def accepted(self) -> bool:
+        return bool(self.top_k) and self.top_k[0].confidence >= MIN_CONFIDENCE
 
 
 class SignRecognizer(Protocol):

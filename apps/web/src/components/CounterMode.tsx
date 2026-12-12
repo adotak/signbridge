@@ -30,6 +30,7 @@ export function CounterMode() {
   const [historyGlosses, setHistoryGlosses] = useState<string[]>([]);
   const [predictedGloss, setPredictedGloss] = useState<string | null>(null);
   const [topK, setTopK] = useState<TopKItem[]>([]);
+  const [unsure, setUnsure] = useState(false);
   const [sentenceText, setSentenceText] = useState("");
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [speakAuto, setSpeakAuto] = useState(true);
@@ -50,6 +51,10 @@ export function CounterMode() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const stopDetectionRef = useRef<(() => void) | null>(null);
+  /** Last sign accepted from the camera; cleared when the hand leaves the frame. */
+  const heldGlossRef = useRef<string | null>(null);
+  const recognizingRef = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<AvatarRenderer | null>(null);
@@ -104,7 +109,7 @@ export function CounterMode() {
     }
   };
 
-  const recognizeFrames = async (frames: LandmarkFrame[]) => {
+  const recognizeFrames = async (frames: LandmarkFrame[], fromCamera = false) => {
     try {
       const res = await fetch(`${API_URL}/v1/sign-recognition/frames`, {
         method: "POST",
@@ -120,21 +125,38 @@ export function CounterMode() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as {
         predicted_gloss: string;
+        accepted: boolean;
         top_k: TopKItem[];
         sentence_text: string;
         latency_ms: number;
       };
+      if (fromCamera && !streamRef.current) return; // camera stopped while waiting
       setPredictedGloss(data.predicted_gloss);
       setTopK(data.top_k);
+      setLatencyMs(data.latency_ms);
+      setUnsure(!data.accepted);
+      if (!data.accepted) {
+        setStatusMsg(t("lowConfidence"));
+        return;
+      }
+      if (fromCamera) {
+        if (heldGlossRef.current === data.predicted_gloss) return; // same sign still held
+        heldGlossRef.current = data.predicted_gloss;
+      }
       setHistoryGlosses((prev) => [...prev.slice(-7), data.predicted_gloss]);
       setSentenceText(data.sentence_text);
-      setLatencyMs(data.latency_ms);
       setStatusMsg(t("recognizedAnnouncement", { gloss: data.predicted_gloss }));
       if (speakAuto) void speakText(data.sentence_text);
     } catch {
       setStatusMsg(t("apiOffline"));
     }
   };
+
+  // The camera loop outlives a render, so it must call the newest closure, not the first one.
+  const recognizeRef = useRef(recognizeFrames);
+  useEffect(() => {
+    recognizeRef.current = recognizeFrames;
+  });
 
   const simulateSign = async (gloss: string) => {
     try {
@@ -147,6 +169,7 @@ export function CounterMode() {
     } catch {
       // Deterministic offline fallback so counter UI remains verifiable without API
       setPredictedGloss(gloss);
+      setUnsure(false);
       setTopK([{ gloss, confidence: 0.92 }]);
       const nextHist = [...historyGlosses.slice(-7), gloss];
       setHistoryGlosses(nextHist);
@@ -157,10 +180,17 @@ export function CounterMode() {
     }
   };
 
+  const stopCamera = () => {
+    stopDetectionRef.current?.();
+    stopDetectionRef.current = null;
+    streamRef.current?.getTracks().forEach((tr) => tr.stop());
+    streamRef.current = null;
+    heldGlossRef.current = null;
+  };
+
   const toggleCamera = async () => {
     if (cameraActive) {
-      streamRef.current?.getTracks().forEach((tr) => tr.stop());
-      streamRef.current = null;
+      stopCamera();
       setCameraActive(false);
       return;
     }
@@ -177,18 +207,29 @@ export function CounterMode() {
       }
       setCameraActive(true);
       const session = await tryCreateMediaPipeHandSession();
+      if (streamRef.current !== stream) {
+        session?.close(); // camera was stopped while the model was loading
+        return;
+      }
       setMpReady(Boolean(session));
       if (session && videoRef.current) {
         const videoEl = videoRef.current;
         const interval = setInterval(() => {
-          if (!streamRef.current) {
-            clearInterval(interval);
-            session.close();
+          if (recognizingRef.current) return; // one request at a time
+          const frame = session.detectFromVideo(videoEl, performance.now());
+          if (!frame || frame.length === 0) {
+            heldGlossRef.current = null;
             return;
           }
-          const frame = session.detectFromVideo(videoEl, performance.now());
-          if (frame && frame.length > 0) void recognizeFrames([frame]);
+          recognizingRef.current = true;
+          void recognizeRef.current([frame], true).finally(() => {
+            recognizingRef.current = false;
+          });
         }, 500);
+        stopDetectionRef.current = () => {
+          clearInterval(interval);
+          session.close();
+        };
       }
     } catch {
       setStatusMsg(t("cameraUnavailable"));
@@ -196,7 +237,8 @@ export function CounterMode() {
   };
 
   useEffect(() => {
-    return () => streamRef.current?.getTracks().forEach((tr) => tr.stop());
+    return stopCamera;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only touches refs
   }, []);
 
   const submitCorrection = async (chosen: string) => {
@@ -336,6 +378,8 @@ export function CounterMode() {
               onClick={() => {
                 setHistoryGlosses([]);
                 setPredictedGloss(null);
+                setTopK([]);
+                setUnsure(false);
                 setSentenceText("");
               }}
             >
@@ -365,6 +409,11 @@ export function CounterMode() {
             <p className="mt-2 text-2xl font-bold" data-testid="recognized-sentence">
               {sentenceText || t("waitingForSigns")}
             </p>
+            {unsure ? (
+              <p className="mt-2 text-sm font-semibold" data-testid="low-confidence">
+                {t("lowConfidence")}
+              </p>
+            ) : null}
             {topK.length > 0 ? (
               <p className="mt-1 text-xs opacity-80">
                 Top-k:{" "}

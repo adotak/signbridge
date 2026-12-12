@@ -175,6 +175,7 @@
     "simulateSignsLabel": "Test with sample landmark frames:",
     "glossLabel": "Glosses",
     "waitingForSigns": "Waiting for signs…",
+    "lowConfidence": "Not sure about that sign, so it was not added. Please sign it again.",
     "recognizedAnnouncement": "Recognized sign {gloss}.",
     "speakAuto": "Speak automatically",
     "speakNow": "Speak",

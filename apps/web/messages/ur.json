@@ -175,6 +175,7 @@
     "simulateSignsLabel": "نمونہ لینڈ مارکس کے ساتھ آزمائیں:",
     "glossLabel": "اشارے",
     "waitingForSigns": "اشاروں کا انتظار…",
+    "lowConfidence": "اس اشارے کا یقین نہیں، اس لیے شامل نہیں کیا گیا۔ براہِ کرم دوبارہ اشارہ کریں۔",
     "recognizedAnnouncement": "اشارہ شناخت ہوا: {gloss}۔",
     "speakAuto": "خودکار آواز",
     "speakNow": "بولیں",

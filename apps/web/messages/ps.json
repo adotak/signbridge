@@ -175,6 +175,7 @@
     "simulateSignsLabel": "د نمونې نښو سره ازموینه:",
     "glossLabel": "اشارې",
     "waitingForSigns": "د اشارو په تمه…",
+    "lowConfidence": "د دې اشارې په اړه ډاډ نشته، نو ور زیاته نه شوه. مهرباني وکړئ بیا اشاره وکړئ.",
     "recognizedAnnouncement": "اشاره وپېژندل شوه: {gloss}.",
     "speakAuto": "په اتومات ډول غږ",
     "speakNow": "وغږېږه",
