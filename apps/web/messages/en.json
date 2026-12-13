@@ -134,6 +134,7 @@
       "reconnecting": "Reconnecting…",
       "disconnected": "Disconnected"
     },
+    "joinedElsewhere": "This call was opened somewhere else, so you left it here.",
     "midCallConsent": "Share speech/captions",
     "you": "You",
     "consentActive": "Translation consent active",

@@ -134,6 +134,7 @@
       "reconnecting": "بیا نښلول کېږي…",
       "disconnected": "پرې شوی"
     },
+    "joinedElsewhere": "دا اړیکه بل ځای کې پرانیستل شوه، نو دلته بنده شوه.",
     "midCallConsent": "خبرې/سرلیک شریک کړئ",
     "you": "تاسو",
     "consentActive": "د ژباړې اجازه فعاله ده",

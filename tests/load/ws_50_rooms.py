@@ -15,21 +15,31 @@ import json
 import os
 import statistics
 import time
+import urllib.request
 
 import websockets
 
 BASE_WS = os.environ.get("SIGNBRIDGE_WS_URL", "ws://127.0.0.1:8000")
+BASE_HTTP = BASE_WS.replace("ws", "http", 1)
 ROOMS = int(os.environ.get("LOAD_ROOMS", "50"))
+
+
+def call_token(room: str, name: str, role: str) -> str:
+    req = urllib.request.Request(
+        f"{BASE_HTTP}/v1/calls/rooms/{room}/token",
+        data=json.dumps({"display_name": name, "role": role, "consent_granted": True}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req) as res:
+        return json.load(res)["ws_token"]
 
 
 async def run_room(idx: int) -> float:
     room = f"load_{idx:03d}"
-    deaf_url = (
-        f"{BASE_WS}/v1/calls/{room}/ws?name=Deaf{idx}&role=deaf_signer&sign_lang=PSL&consent=true"
-    )
-    hear_url = (
-        f"{BASE_WS}/v1/calls/{room}/ws?name=Hear{idx}&role=hearing&sign_lang=ASL&consent=true"
-    )
+    deaf = await asyncio.to_thread(call_token, room, f"Deaf{idx}", "deaf_signer")
+    hear = await asyncio.to_thread(call_token, room, f"Hear{idx}", "hearing")
+    deaf_url = f"{BASE_WS}/v1/calls/{room}/ws?token={deaf}&sign_lang=PSL"
+    hear_url = f"{BASE_WS}/v1/calls/{room}/ws?token={hear}&sign_lang=ASL"
 
     async with websockets.connect(deaf_url) as ws_d, websockets.connect(hear_url) as ws_h:
         # Consume room_joined

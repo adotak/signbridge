@@ -234,7 +234,8 @@ class CallTokenOut(BaseModel):
     room_id: str
     participant_id: str
     transport: Literal["livekit", "ws_relay"]
-    token: str
+    token: str  # LiveKit token when transport is "livekit", otherwise same as ws_token
+    ws_token: str  # required as ?token= on ws_url
     ws_url: str
     livekit_url: str | None = None
 

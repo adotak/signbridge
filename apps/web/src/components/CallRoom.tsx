@@ -14,6 +14,10 @@ import { Button, LiveRegion, Select, Slider, Toggle } from "@signbridge/ui";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+// Close codes sent by the call room WebSocket.
+const WS_POLICY_VIOLATION = 1008; // token missing, invalid or expired
+const WS_REPLACED = 4001; // the same participant connected again elsewhere
+
 type Role = "deaf_signer" | "hard_of_hearing" | "hearing";
 type SignLang = "PSL" | "ASL";
 type ConnState = "idle" | "connecting" | "connected" | "reconnecting" | "disconnected";
@@ -207,26 +211,37 @@ export function CallRoom() {
     [signLang, speed],
   );
 
+  /** The API issues a call token only with explicit consent; it carries our name and role. */
+  const requestCallToken = useCallback(
+    async (targetRoom: string) => {
+      const res = await fetch(`${API_URL}/v1/calls/rooms/${encodeURIComponent(targetRoom)}/token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          display_name: displayName.trim() || "Participant",
+          role,
+          consent_granted: true,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return ((await res.json()) as { ws_token: string }).ws_token;
+    },
+    [displayName, role],
+  );
+
   const connectWs = useCallback(
-    (targetRoom: string, existingId?: string) => {
+    (targetRoom: string, token: string, isReconnect = false) => {
       intentionalLeave.current = false;
       setErrorMsg(null);
-      setConnState(existingId ? "reconnecting" : "connecting");
+      setConnState(isReconnect ? "reconnecting" : "connecting");
 
       const wsBase = API_URL.replace(/^http/, "ws");
-      const params = new URLSearchParams({
-        name: displayName.trim() || "Participant",
-        role,
-        sign_lang: signLang,
-        consent: "true",
-      });
-      if (existingId) params.set("participant_id", existingId);
+      const params = new URLSearchParams({ token, sign_lang: signLang });
 
       const ws = new WebSocket(`${wsBase}/v1/calls/${encodeURIComponent(targetRoom)}/ws?${params}`);
       wsRef.current = ws;
 
       ws.onopen = () => {
-        retryCount.current = 0;
         setConnState("connected");
       };
 
@@ -234,6 +249,7 @@ export function CallRoom() {
         try {
           const msg = JSON.parse(String(ev.data)) as Record<string, unknown>;
           if (msg.type === "room_joined") {
+            retryCount.current = 0; // only once the server has accepted our token
             setMyId(String(msg.participant_id));
             setParticipants((msg.participants as Participant[]) ?? []);
             setAnnouncement(t("joinedAnnouncement"));
@@ -269,20 +285,41 @@ export function CallRoom() {
         }
       };
 
-      ws.onclose = () => {
-        if (intentionalLeave.current) {
-          setConnState("idle");
-          return;
-        }
+      const scheduleReconnect = (needsNewToken: boolean) => {
         setConnState("reconnecting");
         const delay = Math.min(8000, 800 * Math.pow(2, retryCount.current));
         retryCount.current += 1;
         reconnectTimer.current = setTimeout(() => {
-          connectWs(targetRoom, myId ?? undefined);
+          if (!needsNewToken) {
+            connectWs(targetRoom, token, true);
+            return;
+          }
+          requestCallToken(targetRoom)
+            .then((fresh) => {
+              if (!intentionalLeave.current) connectWs(targetRoom, fresh, true);
+            })
+            .catch(() => {
+              if (!intentionalLeave.current) scheduleReconnect(true);
+            });
         }, delay);
       };
+
+      ws.onclose = (ev?: CloseEvent) => {
+        if (intentionalLeave.current) {
+          setConnState("idle");
+          return;
+        }
+        if (wsRef.current !== ws) return; // an older socket we already replaced
+        if (ev?.code === WS_REPLACED) {
+          wsRef.current = null;
+          setConnState("idle");
+          setErrorMsg(t("joinedElsewhere"));
+          return;
+        }
+        scheduleReconnect(ev?.code === WS_POLICY_VIOLATION);
+      };
     },
-    [displayName, role, signLang, handleIncomingTurn, myId, t],
+    [signLang, handleIncomingTurn, requestCallToken, t],
   );
 
   useEffect(() => {
@@ -316,7 +353,11 @@ export function CallRoom() {
         return;
       }
     }
-    connectWs(targetRoom);
+    try {
+      connectWs(targetRoom, await requestCallToken(targetRoom));
+    } catch {
+      setErrorMsg(t("apiUnreachable"));
+    }
   };
 
   const leaveCall = () => {

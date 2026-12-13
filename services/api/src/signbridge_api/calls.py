@@ -9,6 +9,7 @@ Design:
 
 from __future__ import annotations
 
+import contextlib
 import json
 import time
 import uuid
@@ -18,7 +19,7 @@ from pathlib import Path
 from typing import Annotated
 
 import jwt
-from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 
 from signbridge_nlp.gloss import RuleBasedTranslator, load_translator
 
@@ -29,6 +30,12 @@ from .schemas import CallRoomCreateIn, CallRoomOut, CallTokenIn, CallTokenOut
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 
 calls_router = APIRouter(prefix="/v1/calls", tags=["calls"])
+
+# Distinct issuer: a login token can't join a call, and a call token can't act as a login.
+CALL_TOKEN_ISSUER = "signbridge-call"  # noqa: S105
+CALL_TOKEN_TTL = timedelta(hours=2)
+WS_POLICY_VIOLATION = 1008
+WS_REPLACED = 4001  # the same participant connected again from somewhere else
 
 SPEAKER_COLORS = [
     "#0b4f9c",
@@ -108,6 +115,33 @@ def _mint_livekit_token(
     return jwt.encode(payload, settings.livekit_api_secret or "", algorithm="HS256")
 
 
+def _mint_ws_token(settings: Settings, room_id: str, participant_id: str, body: CallTokenIn) -> str:
+    payload = {
+        "iss": CALL_TOKEN_ISSUER,
+        "sub": participant_id,
+        "room": room_id,
+        "name": body.display_name,
+        "role": body.role,
+        "exp": int((datetime.now(UTC) + CALL_TOKEN_TTL).timestamp()),
+    }
+    return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+
+
+def _verify_ws_token(settings: Settings, room_id: str, token: str) -> dict[str, str] | None:
+    """Return the token's claims, or None if it is invalid, expired, or for another room."""
+    try:
+        claims: dict[str, str] = jwt.decode(
+            token,
+            settings.jwt_secret,
+            algorithms=[settings.jwt_algorithm],
+            issuer=CALL_TOKEN_ISSUER,
+            options={"require": ["exp", "iss", "sub", "room", "name", "role"]},
+        )
+    except jwt.PyJWTError:
+        return None
+    return claims if claims["room"] == room_id else None
+
+
 @calls_router.post("/rooms", response_model=CallRoomOut, status_code=201)
 def create_room(body: CallRoomCreateIn, settings: SettingsDep) -> CallRoomOut:
     try:
@@ -158,43 +192,42 @@ def issue_call_token(
     _get_or_create_room(room_id)
     participant_id = f"p_{uuid.uuid4().hex[:8]}"
     has_lk = bool(settings.livekit_url and settings.livekit_api_key and settings.livekit_api_secret)
-    if has_lk:
-        token = _mint_livekit_token(settings, room_id, participant_id, body.display_name)
-    else:
-        token = jwt.encode(
-            {
-                "sub": participant_id,
-                "room": room_id,
-                "name": body.display_name,
-                "role": body.role,
-                "exp": int((datetime.now(UTC) + timedelta(hours=2)).timestamp()),
-            },
-            settings.jwt_secret,
-            algorithm=settings.jwt_algorithm,
-        )
+    ws_token = _mint_ws_token(settings, room_id, participant_id, body)
+    token = (
+        _mint_livekit_token(settings, room_id, participant_id, body.display_name)
+        if has_lk
+        else ws_token
+    )
     return CallTokenOut(
         room_id=room_id,
         participant_id=participant_id,
         transport="livekit" if has_lk else "ws_relay",
         token=token,
+        ws_token=ws_token,
         ws_url=f"/v1/calls/{room_id}/ws",
         livekit_url=settings.livekit_url if has_lk else None,
     )
 
 
+def _remove_participant(room: RoomState, participant: ParticipantState) -> None:
+    """Remove this connection only, never a newer one that reuses the same participant id."""
+    if room.participants.get(participant.participant_id) is participant:
+        del room.participants[participant.participant_id]
+
+
 async def _broadcast(
     room: RoomState, payload: dict[str, object], exclude: str | None = None
 ) -> None:
-    stale: list[str] = []
+    stale: list[ParticipantState] = []
     for pid, p in list(room.participants.items()):
         if exclude and pid == exclude:
             continue
         try:
             await p.ws.send_json(payload)
         except Exception:
-            stale.append(pid)
-    for pid in stale:
-        room.participants.pop(pid, None)
+            stale.append(p)
+    for p in stale:
+        _remove_participant(room, p)
 
 
 def _participants_snapshot(room: RoomState) -> list[dict[str, object]]:
@@ -215,34 +248,41 @@ def _participants_snapshot(room: RoomState) -> list[dict[str, object]]:
 async def call_room_ws(
     websocket: WebSocket,
     room_id: str,
-    participant_id: str | None = None,
-    name: str = "Participant",
-    role: str = "deaf_signer",
-    sign_lang: str = "PSL",
-    consent: bool = False,
+    token: str = "",
+    sign_lang: Annotated[str, Query(pattern=r"^[A-Z]{2,5}$")] = "PSL",
     settings: Settings = Depends(get_settings),
 ) -> None:
+    """Join a call. Who you are comes only from the signed token, never from the URL.
+
+    Tokens are issued by POST /rooms/{room_id}/token, which requires explicit consent.
+    """
     await websocket.accept()
-    if not consent:
+    claims = _verify_ws_token(settings, room_id, token)
+    if claims is None:
         await websocket.send_json(
-            {"type": "error", "detail": "Explicit translation consent is required to join."}
+            {"type": "error", "detail": "Call token is missing, invalid or expired."}
         )
-        await websocket.close(code=1008)
+        await websocket.close(code=WS_POLICY_VIOLATION)
         return
 
-    pid = participant_id or f"p_{uuid.uuid4().hex[:8]}"
-    room = _get_or_create_room(room_id, sign_lang.upper())
-    color = room.next_color()
+    pid = claims["sub"]
+    room = _get_or_create_room(room_id, sign_lang)
+    previous = room.participants.get(pid)
+    color = previous.color if previous else room.next_color()
     participant = ParticipantState(
         participant_id=pid,
-        display_name=name[:60],
-        role=role,
+        display_name=claims["name"],
+        role=claims["role"],
         color=color,
         consent_granted=True,
-        sign_language=sign_lang.upper(),
+        sign_language=sign_lang,
         ws=websocket,
     )
     room.participants[pid] = participant
+    if previous is not None:
+        # Reconnect: drop the old connection, which may already be dead.
+        with contextlib.suppress(Exception):
+            await previous.ws.close(code=WS_REPLACED)
 
     await websocket.send_json(
         {
@@ -270,6 +310,10 @@ async def call_room_ws(
                 msg = json.loads(raw)
             except json.JSONDecodeError:
                 await websocket.send_json({"type": "error", "detail": "Invalid JSON."})
+                continue
+
+            if not isinstance(msg, dict):
+                await websocket.send_json({"type": "error", "detail": "Invalid message."})
                 continue
 
             kind = msg.get("type")
@@ -359,7 +403,7 @@ async def call_room_ws(
     except WebSocketDisconnect:
         pass
     finally:
-        room.participants.pop(pid, None)
+        _remove_participant(room, participant)
         await _broadcast(
             room,
             {"type": "participants", "participants": _participants_snapshot(room)},

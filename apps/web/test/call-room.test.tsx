@@ -11,7 +11,7 @@ class MockWebSocket {
   sent: string[] = [];
   onopen: (() => void) | null = null;
   onmessage: ((ev: { data: string }) => void) | null = null;
-  onclose: (() => void) | null = null;
+  onclose: ((ev?: { code: number }) => void) | null = null;
 
   constructor(public url: string) {
     MockWebSocket.instances.push(this);
@@ -32,7 +32,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+let tokensIssued = 0;
+
 beforeEach(() => {
+  tokensIssued = 0;
   vi.stubGlobal("WebSocket", MockWebSocket);
   vi.stubGlobal(
     "fetch",
@@ -40,7 +43,12 @@ beforeEach(() => {
       Promise.resolve({
         ok: true,
         json: () =>
-          Promise.resolve({ room_id: "room1234", sign_language: "PSL", transport: "ws_relay" }),
+          Promise.resolve({
+            room_id: "room1234",
+            sign_language: "PSL",
+            transport: "ws_relay",
+            ws_token: `tok${++tokensIssued}`,
+          }),
       }),
     ),
   );
@@ -138,5 +146,48 @@ describe("CallRoom (Phase 3)", () => {
     });
 
     expect(screen.getByTestId("speaker-caption").textContent).toBe("Are you ready?");
+  });
+
+  describe("call token", () => {
+    const tokenOf = (i: number) =>
+      new URL(MockWebSocket.instances[i]!.url).searchParams.get("token");
+
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    async function join() {
+      setup();
+      fireEvent.click(screen.getByRole("switch", { name: /I consent/ }));
+      fireEvent.click(screen.getByRole("button", { name: "Join call" }));
+      await act(() => vi.advanceTimersByTimeAsync(10));
+    }
+    async function drop(i: number, code: number) {
+      act(() => MockWebSocket.instances[i]!.onclose?.({ code }));
+      await act(() => vi.advanceTimersByTimeAsync(9000));
+    }
+
+    it("joins with the issued token and puts no identity in the URL", async () => {
+      await join();
+      expect(tokenOf(0)).toMatch(/^tok/);
+      const params = new URL(MockWebSocket.instances[0]!.url).searchParams;
+      expect([...params.keys()].sort()).toEqual(["sign_lang", "token"]);
+    });
+
+    it("reuses the token after a dropped connection, and gets a new one if it is rejected", async () => {
+      await join();
+      const first = tokenOf(0);
+      await drop(0, 1006);
+      expect(tokenOf(1)).toBe(first);
+      await drop(1, 1008);
+      expect(tokenOf(2)).toMatch(/^tok/);
+      expect(tokenOf(2)).not.toBe(first);
+    });
+
+    it("does not fight for the call when it is opened somewhere else", async () => {
+      await join();
+      await drop(0, 4001);
+      expect(MockWebSocket.instances).toHaveLength(1);
+      expect(screen.getByRole("alert").textContent).toContain("somewhere else");
+    });
   });
 });

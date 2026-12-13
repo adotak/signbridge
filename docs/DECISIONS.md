@@ -122,3 +122,12 @@ sign was added again every 500 ms.
 held in front of the camera counts once, until another sign is accepted or the hand leaves the frame.
 **Consequences:** The cutoff is tuned on synthetic samples only. A confident prediction can still be wrong,
 so it must be re-tuned on real signer data.
+
+## ADR-0016 — Call rooms require a signed, room-scoped token
+**Context:** The call WebSocket trusted `participant_id`, `name` and `consent` from the URL, so anyone could
+take over another participant's place or skip consent.
+**Decision:** `POST /v1/calls/rooms/{room_id}/token` always returns a `ws_token` (issuer `signbridge-call`,
+valid for 2 hours, one room), and the WebSocket takes identity only from it. Reconnecting with the same token
+replaces the old connection, which closes with code 4001. Bad tokens close with 1008.
+**Consequences:** Clients must request a token before connecting. Anyone who knows a room code can still join
+as a new participant, so room codes should be shared privately.
