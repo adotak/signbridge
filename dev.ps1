@@ -13,7 +13,7 @@ function Pn { pnpm @args; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
 switch ($Target) {
   "dev"       { docker compose up --build }
   "down"      { docker compose down }
-  "install"   { Uv sync; Pn install }
+  "install"   { Uv sync; Pn install; Pn --filter "./packages/*" build }
   "gen"       { Pn gen:types; Uv run python services/nlp/scripts/gen_models.py }
   "test"      { Uv run pytest; Pn -r test }
   "lint"      { Uv run ruff check services data; Uv run mypy services/api/src services/nlp/src }

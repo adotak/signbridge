@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import secrets
 import uuid
 from datetime import UTC, datetime
@@ -20,8 +21,15 @@ from .security import CurrentPrincipal
 phase6 = APIRouter(prefix="/v1")
 
 # In-memory dev stores for Phase 6 proposals & dev keys (backed by audit_log for traceability)
+# STUB: lost on restart and not shared between API replicas. See docs/STUBS.md (S18).
 _PROPOSALS: dict[str, dict[str, object]] = {}
+_VOTES: dict[str, dict[str, str]] = {}  # proposal id -> user id -> "up" | "down"
 _DEV_KEYS: dict[str, dict[str, object]] = {}
+
+# A dot ends a sentence only before whitespace, so "2.5 mg" stays whole. Titles don't end one.
+_SENTENCE_END_RE = re.compile(
+    r"(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)(?<!\bProf\.)(?<=[.!?])\s+|(?<=[۔؟])\s*|\n+"
+)
 
 
 class ProposalIn(BaseModel):
@@ -80,10 +88,15 @@ def vote_proposal(
     prop = _PROPOSALS.get(proposal_id)
     if prop is None:
         raise ProblemError(404, "Not found", f"Proposal '{proposal_id}' not found.")
-    if body.vote == "up":
-        prop["votes_up"] = int(str(prop["votes_up"])) + 1
-    else:
-        prop["votes_down"] = int(str(prop["votes_down"])) + 1
+    # One vote per account: repeating it changes nothing, and the other choice replaces it.
+    votes = _VOTES.setdefault(proposal_id, {})
+    voter = str(principal.user_id)
+    if votes.get(voter) == body.vote:
+        return prop
+    votes[voter] = body.vote
+    cast = list(votes.values())
+    prop["votes_up"] = cast.count("up")
+    prop["votes_down"] = cast.count("down")
     session.add(
         AuditLog(
             actor_id=str(principal.user_id),
@@ -99,10 +112,10 @@ def vote_proposal(
 @phase6.post("/summaries", tags=["summaries"])
 def summarize_transcript(body: SummaryIn) -> dict[str, object]:
     """Deterministic extractive summary + action items (no external LLM required)."""
-    sentences = [s.strip() for s in body.transcript.replace("\n", " ").split(".") if s.strip()]
-    summary = ". ".join(sentences[:3]) + ("." if sentences else "")
+    sentences = [s.strip() for s in _SENTENCE_END_RE.split(body.transcript) if s.strip(" .")]
+    summary = " ".join(s if s[-1] in ".!?۔؟" else f"{s}." for s in sentences[:3])
     action_items = [
-        s
+        s.rstrip(".۔")
         for s in sentences
         if any(k in s.lower() for k in ("please", "bring", "need", "ask", "check"))
     ][:5]

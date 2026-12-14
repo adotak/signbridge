@@ -19,7 +19,7 @@ make dev            # or on Windows: ./dev.ps1 dev
 ### Option B — Local dev without Docker (SQLite + Next.js dev server)
 Prerequisites: Node 20+, pnpm 10+, Python 3.11+, `uv`.
 ```bash
-make install        # or: ./dev.ps1 install
+make install        # or: ./dev.ps1 install   (also builds packages/*, which the apps import)
 make gen            # regenerate TS + Pydantic SignScript types
 # Terminal 1:
 make api            # or: ./dev.ps1 api
@@ -77,6 +77,9 @@ make test           # pytest + vitest across all packages
 make lint           # ruff + mypy + prettier
 make typecheck      # TypeScript strict across all workspaces
 ```
+
+The apps and tests import the built output of `packages/*`. `make install` builds it. After changing or pulling
+changes to those packages, or if you see "Failed to resolve entry for package", rebuild with `pnpm -r build`.
 
 ## Documentation
 

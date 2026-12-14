@@ -1,9 +1,16 @@
+# Before applying, create the secret this reads (see "Deploying to Kubernetes" in docs/RUNBOOK.md).
+# Without it the pod does not start.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: signbridge-api
 spec:
-  replicas: 2
+  # Keep this at 1. Call rooms, media jobs, proposals and developer keys live in the API's memory,
+  # so with more replicas two people in the same call could reach different pods and never meet.
+  # Move that state to Redis/Postgres before scaling out or adding an autoscaler.
+  replicas: 1
+  strategy:
+    type: Recreate # never run two copies side by side, for the same reason
   selector:
     matchLabels:
       app: signbridge-api
@@ -20,6 +27,12 @@ spec:
           image: ghcr.io/adotak/signbridge-api:latest
           ports:
             - containerPort: 8000
+          env:
+            - name: SIGNBRIDGE_ENV
+              value: production
+          envFrom:
+            - secretRef:
+                name: signbridge-api
           readinessProbe:
             httpGet:
               path: /healthz
@@ -33,22 +46,3 @@ spec:
             limits:
               cpu: "1000m"
               memory: "1Gi"
----
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: signbridge-api-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: signbridge-api
-  minReplicas: 2
-  maxReplicas: 10
-  metrics:
-    - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: 70

@@ -131,3 +131,12 @@ valid for 2 hours, one room), and the WebSocket takes identity only from it. Rec
 replaces the old connection, which closes with code 4001. Bad tokens close with 1008.
 **Consequences:** Clients must request a token before connecting. Anyone who knows a room code can still join
 as a new participant, so room codes should be shared privately.
+
+## ADR-0017 — Deployments fail closed, and run as a single replica for now
+**Context:** The Kubernetes manifest set no environment, so the API would have run in development mode on
+SQLite with the JWT secret published in this repository, letting anyone forge a login or an admin token. It
+also ran 2–10 replicas while call rooms live in one process's memory.
+**Decision:** `Settings` rejects the development secret and SQLite when `SIGNBRIDGE_ENV` is `staging` or
+`production`, and rejects unknown environment names. The API image defaults to `production`. The manifest
+reads a Kubernetes secret, runs one replica, and has no autoscaler.
+**Consequences:** Scaling out needs the in-memory state (STUBS S18) moved to shared storage first.
