@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
+from pydantic import ValidationError
 
 from signbridge_nlp.gloss import load_translator
 
@@ -92,6 +93,9 @@ async def ws_transcribe_and_sign(
             except json.JSONDecodeError:
                 await websocket.send_json({"type": "error", "detail": "Invalid JSON payload."})
                 continue
+            if not isinstance(payload, dict):
+                await websocket.send_json({"type": "error", "detail": "Invalid message."})
+                continue
 
             kind = payload.get("type")
             if kind == "ping":
@@ -112,13 +116,19 @@ async def ws_transcribe_and_sign(
                     }
                 )
                 if is_final:
-                    script = translator.translate(
-                        text,
-                        source_lang=src_lang,
-                        t_start=payload.get("t_start"),
-                        t_end=payload.get("t_end"),
-                        speaker_id=speaker_id,
-                    )
+                    try:
+                        script = translator.translate(
+                            text,
+                            source_lang=src_lang,
+                            t_start=payload.get("t_start"),
+                            t_end=payload.get("t_end"),
+                            speaker_id=speaker_id,
+                        )
+                    except ValidationError:
+                        await websocket.send_json(
+                            {"type": "error", "detail": "Invalid caption timing or speaker."}
+                        )
+                        continue
                     await websocket.send_json(
                         {
                             "type": "sign_script",

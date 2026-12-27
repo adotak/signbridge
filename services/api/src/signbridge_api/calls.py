@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import math
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -65,6 +66,7 @@ class RoomState:
     sign_language: str
     participants: dict[str, ParticipantState] = field(default_factory=dict)
     color_idx: int = 0
+    last_active: float = field(default_factory=time.monotonic)
 
     def next_color(self) -> str:
         c = SPEAKER_COLORS[self.color_idx % len(SPEAKER_COLORS)]
@@ -73,6 +75,7 @@ class RoomState:
 
 
 _ROOMS: dict[str, RoomState] = {}
+EMPTY_ROOM_TTL_S = 2 * 60 * 60  # as long as a call token stays valid
 _TRANSLATORS: dict[str, RuleBasedTranslator] = {}
 
 
@@ -85,7 +88,23 @@ def _get_translator(sign_language: str, settings: Settings) -> RuleBasedTranslat
     return _TRANSLATORS[code]
 
 
+def _prune_empty_rooms() -> None:
+    """Forget rooms nobody has used for a while, so abandoned rooms don't pile up in memory."""
+    cutoff = time.monotonic() - EMPTY_ROOM_TTL_S
+    for room_id, room in list(_ROOMS.items()):
+        if not room.participants and room.last_active < cutoff:
+            del _ROOMS[room_id]
+
+
+def _sent_at_ms(value: object) -> int:
+    """The sender's timestamp, or the current time if it isn't a usable number."""
+    if isinstance(value, int | float) and math.isfinite(value) and value > 0:
+        return int(value)
+    return int(time.time() * 1000)
+
+
 def _get_or_create_room(room_id: str, sign_language: str = "PSL") -> RoomState:
+    _prune_empty_rooms()
     room = _ROOMS.get(room_id)
     if room is None:
         room = RoomState(room_id=room_id, title=f"Room {room_id}", sign_language=sign_language)
@@ -151,6 +170,7 @@ def create_room(body: CallRoomCreateIn, settings: SettingsDep) -> CallRoomOut:
             422, "Unsupported sign language", f"'{body.sign_language}' is not supported."
         ) from exc
 
+    _prune_empty_rooms()
     room_id = uuid.uuid4().hex[:8]
     room = RoomState(room_id=room_id, title=body.title, sign_language=body.sign_language.upper())
     _ROOMS[room_id] = room
@@ -213,6 +233,7 @@ def _remove_participant(room: RoomState, participant: ParticipantState) -> None:
     """Remove this connection only, never a newer one that reuses the same participant id."""
     if room.participants.get(participant.participant_id) is participant:
         del room.participants[participant.participant_id]
+        room.last_active = time.monotonic()
 
 
 async def _broadcast(
@@ -340,7 +361,7 @@ async def call_room_ws(
                 if not text:
                     continue
                 is_final = bool(msg.get("final", True))
-                t_sent_ms = int(msg.get("t_sent_ms") or time.time() * 1000)
+                t_sent_ms = _sent_at_ms(msg.get("t_sent_ms"))
 
                 # Translate per target sign language requested by listeners in the room.
                 target_langs = {p.sign_language for p in room.participants.values()}
@@ -396,7 +417,9 @@ async def call_room_ws(
                 target = str(msg.get("target_id", ""))
                 dest = room.participants.get(target)
                 if dest is not None:
-                    await dest.ws.send_json({**msg, "from_id": pid})
+                    # The peer may have just dropped; that must not end the sender's call.
+                    with contextlib.suppress(Exception):
+                        await dest.ws.send_json({**msg, "from_id": pid})
                 continue
 
             await websocket.send_json({"type": "error", "detail": f"Unknown message '{kind}'."})

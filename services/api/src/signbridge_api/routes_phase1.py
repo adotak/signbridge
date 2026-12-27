@@ -35,6 +35,7 @@ phase1 = APIRouter(prefix="/v1")
 
 # In-memory job store for Phase 1 dev; backed by MediaCache fingerprint in Postgres.
 _MEDIA_JOBS: dict[str, MediaJobOut] = {}
+MAX_MEDIA_JOBS = 500
 
 
 @lru_cache(maxsize=16)
@@ -127,6 +128,8 @@ def process_media(
         notice=notice,
     )
     _MEDIA_JOBS[job_id] = job
+    while len(_MEDIA_JOBS) > MAX_MEDIA_JOBS:
+        _MEDIA_JOBS.pop(next(iter(_MEDIA_JOBS)), None)  # oldest first
     return job
 
 

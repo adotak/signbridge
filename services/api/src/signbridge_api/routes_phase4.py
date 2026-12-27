@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 
 from signbridge_recognition import (
     PrototypeLandmarkRecognizer,
@@ -32,6 +32,9 @@ from .schemas import (
 from .security import CurrentPrincipal
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
+# The code becomes part of a file name, so only plain language codes are allowed.
+SignLangQuery = Annotated[str, Query(pattern=r"^[A-Z]{2,5}$")]
+MAX_LIVE_GLOSSES = 32
 
 phase4 = APIRouter(prefix="/v1")
 _tts_service = CachedTTSService(StubTTSAdapter())
@@ -69,7 +72,9 @@ def recognize_frames(body: RecognitionFramesIn, settings: SettingsDep) -> Recogn
 
 @phase4.get("/sign-recognition/sample-frame", tags=["recognition"])
 def sample_frame(
-    gloss: str = "HELLO", sign_language: str = "PSL", settings: Settings = Depends(get_settings)
+    settings: SettingsDep,
+    gloss: Annotated[str, Query(min_length=1, max_length=120)] = "HELLO",
+    sign_language: SignLangQuery = "PSL",
 ) -> dict[str, object]:
     """Return a clean synthetic landmark frame for `gloss` (demo/testing helper)."""
     rec = _recognizer(sign_language.upper(), str(settings.lexicon_dir))
@@ -138,8 +143,8 @@ def synthesize_tts(body: TTSIn) -> TTSOut:
 @phase4.websocket("/live/recognize")
 async def ws_live_recognize(
     websocket: WebSocket,
-    sign_lang: str = "PSL",
-    target_lang: str = "en",
+    sign_lang: SignLangQuery = "PSL",
+    target_lang: Annotated[str, Query(pattern=r"^(en|ur|ps)$")] = "en",
     settings: Settings = Depends(get_settings),
 ) -> None:
     await websocket.accept()
@@ -151,7 +156,13 @@ async def ws_live_recognize(
     try:
         while True:
             raw = await websocket.receive_text()
-            msg = json.loads(raw)
+            try:
+                msg = json.loads(raw)
+            except json.JSONDecodeError:
+                msg = None
+            if not isinstance(msg, dict):
+                await websocket.send_json({"type": "error", "detail": "Invalid message."})
+                continue
             kind = msg.get("type")
             if kind == "ping":
                 await websocket.send_json({"type": "pong"})
@@ -163,9 +174,14 @@ async def ws_live_recognize(
                 frames = msg.get("frames") or []
                 if not frames:
                     continue
-                res = rec.predict(frames, sign_language=sign_lang, top_k=5)
+                try:
+                    res = rec.predict(frames, sign_language=sign_lang, top_k=5)
+                except (TypeError, ValueError, IndexError):
+                    await websocket.send_json({"type": "error", "detail": "Invalid frames."})
+                    continue
                 if res.accepted and gloss_buffer[-1:] != [res.predicted_gloss]:
                     gloss_buffer.append(res.predicted_gloss)
+                    del gloss_buffer[:-MAX_LIVE_GLOSSES]
                 sentence = gloss_to_sentence(gloss_buffer, target_lang=target_lang)
                 await websocket.send_json(
                     {
