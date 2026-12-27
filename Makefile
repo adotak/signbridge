@@ -12,6 +12,7 @@ down:
 install:
 	uv sync
 	pnpm install
+	pnpm -r --filter './packages/*' build
 
 gen:               ## Regenerate SignScript types (TS + Pydantic) from the JSON Schema
 	pnpm gen:types

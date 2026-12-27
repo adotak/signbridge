@@ -89,6 +89,10 @@ export function VideoSignPlayer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<AvatarRenderer | null>(null);
+  /** Captions being shown: the sample lesson until the user uploads their own. */
+  const captionsRef = useRef(SAMPLE_LESSON_VTT);
+  const videoUrlRef = useRef<string | null>(null);
+  const latestRequest = useRef(0);
 
   const [signLang, setSignLang] = useState<SignLang>("PSL");
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
@@ -135,6 +139,13 @@ export function VideoSignPlayer() {
 
   // Translate a VTT/SRT string via API (with honest offline fallback).
   const processCaptions = async (vttText: string, lang: SignLang) => {
+    const request = ++latestRequest.current;
+    captionsRef.current = vttText;
+    const applyDuration = (loaded: ParsedCue[]) => {
+      if (videoUrlRef.current || !loaded.length) return; // the video sets its own length
+      const end = loaded[loaded.length - 1]!.t_end;
+      setDuration(vttText === SAMPLE_LESSON_VTT ? Math.max(SAMPLE_DURATION_S, end) : end);
+    };
     setApiNotice(null);
     try {
       const res = await fetch(`${API_URL}/v1/media/process`, {
@@ -148,25 +159,26 @@ export function VideoSignPlayer() {
         sign_scripts: SignScript[];
         notice?: string | null;
       };
+      if (request !== latestRequest.current) return; // a newer choice replaced this one
       setCues(job.cues);
       setScripts(job.sign_scripts);
-      if (job.cues.length) {
-        setDuration(Math.max(SAMPLE_DURATION_S, job.cues[job.cues.length - 1]!.t_end));
-      }
+      applyDuration(job.cues);
       if (job.notice) setApiNotice(job.notice);
       setAnnouncement(t("loadedCount", { count: job.cues.length, lang }));
     } catch {
+      if (request !== latestRequest.current) return;
       const parsed = parseVttClient(vttText);
       setCues(parsed);
+      applyDuration(parsed);
       setScripts(parsed.map((c) => fallbackScriptForCue(c, lang)));
       setApiNotice(t("offlineFallback"));
       setAnnouncement(t("loadedCount", { count: parsed.length, lang }));
     }
   };
 
-  // Load built-in 2-minute sample lesson on mount & when sign language changes.
+  // Load the sample lesson on mount, and re-translate the current captions on a language change.
   useEffect(() => {
-    void processCaptions(SAMPLE_LESSON_VTT, signLang);
+    void processCaptions(captionsRef.current, signLang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signLang]);
 
@@ -251,12 +263,19 @@ export function VideoSignPlayer() {
     setActiveEntry(state.entry);
   }, [timeline, currentTime]);
 
+  useEffect(() => {
+    return () => {
+      if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
+    };
+  }, []);
+
   const togglePlay = () => {
     const v = videoRef.current;
     if (v && videoUrl) {
       if (v.paused) void v.play();
       else v.pause();
     } else {
+      if (!playing && currentTime >= duration) setCurrentTime(0); // play again from the start
       setPlaying((p) => !p);
     }
   };
@@ -278,7 +297,8 @@ export function VideoSignPlayer() {
   const handleVideoUpload = (file: File | undefined) => {
     if (!file) return;
     if (videoUrl) URL.revokeObjectURL(videoUrl);
-    setVideoUrl(URL.createObjectURL(file));
+    videoUrlRef.current = URL.createObjectURL(file);
+    setVideoUrl(videoUrlRef.current);
     setCurrentTime(0);
     setPlaying(false);
   };

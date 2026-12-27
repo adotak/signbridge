@@ -4,7 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 test("hello avatar page renders, is RTL-capable and passes axe", async ({ page }) => {
   await page.goto("/en/hello-avatar");
   await expect(page.getByRole("heading", { level: 1, name: "Hello avatar" })).toBeVisible();
-  await expect(page.getByTestId("avatar-canvas").or(page.getByRole("alert"))).toBeVisible();
+  await expect(
+    page.getByTestId("avatar-canvas").or(page.locator("main").getByRole("alert")),
+  ).toBeVisible();
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
     .analyze();

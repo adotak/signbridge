@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { buildTimeline, type SignScript } from "@signbridge/sign-core";
+import { buildTimeline, type SignScript, type Token } from "@signbridge/sign-core";
 import type { AvatarRenderer } from "@signbridge/avatar";
 import { Button, LiveRegion, Select, Slider, Toggle } from "@signbridge/ui";
 import { tryCreateMediaPipeHandSession, type LandmarkFrame } from "@/lib/landmarks";
@@ -12,6 +12,11 @@ const DEMO_SIGNS = ["HELLO", "HELP", "MEDICINE", "PAIN", "DOCTOR", "THANK-YOU"] 
 
 type SignLang = "PSL" | "ASL";
 type OutputLang = "en" | "ur";
+
+function tokenLabel(tok: Token): string {
+  if (tok.type === "sign") return tok.gloss;
+  return tok.type === "fingerspell" ? `FS:${tok.text}` : `#${tok.value}`;
+}
 
 interface TopKItem {
   gloss: string;
@@ -58,6 +63,7 @@ export function CounterMode() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<AvatarRenderer | null>(null);
+  const signingRaf = useRef(0);
 
   // Mount Three.js avatar for the hearing -> sign side
   useEffect(() => {
@@ -170,12 +176,13 @@ export function CounterMode() {
       // Deterministic offline fallback so counter UI remains verifiable without API
       setPredictedGloss(gloss);
       setUnsure(false);
-      setTopK([{ gloss, confidence: 0.92 }]);
+      setTopK([]); // no model ran, so there is no confidence to show
+      setStatusMsg(t("apiOffline"));
       const nextHist = [...historyGlosses.slice(-7), gloss];
       setHistoryGlosses(nextHist);
       const sent = nextHist.map((g) => g.toLowerCase().replace("-", " ")).join(" ") + ".";
       setSentenceText(sent.charAt(0).toUpperCase() + sent.slice(1));
-      setLatencyMs(1.2);
+      setLatencyMs(null);
       if (speakAuto) void speakText(sent);
     }
   };
@@ -232,12 +239,17 @@ export function CounterMode() {
         };
       }
     } catch {
+      stopCamera(); // never leave the camera on after a failed start
+      setCameraActive(false);
       setStatusMsg(t("cameraUnavailable"));
     }
   };
 
   useEffect(() => {
-    return stopCamera;
+    return () => {
+      stopCamera();
+      cancelAnimationFrame(signingRaf.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only touches refs
   }, []);
 
@@ -293,20 +305,20 @@ export function CounterMode() {
         source: { ...script.source, t_start: now, t_end: now + 3 },
       };
       const tl = buildTimeline(timed, { startAt: now });
+      rendererRef.current?.loadScripts([timed]);
+      cancelAnimationFrame(signingRaf.current);
+      const end = tl.entries[tl.entries.length - 1]?.tEnd ?? now;
+      const play = () => {
+        const time = performance.now() / 1000;
+        const entry =
+          rendererRef.current?.syncTime(tl, time).entry ??
+          tl.entries.find((e) => time >= e.tStart && time < e.tEnd);
+        if (entry) setAvatarGloss(tokenLabel(entry.token));
+        if (time <= end + 0.2) signingRaf.current = requestAnimationFrame(play);
+      };
       const firstTok = tl.entries[0]?.token;
-      setAvatarGloss(
-        firstTok
-          ? firstTok.type === "sign"
-            ? firstTok.gloss
-            : firstTok.type === "fingerspell"
-              ? `FS:${firstTok.text}`
-              : `#${firstTok.value}`
-          : "—",
-      );
-      if (rendererRef.current) {
-        rendererRef.current.loadScripts([timed]);
-        rendererRef.current.syncTime(tl, now + 0.05);
-      }
+      setAvatarGloss(firstTok ? tokenLabel(firstTok) : "—");
+      signingRaf.current = requestAnimationFrame(play);
     } catch {
       setAvatarGloss(clean.toUpperCase());
     }
@@ -336,7 +348,7 @@ export function CounterMode() {
       </div>
 
       {/* Split-screen Counter Mode */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* LEFT: Signer -> Text -> Speech */}
         <section
           aria-labelledby="signer-side-title"
@@ -485,7 +497,7 @@ export function CounterMode() {
                   onChange={(e) => setCorrectionText(e.target.value)}
                   placeholder={t("correctionPlaceholder")}
                   aria-label={t("correctionPlaceholder")}
-                  className="min-h-11 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
+                  className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
                 />
                 <Button onClick={() => void submitCorrection(correctionText || "UNKNOWN")}>
                   {t("submitCorrection")}
@@ -537,7 +549,7 @@ export function CounterMode() {
               onChange={(e) => setHearingInput(e.target.value)}
               placeholder={t("hearingInputPlaceholder")}
               aria-label={t("hearingInputPlaceholder")}
-              className="min-h-11 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
+              className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
             />
             <Button type="submit">{t("sendToSigner")}</Button>
           </form>

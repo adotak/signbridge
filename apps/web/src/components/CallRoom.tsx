@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildTimeline,
@@ -52,6 +52,7 @@ interface SignerUtterance {
 
 export function CallRoom() {
   const t = useTranslations("call");
+  const locale = useLocale();
 
   // Join / setup state
   const [roomId, setRoomId] = useState("");
@@ -85,6 +86,8 @@ export function CallRoom() {
   const reconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const retryCount = useRef(0);
   const intentionalLeave = useRef(false);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const speechRecRef = useRef<any>(null);
 
   const [liveTimeline, setLiveTimeline] = useState<Timeline>({
     signLanguage: signLang,
@@ -211,6 +214,12 @@ export function CallRoom() {
     [signLang, speed],
   );
 
+  // The socket outlives a render, so it must call the newest handler (current speed and language).
+  const incomingTurnRef = useRef(handleIncomingTurn);
+  useEffect(() => {
+    incomingTurnRef.current = handleIncomingTurn;
+  }, [handleIncomingTurn]);
+
   /** The API issues a call token only with explicit consent; it carries our name and role. */
   const requestCallToken = useCallback(
     async (targetRoom: string) => {
@@ -256,7 +265,7 @@ export function CallRoom() {
           } else if (msg.type === "participants") {
             setParticipants((msg.participants as Participant[]) ?? []);
           } else if (msg.type === "sign_turn") {
-            handleIncomingTurn(msg as unknown as SpeechTurn);
+            incomingTurnRef.current(msg as unknown as SpeechTurn);
           } else if (msg.type === "signer_utterance") {
             const u = msg as unknown as SignerUtterance;
             setTranscriptLog((prev) => [
@@ -319,13 +328,14 @@ export function CallRoom() {
         scheduleReconnect(ev?.code === WS_POLICY_VIOLATION);
       };
     },
-    [signLang, handleIncomingTurn, requestCallToken, t],
+    [signLang, role, requestCallToken, t],
   );
 
   useEffect(() => {
     return () => {
       intentionalLeave.current = true;
       if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
+      speechRecRef.current?.abort();
       wsRef.current?.close();
     };
   }, []);
@@ -360,8 +370,15 @@ export function CallRoom() {
     }
   };
 
+  const stopMic = () => {
+    speechRecRef.current?.abort();
+    speechRecRef.current = null;
+    setMicListening(false);
+  };
+
   const leaveCall = () => {
     intentionalLeave.current = true;
+    stopMic();
     if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
     wsRef.current?.close();
     wsRef.current = null;
@@ -377,6 +394,7 @@ export function CallRoom() {
       JSON.stringify({
         type: "speech_caption",
         text: clean,
+        lang: locale,
         final: isFinal,
         t_sent_ms: Date.now(),
       }),
@@ -400,7 +418,7 @@ export function CallRoom() {
 
   const toggleMicSpeech = () => {
     if (micListening) {
-      setMicListening(false);
+      stopMic();
       return;
     }
     const SpeechRec =
@@ -416,21 +434,28 @@ export function CallRoom() {
     const rec = new (SpeechRec as any)();
     rec.continuous = true;
     rec.interimResults = true;
-    rec.lang = "en-US";
+    rec.lang = locale === "ur" ? "ur-PK" : locale === "ps" ? "ps-AF" : "en-US";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     rec.onresult = (ev: any) => {
+      if (speechRecRef.current !== rec) return; // stopped while a result was on its way
       const last = ev.results[ev.results.length - 1];
       if (!last) return;
       const transcript = String(last[0]?.transcript ?? "");
       sendSpeechText(transcript, Boolean(last.isFinal));
     };
-    rec.onend = () => setMicListening(false);
+    rec.onend = () => {
+      if (speechRecRef.current !== rec) return;
+      speechRecRef.current = null;
+      setMicListening(false);
+    };
+    speechRecRef.current = rec;
     rec.start();
     setMicListening(true);
   };
 
   const toggleMidCallConsent = (next: boolean) => {
     setConsentGranted(next);
+    if (!next) stopMic();
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: "set_consent", granted: next }));
     }
@@ -450,7 +475,7 @@ export function CallRoom() {
         <h2 id="join-heading" className="text-2xl font-bold">
           {t("joinTitle")}
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="flex flex-col gap-1 font-semibold">
             <span>{t("displayName")}</span>
             <input
@@ -546,7 +571,7 @@ export function CallRoom() {
       ) : null}
 
       {/* Participant tiles + Avatar adjacent to the active speaker tile */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {participants.map((p) => {
           const isSpeaker = p.participant_id === activeSpeakerId;
           return (
@@ -633,7 +658,7 @@ export function CallRoom() {
       </div>
 
       {/* Live Speech & Deaf-Reply Controls */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -649,7 +674,7 @@ export function CallRoom() {
               onChange={(e) => setUtteranceText(e.target.value)}
               placeholder={t("speechInputPlaceholder")}
               aria-label={t("speechInputTitle")}
-              className="min-h-11 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
+              className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
             />
             <Button type="submit">{t("sendSpeech")}</Button>
           </div>
@@ -675,7 +700,7 @@ export function CallRoom() {
               onChange={(e) => setDeafReplyText(e.target.value)}
               placeholder={t("deafReplyPlaceholder")}
               aria-label={t("deafReplyTitle")}
-              className="min-h-11 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
+              className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-[var(--sb-fg)] bg-[var(--sb-surface)] px-3"
             />
             <Button type="submit">{t("sendDeafReply")}</Button>
           </div>

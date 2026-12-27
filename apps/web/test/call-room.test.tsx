@@ -148,6 +148,41 @@ describe("CallRoom (Phase 3)", () => {
     expect(screen.getByTestId("speaker-caption").textContent).toBe("Are you ready?");
   });
 
+  it("really stops the microphone, on Stop and on leaving", async () => {
+    const recs: { abort: ReturnType<typeof vi.fn>; onresult?: (ev: unknown) => void }[] = [];
+    vi.stubGlobal(
+      "webkitSpeechRecognition",
+      class {
+        abort = vi.fn();
+        start = vi.fn();
+        constructor() {
+          recs.push(this);
+        }
+      },
+    );
+    setup();
+    fireEvent.click(screen.getByRole("switch", { name: /I consent/ }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Join call" }));
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    const ws = MockWebSocket.instances[0]!;
+    const heard = { results: [Object.assign([{ transcript: "hello" }], { isFinal: true })] };
+
+    fireEvent.click(screen.getByRole("button", { name: en.call.startMic }));
+    act(() => recs[0]!.onresult?.(heard));
+    expect(ws.sent).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: en.call.stopMic }));
+    expect(recs[0]!.abort).toHaveBeenCalled();
+    act(() => recs[0]!.onresult?.(heard)); // a late result must not be sent
+    expect(ws.sent).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: en.call.startMic }));
+    fireEvent.click(screen.getByRole("button", { name: en.call.leaveButton }));
+    expect(recs[1]!.abort).toHaveBeenCalled();
+  });
+
   describe("call token", () => {
     const tokenOf = (i: number) =>
       new URL(MockWebSocket.instances[i]!.url).searchParams.get("token");

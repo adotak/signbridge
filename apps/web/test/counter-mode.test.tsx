@@ -88,6 +88,46 @@ describe("CounterMode (Phase 4)", () => {
     expect(screen.getByTestId("correction-panel").textContent).toContain("consent");
   });
 
+  it("signs the whole sentence, not just its first sign", async () => {
+    const now = () => performance.now() / 1000;
+    const sign = (gloss: string) => ({ type: "sign", gloss, sign_id: null, confidence: 0.9 });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              version: "1.0",
+              sign_language: "PSL",
+              source: { lang: "en", text: "doctor help" },
+              segments: [
+                {
+                  id: "s1",
+                  tokens: [sign("DOCTOR"), sign("HELP")],
+                  nms: [],
+                  sentence_type: "statement",
+                },
+              ],
+            }),
+        }),
+      ),
+    );
+    const { container } = setup();
+    const input = container.querySelector<HTMLInputElement>('input[type="text"]')!;
+    fireEvent.change(input, { target: { value: "doctor help" } });
+    await act(async () => {
+      fireEvent.submit(input.closest("form")!);
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(container.textContent).toContain("PSL: DOCTOR");
+    const start = now();
+    while (!container.textContent!.includes("PSL: HELP") && now() - start < 4) {
+      await act(() => new Promise((r) => setTimeout(r, 50)));
+    }
+    expect(container.textContent).toContain("PSL: HELP");
+  });
+
   describe("live camera", () => {
     const HAND = [[0, 0, 0]] as [number, number, number][];
     let hand: typeof HAND | null;

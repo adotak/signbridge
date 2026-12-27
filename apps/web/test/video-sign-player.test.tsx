@@ -40,6 +40,25 @@ describe("VideoSignPlayer (Phase 1)", () => {
     expect(screen.getByTestId("caption-bar").textContent).toContain("Ayesha");
   });
 
+  it("keeps the uploaded captions when the sign language changes", async () => {
+    const { container } = setup();
+    const flush = () => act(() => new Promise((r) => setTimeout(r, 0)));
+    await flush();
+    const vtt = "WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nMy own captions";
+    const file = Object.assign(new File([vtt], "mine.vtt"), { text: () => Promise.resolve(vtt) });
+    const input = [...container.querySelectorAll<HTMLInputElement>('input[type="file"]')].find(
+      (i) => i.accept.includes("vtt"),
+    )!;
+    fireEvent.change(input, { target: { files: [file] } });
+    await flush();
+    expect(screen.getByTestId("caption-bar").textContent).toContain("My own captions");
+
+    fireEvent.change(screen.getAllByRole("combobox")[0]!, { target: { value: "ASL" } });
+    await flush();
+    expect(screen.getByTestId("active-gloss").textContent).toContain("ASL");
+    expect(screen.getByTestId("caption-bar").textContent).toContain("My own captions");
+  });
+
   it("opens the Deaf-reviewer feedback form on Report a wrong sign", async () => {
     setup();
     await act(async () => {

@@ -88,3 +88,12 @@ html[lang="ps"] body {
   background: var(--sb-accent);
   color: var(--sb-on-accent);
 }
+
+/* Native controls size to their content; keep them inside narrow phone screens. */
+input,
+select {
+  max-width: 100%;
+}
+label {
+  min-width: 0;
+}
