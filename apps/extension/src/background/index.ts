@@ -7,6 +7,7 @@
  */
 import type { SignScript } from "@signbridge/sign-core";
 import { LruCache } from "../shared/cache";
+import { base64ToBytes } from "../shared/audio";
 import { offlineTextToSignScript } from "../shared/translate";
 import {
   DEFAULT_SETTINGS,
@@ -73,9 +74,8 @@ async function translateCaption(
       // Fall through to offline rule-lite fallback
     }
   }
-  const local = offlineTextToSignScript(text, signLanguage, tStart, tEnd);
-  await translationCache.set(cacheKey, local);
-  return local;
+  // Not cached: the rough offline version must not outlive an API outage or Private Mode.
+  return offlineTextToSignScript(text, signLanguage, tStart, tEnd);
 }
 
 async function ensureOffscreenDocument(): Promise<void> {
@@ -193,7 +193,7 @@ chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) =>
   }
   if (msg.type === "SB_AUDIO_CHUNK") {
     if (liveWs && liveWs.readyState === WebSocket.OPEN) {
-      liveWs.send(msg.pcm16);
+      liveWs.send(base64ToBytes(msg.pcm16));
     }
     return false;
   }

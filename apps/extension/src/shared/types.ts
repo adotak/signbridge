@@ -48,4 +48,7 @@ export type ExtMessage =
       tEnd?: number;
     }
   | { type: "SB_LIVE_EVENT"; event: Record<string, unknown> }
-  | { type: "SB_AUDIO_CHUNK"; pcm16: ArrayBuffer };
+  | {
+      type: "SB_AUDIO_CHUNK";
+      /** Base64: extension messages are JSON and can't carry an ArrayBuffer. */ pcm16: string;
+    };

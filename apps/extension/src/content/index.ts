@@ -103,7 +103,7 @@ async function bootstrap(): Promise<void> {
     ensureOverlay();
 
     video.addEventListener("timeupdate", () => {
-      if (!overlay) return;
+      if (!overlay || video !== activeVideo) return;
       const ad = isYouTubeAdPlaying();
       overlay.setAdPaused(ad);
       if (ad) return;
@@ -134,6 +134,7 @@ async function bootstrap(): Promise<void> {
   window.addEventListener("yt-navigate-finish", () => {
     lastCaptionKey = "";
     scripts.length = 0;
+    timeline = { signLanguage: settings.signLanguage, entries: [], duration: 0 };
     setTimeout(scanForVideo, 400);
   });
 

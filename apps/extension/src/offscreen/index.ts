@@ -1,3 +1,5 @@
+import { bytesToBase64 } from "../shared/audio";
+
 /**
  * Offscreen Document for MV3 tab-audio capture (Section 7.1 & 12).
  * Captures the tab stream at 16 kHz mono PCM16 and forwards chunks to the background WS hub.
@@ -37,7 +39,8 @@ async function startCapture(streamId: string): Promise<void> {
   processor = audioCtx.createScriptProcessor(4096, 1, 1);
   processor.onaudioprocess = (ev) => {
     const channel = ev.inputBuffer.getChannelData(0);
-    const pcm16 = floatToPcm16(channel);
+    // Extension messages are JSON, which would turn an ArrayBuffer into {}.
+    const pcm16 = bytesToBase64(floatToPcm16(channel));
     chrome.runtime.sendMessage({ type: "SB_AUDIO_CHUNK", pcm16 }).catch(() => {});
   };
   source.connect(processor);
