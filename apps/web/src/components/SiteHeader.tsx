@@ -7,6 +7,15 @@ import { routing } from "@/i18n/routing";
 
 const LOCALE_NAMES: Record<string, string> = { en: "English", ur: "اردو", ps: "پښتو" };
 
+const NAV = [
+  { href: "/", key: "home" },
+  { href: "/dictionary", key: "dictionary" },
+  { href: "/teach", key: "teach" },
+  { href: "/counter", key: "counter" },
+  { href: "/call", key: "call" },
+  { href: "/watch", key: "watch" },
+] as const;
+
 export function SiteHeader() {
   const t = useTranslations("common");
   const locale = useLocale();
@@ -15,7 +24,7 @@ export function SiteHeader() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--sb-border)] bg-[var(--sb-surface)]/90 shadow-sm backdrop-blur-xl">
+    <header className="z-40 border-b md:sticky md:top-0 border-[var(--sb-border)] bg-[var(--sb-surface)]/90 shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-3">
         <Link
           href="/"
@@ -29,76 +38,23 @@ export function SiteHeader() {
           </span>
           {t("appName")}
         </Link>
-        <nav
-          aria-label={t("nav.label")}
-          className="order-3 w-full pb-1 md:order-2 md:w-auto md:max-w-[58%]"
-        >
-          <ul className="flex flex-wrap gap-1">
-            <li>
-              <Link
-                href="/"
-                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
-                  pathname === "/"
-                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
-                    : "text-[var(--sb-muted)]"
-                }`}
-                aria-current={pathname === "/" ? "page" : undefined}
-              >
-                {t("nav.home")}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/hello-avatar"
-                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
-                  pathname === "/hello-avatar"
-                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
-                    : "text-[var(--sb-muted)]"
-                }`}
-                aria-current={pathname === "/hello-avatar" ? "page" : undefined}
-              >
-                {t("nav.helloAvatar")}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/watch"
-                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
-                  pathname === "/watch"
-                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
-                    : "text-[var(--sb-muted)]"
-                }`}
-                aria-current={pathname === "/watch" ? "page" : undefined}
-              >
-                {t("nav.watch")}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/call"
-                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
-                  pathname === "/call"
-                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
-                    : "text-[var(--sb-muted)]"
-                }`}
-                aria-current={pathname === "/call" ? "page" : undefined}
-              >
-                {t("nav.call")}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/counter"
-                className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
-                  pathname === "/counter"
-                    ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
-                    : "text-[var(--sb-muted)]"
-                }`}
-                aria-current={pathname === "/counter" ? "page" : undefined}
-              >
-                {t("nav.counter")}
-              </Link>
-            </li>
+        <nav aria-label={t("nav.label")} className="order-3 w-full pb-1 md:order-2 md:w-auto ">
+          <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+            {NAV.map(({ href, key }) => (
+              <li key={href} className="shrink-0">
+                <Link
+                  href={href}
+                  className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-[var(--sb-accent-soft)] focus-visible:outline-offset-1 ${
+                    pathname === href
+                      ? "bg-[var(--sb-accent-soft)] font-bold text-[var(--sb-accent-strong)]"
+                      : "text-[var(--sb-muted)]"
+                  }`}
+                  aria-current={pathname === href ? "page" : undefined}
+                >
+                  {t(`nav.${key}`)}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <label className="order-2 flex min-h-11 items-center gap-2 rounded-full border border-[var(--sb-border)] bg-[var(--sb-surface)] px-3 text-sm md:order-3">

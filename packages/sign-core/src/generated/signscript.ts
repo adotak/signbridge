@@ -73,6 +73,14 @@ export interface SignToken {
   type: "sign";
   gloss: string;
   sign_id?: string | null;
+  /**
+   * Recorded motion for this sign. Without one the word is fingerspelled.
+   */
+  clip_id?: string | null;
+  /**
+   * Length of the recording at normal speed.
+   */
+  duration_ms?: number;
   source_word?: string;
   confidence: number;
 }

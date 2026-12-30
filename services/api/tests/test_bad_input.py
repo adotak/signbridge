@@ -13,7 +13,7 @@ from signbridge_api import calls
     [
         ("/v1/live/recognize", "not json"),
         ("/v1/live/recognize", "[1]"),
-        ("/v1/live/recognize", '{"type": "frames", "frames": "abc"}'),
+        ("/v1/live/recognize", '{"type": "sign", "descriptor": "abc"}'),
         ("/v1/live/transcribe-and-sign", "[1]"),
     ],
 )
@@ -48,7 +48,8 @@ def test_call_survives_a_bad_timestamp(client: TestClient) -> None:
 
 
 def test_sign_language_cannot_reach_other_files(client: TestClient) -> None:
-    r = client.get("/v1/sign-recognition/sample-frame", params={"sign_language": "../../x"})
+    body = {"sign_language": "../../x", "descriptor": [0.0] * 672}
+    r = client.post("/v1/sign-recognition/match", json=body)
     assert r.status_code == 422
 
 

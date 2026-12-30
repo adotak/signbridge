@@ -1,23 +1,29 @@
-# Model Card — SignBridge Isolated Sign & Fingerspelling Landmark Classifier
+# Model card: PSL isolated sign recogniser
 
-- **Model ID:** `landmark-mlp@0.1.0` (fallback: `landmark-proto-stub@0.1.0`)
-- **Task:** Isolated sign & manual-alphabet recognition from normalized 3D hand/pose landmarks (126 classes: 100 starter concepts + 26 Latin letters, per PSL / ASL).
-- **Intended Use:** Assistive Sign → Text → Speech in Counter Mode; **not** certified for medical, legal, or emergency interpretation.
-- **Privacy Design:** Accepts normalized 3D landmarks only; raw webcam video never leaves the browser.
+- **Model:** `psl-templates@1.0.0`. Nearest recorded example by dynamic time warping, no trained weights.
+- **Task:** One sign at a time, 707 words and 68 letter signs of Pakistan Sign Language. ASL has no recordings, so it
+  only recognises signs the user taught.
+- **Input:** 16 moments x 42 numbers describing where the hands are, where they point and their shape. Computed on the
+  device from MediaPipe hand and body landmarks. No video leaves the browser.
+- **Not for:** medical, legal or emergency interpretation, or continuous signing.
 
-## Training & Evaluation Data (Honest Disclosure)
-- **Current status:** Trained and evaluated on a **synthetic signer-independent landmark benchmark** (`ml/training/train_landmark_mlp.py`, held-out signers 5 & 6 with scale, rotation, noise, and keypoint dropout).
-- **Human Deaf-signer data:** **Not yet collected or evaluated.** Real-world accuracy on webcam video across skin tones, lighting, camera quality, and regional dialects is **not yet measured**.
+## Data
 
-## Fairness Slices (Required before production claims)
+One recording per sign by one male signer in one studio (see `data/signs/README.md`).
+
+## Results
+
+See `docs/EVAL.md`. On signs cut from real sentences by the same signer: top-1 50%, top-5 69% (n = 26). **For other
+signers nothing has been measured.** Expect it to be worse until the user corrects it or teaches their own signs.
+
 | Slice | Status |
 |---|---|
-| Skin tone (Fitzpatrick I–VI) | Not yet measured (requires human video collection) |
-| Lighting (low light / backlight) | Not yet measured |
-| Left vs right handedness | Mirror augmentation supported in `normalize_landmarks` |
-| Age / gender / regional dialect | Not yet measured |
+| Other signers, skin tone, lighting, camera angle | not measured |
+| Left-handed signing | mirrored match, tested on mirrored recordings only |
+| Regional variants, age, gender | not measured |
 
-## Known Failure Modes
-- Continuous co-articulated signing (CSLR) is not supported by this isolated classifier.
-- Occluded hands or heavy motion blur reduce landmark quality.
-- Always displays confidence + top-k alternatives + consent-gated "That's wrong" correction.
+## Known problems
+
+- Signs that differ only by face or mouth cannot be told apart; the face is not used.
+- Some verb forms (jaey / aaey) and close handshapes (M/N, R/U) are confused.
+- "Confidence" is the share among the shown candidates, not a measured probability.

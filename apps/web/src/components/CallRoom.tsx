@@ -11,6 +11,7 @@ import {
 } from "@signbridge/sign-core";
 import type { AvatarRenderer } from "@signbridge/avatar";
 import { Button, LiveRegion, Select, Slider, Toggle } from "@signbridge/ui";
+import { loadLibrary } from "@/lib/signData";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -126,6 +127,9 @@ export function CallRoom() {
         background: "#f4f1e8",
       });
       rendererRef.current = r;
+      loadLibrary(signLang)
+        .then((library) => !disposed && r.setLibrary(library))
+        .catch(() => undefined); // without recordings the avatar stays at rest; captions still work
       const resize = () => r.resize(wrap.clientWidth, wrap.clientHeight);
       resize();
       ro = new ResizeObserver(resize);

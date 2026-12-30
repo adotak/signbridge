@@ -4,16 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
+    "dev": "pnpm assets && next dev -p 3000",
+    "build": "pnpm assets && next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "assets": "node scripts/sync-assets.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@signbridge/avatar": "workspace:*",
+    "@signbridge/recognition": "workspace:*",
     "@signbridge/sign-core": "workspace:*",
     "@signbridge/ui": "workspace:*",
     "next": "^15.1.0",

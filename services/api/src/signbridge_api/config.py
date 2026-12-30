@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
     rules_dir: Path = REPO_ROOT / "data" / "rules"
     lexicon_dir: Path = REPO_ROOT / "data" / "lexicon_seed"
+    signs_dir: Path = REPO_ROOT / "data" / "signs"
     seed_on_startup: bool = True
     livekit_url: str | None = None
     livekit_api_key: str | None = None

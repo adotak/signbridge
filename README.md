@@ -4,6 +4,23 @@ Two-way accessibility platform bridging **spoken/written language ⇄ sign langu
 
 > **Important:** Sign output is machine-generated and may contain mistakes. For medical, legal or emergency situations use a certified human interpreter.
 
+## What it does
+
+- **Text or speech → sign.** English, Urdu or Roman Urdu in; an avatar performs 775 signs recorded from a real Pakistan
+  Sign Language signer. Words without a recording are spelled, never made up.
+- **Sign → text and speech.** The camera compares your signing with those recordings, on your device. It asks when it
+  isn't sure, and learns from your corrections.
+- **Dictionary** of every recorded sign, searchable in English and Urdu.
+- **Teach a sign** that is missing, and it works in both directions.
+- Face-to-face mode, live calls, signed video captions, and a browser extension. Interface in English, Urdu and Pashto.
+
+**How well does it read signs?** On signs cut from real sentences by the same signer, the right word came first 50% of
+the time and was in the top five 69% of the time (n = 26). It has not been measured on other people yet. See
+[EVAL](docs/EVAL.md) and the [honest list of gaps](docs/STUBS.md).
+
+Sign recordings: [sign-language-translator](https://github.com/sign-language-translator/sign-language-datasets), CC BY 4.0,
+signed at the Hamza Foundation Academy for the Deaf, Lahore.
+
 ## 5-minute quickstart
 
 ### Option A — Full stack with Docker (Postgres+pgvector, Redis, MinIO, API, Web)
@@ -12,7 +29,6 @@ cp .env.example .env
 make dev            # or on Windows: ./dev.ps1 dev
 ```
 - Web app: http://localhost:3000 (redirects to `/en`; Urdu `/ur` and Pashto `/ps` with RTL)
-- Hello Avatar: http://localhost:3000/en/hello-avatar
 - API docs (OpenAPI 3.1): http://localhost:8000/docs
 - MinIO console: http://localhost:9001
 
@@ -31,12 +47,13 @@ On Windows you can run `./dev.ps1 local` to open both.
 ## Architecture overview
 
 - `packages/sign-core`: Single source of truth for `SignScript` (`schema/signscript.schema.json`), generated TS types, fingerspelling planner, and timeline / catch-up engine.
-- `packages/avatar`: Framework-agnostic Three.js humanoid rig (VRM 1.0 bone names, 15 finger bones/hand) + placeholder avatar renderer.
+- `packages/avatar`: Three.js avatar (VRM 1.0 bone names, 15 finger bones per hand), recorded-motion player, and the converter from camera landmarks to avatar motion.
+- `packages/recognition`: On-device sign recognition: finding signs in a camera stream, matching, and sentence building.
 - `packages/ui`: Accessible WCAG 2.2 AA React primitives (44px targets, visible focus, live regions, mandatory disclaimer).
 - `apps/web`: Next.js 15 App Router web app with `next-intl` (`en`, `ur`, `ps`) and RTL typography.
 - `services/nlp`: Generated Pydantic v2 `SignScript` models and (Phase 1+) text → gloss pipeline.
 - `services/api`: FastAPI gateway (guest JWT auth, preferences, append-only consents, right-to-erasure, feature flags, lexicon, Alembic migrations for Postgres+pgvector).
-- `data/`: Lexicon seed (`lexicon_seed/`) and sign-language grammar rules (`rules/`).
+- `data/`: Recorded signs (`signs/`), lexicon seed (`lexicon_seed/`) and sign-language grammar rules (`rules/`).
 
 ## Supabase setup (accounts + persistent database)
 
@@ -63,8 +80,12 @@ are verified using the project's JWKS endpoint.
 
 ## How to add a sign
 
-1. Add an entry in `data/lexicon_seed/signs_<lang>.json` (or submit via the Deaf-reviewer tool in Phase 6).
-2. Leave `status: "draft"` until a Deaf reviewer validates phonological metadata and motion clips. Draft signs are hidden in production.
+- **For yourself:** use **Teach a sign** in the app.
+- **For everyone:** add a recording to the dataset and rebuild `data/signs` (see [its README](data/signs/README.md)), then
+  run `python data/lexicon_seed/build_seed.py`. Leave `status: "draft"` until a Deaf reviewer has checked it.
+
+The camera models are downloaded from Google on first use. For offline use run
+`pnpm --filter @signbridge/web assets --models` once.
 
 ## How to swap a model
 

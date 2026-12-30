@@ -6,24 +6,22 @@
     "disclaimer": "Sign output is machine-generated and may contain mistakes. For medical, legal or emergency situations use a certified human interpreter.",
     "nav": {
       "label": "Main navigation",
-      "home": "Home",
-      "helloAvatar": "Hello avatar",
-      "watch": "Watch video",
+      "home": "Translate",
+      "dictionary": "Dictionary",
+      "teach": "Teach a sign",
+      "counter": "Face to face",
       "call": "Live call",
-      "counter": "Counter mode"
+      "watch": "Watch a video",
+      "helloAvatar": "Avatar preview"
     }
   },
   "home": {
-    "title": "Speech and text to sign language, and back",
-    "tagline": "An assistive tool for Deaf, hard-of-hearing and non-speaking people: live captions, a signing avatar, and sign-to-text with synthesized speech.",
-    "cta": "Open the avatar preview",
-    "principlesTitle": "Our principles",
-    "principles": {
-      "community": "Nothing about us without us: Deaf signers review every sign.",
-      "assistive": "Assistive, not a replacement for certified interpreters.",
-      "privacy": "Private by default: processing on your device wherever possible."
-    },
-    "status": "Development preview (Phase 0). The sign vocabulary is not yet validated by Deaf reviewers."
+    "title": "Talk to anyone, in sign or in speech",
+    "tagline": "Type or speak and SignBridge signs it. Sign to the camera and it writes and says it.",
+    "about": "Where the signs come from",
+    "source": "{count} signs were recorded from a signer at the Hamza Foundation Academy for the Deaf in Lahore. The avatar repeats those movements. A word without a recording is spelled out, never made up.",
+    "limits": "Reading signs from the camera is new and gets words wrong, so it asks when it isn't sure. Its word list still needs checking by Deaf signers.",
+    "privacy": "Your camera picture stays on your device. If you use the microphone, your browser turns speech into text and may send the sound to its maker to do that."
   },
   "avatar": {
     "title": "Hello avatar",
@@ -31,9 +29,16 @@
     "canvasLabel": "3D signing avatar, currently in {pose}",
     "controls": "Avatar controls",
     "pose": "Pose",
-    "poses": { "t-pose": "T-pose", "neutral": "Neutral" },
+    "poses": {
+      "t-pose": "T-pose",
+      "neutral": "Neutral"
+    },
     "background": "Background",
-    "backgrounds": { "cream": "Cream (high contrast)", "dark": "Dark", "blue": "Light blue" },
+    "backgrounds": {
+      "cream": "Cream (high contrast)",
+      "dark": "Dark",
+      "blue": "Light blue"
+    },
     "skinTone": "Skin tone",
     "skinTones": {
       "light": "Light",
@@ -49,7 +54,7 @@
     "fps": "{fps} frames per second",
     "ready": "Avatar ready in {pose}.",
     "webglUnavailable": "3D rendering is not available on this device. A lightweight 2D mode will be offered in a later release.",
-    "stubNotice": "This is a placeholder avatar used for development. A production avatar with full facial expressions will replace it."
+    "stubNotice": "This page checks the avatar itself. It has simple brows and a mouth, not full facial expressions yet."
   },
   "watch": {
     "title": "Watch with sign avatar & captions",
@@ -99,9 +104,16 @@
       "inverted": "Black on white"
     },
     "avatarPosition": "Avatar position",
-    "positions": { "right": "Right of video", "left": "Left of video" },
+    "positions": {
+      "right": "Right of video",
+      "left": "Left of video"
+    },
     "avatarSize": "Avatar size",
-    "sizes": { "sm": "Small", "md": "Medium", "lg": "Large" },
+    "sizes": {
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large"
+    },
     "skinTone": "Skin tone",
     "highlightHands": "Highlight hands"
   },
@@ -158,42 +170,10 @@
     "joinedAnnouncement": "Joined the call room."
   },
   "counter": {
-    "title": "Counter mode (face-to-face two-way)",
-    "intro": "Split-screen conversation tool: signer's camera/landmarks become text and speech; hearing person's speech becomes signs and captions.",
-    "signLanguage": "Sign language",
-    "outputLanguage": "Text / speech language",
-    "signerPaneTitle": "Signer → Text & Speech",
-    "landmarksLive": "Landmarks live (on-device)",
-    "cameraLive": "Camera active",
-    "cameraConsentLabel": "I consent to on-device landmark extraction",
-    "cameraConsentDesc": "Raw webcam video never leaves your device; only normalized 3D hand landmarks are processed.",
-    "cameraConsentRequired": "Please grant camera landmark consent first.",
-    "cameraPlaceholder": "Camera off. Enable consent and start camera, or use the sample sign buttons below.",
-    "cameraUnavailable": "Camera is unavailable here — use the sample sign buttons below to test.",
-    "startCamera": "Start camera",
-    "stopCamera": "Stop camera",
-    "clearSentence": "Clear",
-    "simulateSignsLabel": "Test with sample landmark frames:",
-    "glossLabel": "Glosses",
-    "waitingForSigns": "Waiting for signs…",
-    "lowConfidence": "Not sure about that sign, so it was not added. Please sign it again.",
-    "recognizedAnnouncement": "Recognized sign {gloss}.",
-    "speakAuto": "Speak automatically",
-    "speakNow": "Speak",
-    "ttsRate": "Speech rate",
-    "ttsPitch": "Speech pitch",
-    "thatsWrong": "That's wrong",
-    "correctionConsentLabel": "I consent to save this correction to improve sign recognition",
-    "correctionPlaceholder": "Type the intended sign gloss…",
-    "submitCorrection": "Save correction",
-    "correctionDenied": "Correction not saved: improvement consent is required.",
-    "correctionSaved": "Correction saved with consent. Thank you!",
-    "apiOffline": "API unreachable — using local fallback.",
-    "hearingPaneTitle": "Hearing → Sign Avatar & Captions",
-    "hearingAvatarAria": "{lang} counter avatar, token: {gloss}",
-    "hearingCaptionPlaceholder": "Hearing person's message appears here…",
-    "hearingInputPlaceholder": "Type reply for the Deaf signer…",
-    "sendToSigner": "Sign it"
+    "title": "Face to face",
+    "intro": "Put the screen between you: one person signs, the other speaks or types.",
+    "signerSide": "Signing",
+    "speakerSide": "Speaking"
   },
   "ar": {
     "title": "AR HUD & WebXR experiment",
@@ -203,5 +183,148 @@
     "xrFallback": "WebXR immersive-ar is not available in this browser — using HUD overlay mode.",
     "startHud": "Start HUD preview",
     "stopHud": "Stop HUD preview"
+  },
+  "translator": {
+    "direction": "What do you want to do?",
+    "toSign": "Text or speech to sign",
+    "toText": "Sign to text and speech",
+    "signLanguage": "Sign language",
+    "psl": "Pakistan (PSL)",
+    "asl": "American (ASL)"
+  },
+  "toSign": {
+    "label": "What do you want to say?",
+    "placeholder": "English, اردو or Roman Urdu",
+    "submit": "Sign it",
+    "working": "Working…",
+    "startMic": "Speak",
+    "stopMic": "Stop",
+    "micLanguage": "Speaking language",
+    "noMic": "This browser can't listen to speech. Chrome and Edge can.",
+    "micBlocked": "The microphone is blocked. Allow it in your browser's site settings, then try again.",
+    "micQuiet": "Nothing was heard. Try again a little closer to the microphone.",
+    "micFailed": "Speech couldn't be recognised just now. You can type instead.",
+    "listening": "Listening",
+    "examples": "Try one",
+    "replay": "Replay",
+    "slow": "Slow",
+    "avatarOptions": "Avatar",
+    "highlightHands": "Outline the hands",
+    "skinTone": "Skin tone",
+    "signOrder": "Signs in order",
+    "playWord": "Play this word",
+    "spelledNote": "{count, plural, one {# word has} other {# words have}} no recorded sign yet. The avatar spells it out (dashed outline).",
+    "aslNote": "SignBridge has no recorded ASL signs yet, so the avatar spells every word.",
+    "empty": "Type or say something, then choose a word to see its sign again.",
+    "simpleMode": "The SignBridge server can't be reached, so words are signed in the order you wrote them.",
+    "failed": "The sign data didn't load. Check your connection and try again."
+  },
+  "stage": {
+    "loading": "Loading the avatar…",
+    "resting": "Avatar, resting",
+    "signing": "Avatar signing: {word}",
+    "spelled": "spelled",
+    "noData": "The recorded signs didn't load. Check your connection and play it again.",
+    "no3d": "This browser can't show the 3D avatar. Try turning on hardware acceleration.",
+    "skins": {
+      "light": "Light",
+      "medium": "Medium",
+      "tan": "Tan",
+      "brown": "Brown",
+      "dark": "Dark"
+    }
+  },
+  "camera": {
+    "picture": "Your camera",
+    "off": "Sign to the camera with your head, shoulders and hands in view.",
+    "privacy": "The picture stays on this device.",
+    "blocked": "The camera is blocked. Allow it in your browser's site settings, then try again.",
+    "failed": "The camera couldn't start. Check that no other app is using it, and that you're online the first time.",
+    "start": "Turn on camera",
+    "stop": "Turn off camera",
+    "starting": "Getting ready…",
+    "nobody": "Move into view",
+    "ready": "Ready: raise your hands",
+    "signing": "Signing…"
+  },
+  "toText": {
+    "mode": "What are you signing?",
+    "words": "Words",
+    "letters": "Letters",
+    "outputLanguage": "Write in",
+    "tipWords": "Make one sign at a time. Lower your hands or hold still for a moment after each one.",
+    "tipLetters": "Hold each letter still for a moment.",
+    "result": "What you signed",
+    "waiting": "Your words will appear here.",
+    "unsure": "Not sure about that one. Which did you sign?",
+    "correct": "Not right? Choose the sign you made.",
+    "speak": "Speak",
+    "undo": "Undo",
+    "clear": "Clear",
+    "space": "Space",
+    "aloud": "Say each word as I sign it",
+    "share": "Send my corrections to improve SignBridge",
+    "shareNote": "Only the wrong word and the right word are sent.",
+    "noVoice": "This device has no voice for that language, so show the text instead.",
+    "noSigns": "There are no recorded signs for this sign language yet. Add your own under Teach a sign.",
+    "dataFailed": "The sign data didn't load. Check your connection and reload the page."
+  },
+  "dictionary": {
+    "title": "Sign dictionary",
+    "intro": "Search in English or Urdu and watch the sign.",
+    "search": "Search for a word",
+    "categories": "Categories",
+    "category": {
+      "all": "All",
+      "own": "My signs",
+      "everyday": "Everyday",
+      "family": "Family",
+      "health": "Health",
+      "food": "Food",
+      "places": "Places",
+      "time": "Time",
+      "school": "School",
+      "feelings": "Feelings",
+      "animals": "Animals",
+      "colors": "Colours",
+      "numbers": "Numbers",
+      "letters": "Letters",
+      "faith": "Faith"
+    },
+    "count": "{count, plural, one {# sign} other {# signs}}",
+    "more": "Show more",
+    "none": "No sign for that word yet. You can record it under Teach a sign.",
+    "pick": "Choose a word to see its sign.",
+    "replay": "Replay",
+    "slow": "Slow",
+    "signer": "See the real signer",
+    "signerVideo": "Video of a signer making the sign for {word}",
+    "credit": "Video: sign-language-translator, CC BY 4.0. It loads from GitHub.",
+    "failed": "The dictionary didn't load. Check your connection and reload the page."
+  },
+  "teach": {
+    "title": "Teach a sign",
+    "intro": "Record a sign, and SignBridge can read it from your camera and make the avatar sign it.",
+    "stepWord": "1. Name the sign",
+    "word": "Word",
+    "urdu": "In Urdu (optional)",
+    "wanted": "Missing from the dictionary",
+    "stepRecord": "2. Make the sign three times",
+    "stepCheck": "3. Check and save",
+    "examples": "{count} of {total} recorded",
+    "different": "That one looked different from the first, so it wasn't counted. Make the sign the same way again.",
+    "yourSign": "your sign",
+    "save": "Save sign",
+    "again": "Start again",
+    "savedNote": "Saved \"{word}\". You can use it in the translator now.",
+    "mine": "My signs",
+    "mineNote": "Your signs are stored in this browser only. Export them to keep a copy or share them.",
+    "noneYet": "No signs saved yet.",
+    "play": "Play",
+    "delete": "Delete",
+    "export": "Export",
+    "import": "Import",
+    "imported": "{count, plural, one {# sign} other {# signs}} added.",
+    "importFailed": "That file isn't a SignBridge export."
   }
 }

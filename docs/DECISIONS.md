@@ -140,3 +140,35 @@ also ran 2–10 replicas while call rooms live in one process's memory.
 `production`, and rejects unknown environment names. The API image defaults to `production`. The manifest
 reads a Kubernetes secret, runs one replica, and has no autoscaler.
 **Consequences:** Scaling out needs the in-memory state (STUBS S18) moved to shared storage first.
+
+## ADR-0018 — Real PSL recordings, and spelling instead of invented signs
+**Context:** Six signs had hand-made poses. Every other sign played a movement computed from a hash of its name, and
+letters used the bits of their character code. To a signer that is noise, and it looked like a working product.
+**Decision:** Use the CC BY 4.0 `pk-hfad-1` dictionary (775 usable signs). `packages/avatar/src/retarget.ts` turns
+landmarks into joint rotations, placing hands by inverse kinematics from their position relative to the shoulders.
+`SignToken` gains optional `clip_id` and `duration_ms`. A token without `clip_id` is fingerspelled. The avatar never
+moves for a word it has no recording of. One sign language never borrows another's recordings.
+**Consequences:** ASL, which has no recordings, is now spelled completely. Real signs last 1–2 s, so
+`mergeTimelines` squeezes a caption cue that would run into the next one.
+
+## ADR-0019 — Recognition by example, on the device
+**Context:** The previous classifier was trained and scored on random point clouds, one per gloss, so its 96.8% said
+nothing about signing. There is one recording per PSL sign, too few to train a classifier for hundreds of signs.
+**Decision:** Compare the camera's sign with the recordings by dynamic time warping over hand place, direction and
+shape (`packages/recognition`). It runs in the browser. A user's corrections and taught signs are added as further
+examples. When the best match isn't clearly better than the second, the app asks. The synthetic model, its training
+script and the `/sign-recognition/frames` and `/sample-frame` endpoints are removed. `/sign-recognition/match` and
+`/live/recognize` take a descriptor (672 numbers) instead of landmarks.
+**Consequences:** The Python and TypeScript matchers must agree; both are tested against
+`packages/recognition/test/fixtures/parity.json`. API clients that sent landmark frames must switch to descriptors.
+
+## ADR-0020 — Users can teach signs
+**Decision:** `/teach` records a sign three times and stores its motion and descriptors in `localStorage`. It then
+works in both directions, including for ASL. Export and import are explicit file actions; nothing is uploaded.
+**Consequences:** Clearing browser data deletes taught signs. Sharing them between users needs review and moderation.
+
+## ADR-0021 — `connect-src` allow-list
+**Context:** `@mediapipe/tasks-vision` sends usage metrics to Google and makes the app owner responsible for consent.
+Version 0.10.18, used before, does so too.
+**Decision:** A Content-Security-Policy limits connections to SignBridge, its API and the model download, which blocks
+the metrics. **Consequences:** Any new service the web app calls must be added in `apps/web/next.config.ts`.

@@ -41,9 +41,9 @@ def test_media_process_and_fetch(client: TestClient) -> None:
     assert job["status"] == "ready"
     assert len(job["cues"]) == 2
     assert len(job["sign_scripts"]) == 2
-    # Second cue contains OOV "Peshawar" -> fingerspelled
+    # The second cue names Peshawar, which has a recorded sign.
     second_tokens = job["sign_scripts"][1]["segments"][0]["tokens"]
-    assert any(t["type"] == "fingerspell" and t["text"] == "PESHAWAR" for t in second_tokens)
+    assert any(t.get("clip_id") == "pk-hfad-1_peshawar" for t in second_tokens)
 
     fetched = client.get(f"/v1/media/{job['job_id']}")
     assert fetched.status_code == 200

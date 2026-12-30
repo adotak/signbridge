@@ -6,21 +6,10 @@
  * (3 per finger), as required by Section 7.5.
  */
 import * as THREE from "three";
+import { FINGERS, fingerBoneNames, type Finger, type Side } from "./bones.js";
+import { handPose } from "./motion.js";
 
-export const FINGERS = ["Thumb", "Index", "Middle", "Ring", "Little"] as const;
-export type Finger = (typeof FINGERS)[number];
-export type Side = "left" | "right";
-
-/** VRM 1.0 finger segment names. Thumb uses Metacarpal/Proximal/Distal, others Proximal/Intermediate/Distal. */
-export function fingerSegments(finger: Finger): readonly [string, string, string] {
-  return finger === "Thumb"
-    ? (["Metacarpal", "Proximal", "Distal"] as const)
-    : (["Proximal", "Intermediate", "Distal"] as const);
-}
-
-export function fingerBoneNames(side: Side, finger: Finger): string[] {
-  return fingerSegments(finger).map((seg) => `${side}${finger}${seg}`);
-}
+export * from "./bones.js";
 
 export const BODY_BONES = [
   "hips",
@@ -54,19 +43,29 @@ export interface HumanoidRig {
   restPose: Map<string, THREE.Quaternion>;
 }
 
-/** Proportions in metres for the procedural placeholder avatar. */
+/** Proportions in metres. The face sits where recorded signs expect it relative to the shoulders. */
 export const PROPORTIONS = {
   hipsHeight: 1.0,
   spine: 0.12,
   chest: 0.12,
   upperChest: 0.12,
-  neck: 0.1,
+  neck: 0.13,
   head: 0.12,
-  shoulderOffset: 0.18,
+  shoulderOffset: 0.17,
   upperArm: 0.28,
   lowerArm: 0.25,
-  palm: 0.08,
-  fingerSegment: [0.035, 0.025, 0.02] as const,
+  palm: 0.088,
+  /** Knuckle position relative to the wrist (forward, thumb side) and the three segment lengths. */
+  fingers: {
+    Thumb: { base: [0.022, 0.026], segments: [0.042, 0.032, 0.027] },
+    Index: { base: [0.088, 0.027], segments: [0.042, 0.026, 0.022] },
+    Middle: { base: [0.09, 0.009], segments: [0.046, 0.029, 0.023] },
+    Ring: { base: [0.086, -0.009], segments: [0.042, 0.027, 0.022] },
+    Little: { base: [0.079, -0.026], segments: [0.033, 0.02, 0.019] },
+  } as Record<
+    Finger,
+    { base: readonly [number, number]; segments: readonly [number, number, number] }
+  >,
 };
 
 /**
@@ -90,7 +89,7 @@ export function buildRig(): HumanoidRig {
   const chest = mk("chest", spine, [0, P.chest, 0]);
   const upperChest = mk("upperChest", chest, [0, P.upperChest, 0]);
   const neck = mk("neck", upperChest, [0, P.neck, 0]);
-  mk("head", neck, [0, P.head * 0.5, 0]);
+  mk("head", neck, [0, P.head * 0.66, 0]);
 
   for (const side of ["left", "right"] as const) {
     // VRM convention: avatar faces +Z, so its left side is +X.
@@ -99,20 +98,17 @@ export function buildRig(): HumanoidRig {
     const upper = mk(`${side}UpperArm`, shoulder, [dir * (P.shoulderOffset - 0.04), 0, 0]);
     const lower = mk(`${side}LowerArm`, upper, [dir * P.upperArm, 0, 0]);
     const hand = mk(`${side}Hand`, lower, [dir * P.lowerArm, 0, 0]);
-    FINGERS.forEach((finger, fi) => {
-      const names = fingerBoneNames(side, finger);
-      const isThumb = finger === "Thumb";
-      // Spread fingers across the palm width (Z axis); thumb sits forward and closer to the wrist.
-      const z = isThumb ? 0.035 : 0.022 - (fi - 1) * 0.0147;
-      const baseX = isThumb ? 0.02 : P.palm;
+    for (const finger of FINGERS) {
+      const { base, segments } = P.fingers[finger];
       let parent: THREE.Object3D = hand;
-      names.forEach((name, si) => {
-        const len = si === 0 ? 0 : P.fingerSegment[si - 1]!;
+      fingerBoneNames(side, finger).forEach((name, si) => {
         const pos: [number, number, number] =
-          si === 0 ? [dir * baseX, isThumb ? -0.01 : 0, z] : [dir * len, 0, 0];
+          si === 0
+            ? [dir * base[0], finger === "Thumb" ? -0.008 : 0, base[1]]
+            : [dir * segments[si - 1]!, 0, 0];
         parent = mk(name, parent, pos);
       });
-    });
+    }
   }
 
   const restPose = new Map<string, THREE.Quaternion>();
@@ -129,14 +125,41 @@ export function resetToRestPose(rig: HumanoidRig): void {
   rig.root.updateMatrixWorld(true);
 }
 
-/** A relaxed "neutral signing" pose: arms down, elbows slightly bent, hands near waist. */
-export function applyNeutralPose(rig: HumanoidRig): void {
-  resetToRestPose(rig);
+/** Rest-pose position of the shoulder joint in avatar space. */
+export function shoulderPosition(side: Side): THREE.Vector3 {
+  const P = PROPORTIONS;
+  return new THREE.Vector3(
+    (side === "left" ? 1 : -1) * P.shoulderOffset,
+    P.hipsHeight + P.spine + P.chest + P.upperChest + P.neck * 0.6,
+    0,
+  );
+}
+
+/** Slightly curled fingers of a hand at rest (see `motion.ts` for the 22-angle layout). */
+const RELAXED_HAND = [
+  18, 3, 22, 12, 22, 0, 26, 14, 26, -2, 28, 14, 28, -5, 28, 14, 32, -18, -14, 0, -12, 0,
+];
+
+/** Arms relaxed at the sides: the pose before, after and between signs. */
+export function neutralPose(): { pose: Map<string, THREE.Quaternion>; angles: number[] } {
+  const pose = new Map<string, THREE.Quaternion>();
+  const rad = THREE.MathUtils.degToRad;
   for (const side of ["left", "right"] as const) {
     const dir = side === "left" ? 1 : -1;
-    rig.bones.get(`${side}UpperArm`)?.rotateZ(-dir * THREE.MathUtils.degToRad(70));
-    const lower = rig.bones.get(`${side}LowerArm`);
-    lower?.rotateY(dir * THREE.MathUtils.degToRad(-60));
+    const q = (x: number, y: number, z: number) =>
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(x), rad(y), rad(z), "ZYX"));
+    pose.set(`${side}UpperArm`, q(0, 0, -dir * 78));
+    pose.set(`${side}LowerArm`, q(0, -dir * 28, 0));
+    pose.set(`${side}Hand`, q(0, 0, 0));
   }
+  return { pose, angles: [...RELAXED_HAND] };
+}
+
+export function applyNeutralPose(rig: HumanoidRig): void {
+  resetToRestPose(rig);
+  const { pose, angles } = neutralPose();
+  handPose(angles, 0, "left", pose);
+  handPose(angles, 0, "right", pose);
+  pose.forEach((q, name) => rig.bones.get(name)?.quaternion.copy(q));
   rig.root.updateMatrixWorld(true);
 }

@@ -1,39 +1,36 @@
 /**
  * Motion generator & co-articulation player (Section 7.4).
  *
- * Strategy: Hybrid. `LexiconMotionGenerator` maps tokens -> procedural/keyframed pose clips
- * (clearly marked as placeholder poses until motion-capture / Deaf-reviewed clips exist),
- * and blends smoothly between consecutive poses using per-bone SLERP with eased timing
- * (no robotic resets to neutral).
- *
- * `NeuralMotionGeneratorStub` reserves the interface for future diffusion/transformer motion.
+ * `LexiconMotionGenerator` plays recorded signs from a `MotionLibrary`. A word without a recording
+ * is spelled letter by letter: the avatar never makes up a movement for it.
  */
 import * as THREE from "three";
 import {
   entryAt,
   planFingerspelling,
+  spelledText,
   type NonManualSignal,
   type SignScript,
   type Timeline,
   type TimelineEntry,
   type Token,
 } from "@signbridge/sign-core";
-import type { HumanoidRig } from "./rig.js";
+import { aslLetterPose } from "./alphabet.js";
+import { sampleMotion, handPose, type BonePose, type MotionLibrary } from "./motion.js";
+import { neutralPose, type HumanoidRig } from "./rig.js";
 import type { FaceControls } from "./placeholder.js";
 
-export type BoneAnglesDeg = Record<string, [number, number, number]>;
-
-export interface PoseKeyframe {
-  /** Normalized time 0..1 within the clip. */
-  t: number;
-  bones: BoneAnglesDeg;
-}
+/**
+ * Where a clip comes from: `recorded` signers, `authored` by hand (ASL alphabet), or `none` when
+ * there is nothing to show and the avatar stays at rest.
+ */
+export type ClipSource = "recorded" | "authored" | "none";
 
 export interface MotionClip {
   clipId: string;
-  keyframes: PoseKeyframe[];
-  /** True when the clip is a deterministic placeholder rather than mocap/Deaf-validated. */
-  isPlaceholder: boolean;
+  source: ClipSource;
+  /** Bone rotations at normalized time 0..1. */
+  sample(u: number): BonePose;
 }
 
 export interface MotionGenerator {
@@ -41,248 +38,91 @@ export interface MotionGenerator {
   clipFor(token: Token, signLanguage: string): MotionClip;
 }
 
-/** Deterministic hash 0..1 so every gloss gets a consistent, repeatable placeholder motion. */
-function hash01(str: string, salt: number): number {
-  let h = 2166136261 ^ salt;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+const NEUTRAL: BonePose = (() => {
+  const { pose, angles } = neutralPose();
+  handPose(angles, 0, "left", pose);
+  handPose(angles, 0, "right", pose);
+  return pose;
+})();
+
+function blendPoses(a: BonePose, b: BonePose, k: number): BonePose {
+  if (k <= 0) return a;
+  if (k >= 1) return b;
+  const out: BonePose = new Map();
+  for (const name of new Set([...a.keys(), ...b.keys()])) {
+    const qa = a.get(name) ?? new THREE.Quaternion();
+    const qb = b.get(name) ?? new THREE.Quaternion();
+    out.set(name, qa.clone().slerp(qb, k));
   }
-  return ((h >>> 0) % 1000) / 1000;
-}
-
-/** Base signing-space pose (elbows bent, hands in front of chest). */
-const SIGNING_READY: BoneAnglesDeg = {
-  leftUpperArm: [0, 15, -62],
-  leftLowerArm: [0, -75, 0],
-  rightUpperArm: [0, -15, 62],
-  rightLowerArm: [0, 75, 0],
-};
-
-/** Hand-authored placeholder poses for a handful of high-frequency signs. */
-const NAMED_SIGNS: Record<string, PoseKeyframe[]> = {
-  HELLO: [
-    {
-      t: 0,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -25, 35],
-        rightLowerArm: [0, 105, -20],
-        rightHand: [0, 0, 15],
-      },
-    },
-    {
-      t: 0.6,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -15, 25],
-        rightLowerArm: [0, 80, 10],
-        rightHand: [0, 0, -15],
-      },
-    },
-  ],
-  "THANK-YOU": [
-    {
-      t: 0,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [-20, -35, 50],
-        rightLowerArm: [0, 115, 0],
-      },
-    },
-    {
-      t: 0.7,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [-10, -20, 60],
-        rightLowerArm: [0, 65, 0],
-      },
-    },
-  ],
-  YES: [
-    {
-      t: 0,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -20, 48],
-        rightLowerArm: [0, 95, 0],
-        rightHand: [25, 0, 0],
-      },
-    },
-    {
-      t: 0.5,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -20, 48],
-        rightLowerArm: [0, 95, 0],
-        rightHand: [-20, 0, 0],
-      },
-    },
-  ],
-  NO: [
-    {
-      t: 0,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -20, 50],
-        rightLowerArm: [0, 90, 0],
-        rightIndexProximal: [0, 0, -20],
-        rightMiddleProximal: [0, 0, -20],
-      },
-    },
-    {
-      t: 0.5,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -20, 50],
-        rightLowerArm: [0, 90, 0],
-        rightIndexProximal: [0, 0, -75],
-        rightMiddleProximal: [0, 0, -75],
-      },
-    },
-  ],
-  ME: [
-    {
-      t: 0.4,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [-15, -45, 55],
-        rightLowerArm: [0, 120, 0],
-        rightMiddleProximal: [0, 0, -85],
-        rightRingProximal: [0, 0, -85],
-        rightLittleProximal: [0, 0, -85],
-      },
-    },
-  ],
-  YOU: [
-    {
-      t: 0.4,
-      bones: {
-        ...SIGNING_READY,
-        rightUpperArm: [0, -35, 55],
-        rightLowerArm: [0, 55, 0],
-        rightMiddleProximal: [0, 0, -85],
-        rightRingProximal: [0, 0, -85],
-        rightLittleProximal: [0, 0, -85],
-      },
-    },
-  ],
-};
-
-/** Finger curl pattern (0 = extended, 1 = curled) for manual-alphabet letters (placeholder). */
-function letterFingerCurls(ch: string): [number, number, number, number, number] {
-  const code = ch.charCodeAt(0);
-  return [
-    code & 1 ? 0.2 : 0.8,
-    code & 2 ? 0.1 : 0.85,
-    code & 4 ? 0.15 : 0.85,
-    code & 8 ? 0.2 : 0.85,
-    code & 16 ? 0.15 : 0.85,
-  ];
-}
-
-function fingerAnglesFor(ch: string): BoneAnglesDeg {
-  const [th, idx, mid, ring, lit] = letterFingerCurls(ch);
-  const f = (c: number): [number, number, number] => [0, 0, -c * 80];
-  return {
-    ...SIGNING_READY,
-    rightUpperArm: [0, -18, 46],
-    rightLowerArm: [0, 95, 0],
-    rightThumbProximal: f(th * 0.7),
-    rightIndexProximal: f(idx),
-    rightIndexIntermediate: f(idx * 0.9),
-    rightMiddleProximal: f(mid),
-    rightMiddleIntermediate: f(mid * 0.9),
-    rightRingProximal: f(ring),
-    rightRingIntermediate: f(ring * 0.9),
-    rightLittleProximal: f(lit),
-    rightLittleIntermediate: f(lit * 0.9),
-  };
+  return out;
 }
 
 export class LexiconMotionGenerator implements MotionGenerator {
-  readonly name = "lexicon-placeholder@0.1.0";
+  readonly name = "recorded-lexicon@1.0.0";
 
-  clipFor(token: Token, signLanguage: string): MotionClip {
-    if (token.type === "fingerspell") {
-      const plan = planFingerspelling(token.text, { signLanguage });
-      const total = Math.max(1, plan.totalMs);
-      const keyframes: PoseKeyframe[] = plan.letters.map((l) => ({
-        t: l.offsetMs / total,
-        bones: fingerAnglesFor(l.char),
-      }));
-      return {
-        clipId: `${signLanguage.toLowerCase()}:fs:${token.text}`,
-        keyframes: keyframes.length ? keyframes : [{ t: 0, bones: SIGNING_READY }],
-        isPlaceholder: true,
-      };
-    }
+  constructor(private readonly library?: MotionLibrary) {}
 
-    if (token.type === "number") {
-      const digits = token.value.split("");
-      const keyframes: PoseKeyframe[] = digits.map((d, i) => ({
-        t: digits.length > 1 ? i / digits.length : 0.3,
-        bones: fingerAnglesFor(d),
-      }));
-      return {
-        clipId: `${signLanguage.toLowerCase()}:num:${token.value}`,
-        keyframes,
-        isPlaceholder: true,
-      };
-    }
+  /** Recordings are only used for their own sign language; alphabets and signs differ. */
+  private libraryFor(signLanguage: string): MotionLibrary | undefined {
+    return this.library?.index.sign_language === signLanguage ? this.library : undefined;
+  }
 
-    const named = NAMED_SIGNS[token.gloss];
-    if (named) {
-      return { clipId: token.sign_id ?? token.gloss, keyframes: named, isPlaceholder: true };
-    }
+  private recorded(clipId: string | undefined, signLanguage: string): MotionClip | undefined {
+    const motion = clipId ? this.libraryFor(signLanguage)?.get(clipId) : undefined;
+    if (!motion || !clipId) return undefined;
+    return { clipId, source: "recorded", sample: (u) => sampleMotion(motion, u) };
+  }
 
-    // STUB: deterministic procedural signing-space motion for unrecorded draft signs.
-    const a = hash01(token.gloss, 1);
-    const b = hash01(token.gloss, 2);
-    const c = hash01(token.gloss, 3);
-    const twoHanded = hash01(token.gloss, 4) > 0.45;
-    const kf0: BoneAnglesDeg = {
-      ...SIGNING_READY,
-      rightUpperArm: [-15 + a * 30, -15 - b * 25, 38 + c * 24],
-      rightLowerArm: [0, 75 + a * 40, -10 + b * 20],
-      ...(twoHanded
-        ? {
-            leftUpperArm: [-15 + b * 30, 15 + a * 25, -38 - c * 24],
-            leftLowerArm: [0, -75 - b * 40, 10 - a * 20],
-          }
-        : {}),
-    };
-    const kf1: BoneAnglesDeg = {
-      ...SIGNING_READY,
-      rightUpperArm: [-10 + c * 25, -25 + a * 20, 44 + b * 20],
-      rightLowerArm: [0, 65 + c * 40, 10 - a * 20],
-      ...(twoHanded
-        ? {
-            leftUpperArm: [-10 + a * 25, 25 - c * 20, -44 - b * 20],
-            leftLowerArm: [0, -65 - a * 40, -10 + c * 20],
-          }
-        : {}),
-    };
+  /** One letter or digit. The arm raise and drop at the ends of its recording are skipped. */
+  private letter(ch: string, signLanguage: string): MotionClip | undefined {
+    const index = this.libraryFor(signLanguage)?.index;
+    const rec = this.recorded(index?.letters[ch] ?? index?.numbers[ch], signLanguage);
+    if (rec) return { ...rec, sample: (u) => rec.sample(0.3 + 0.4 * u) };
+    const pose = signLanguage === "ASL" ? aslLetterPose(ch) : undefined;
+    return pose ? { clipId: `asl:${ch}`, source: "authored", sample: () => pose } : undefined;
+  }
+
+  private spell(text: string, signLanguage: string): MotionClip {
+    const plan = planFingerspelling(text, { signLanguage });
+    const total = Math.max(1, plan.totalMs);
+    const letters = plan.letters.flatMap((l) => {
+      const clip = this.letter(l.char, signLanguage);
+      return clip ? [{ clip, start: l.offsetMs / total, len: l.durationMs / total }] : [];
+    });
+    const clipId = `${signLanguage.toLowerCase()}:fs:${plan.text}`;
+    const first = letters[0];
+    if (!first) return { clipId, source: "none", sample: () => NEUTRAL };
     return {
-      clipId: token.sign_id ?? `${signLanguage.toLowerCase()}:gloss:${token.gloss}`,
-      keyframes: [
-        { t: 0.15, bones: kf0 },
-        { t: 0.75, bones: kf1 },
-      ],
-      isPlaceholder: true,
+      clipId,
+      source: first.clip.source,
+      sample: (u) => {
+        let i = letters.length - 1;
+        while (i > 0 && letters[i]!.start > u) i--;
+        const cur = letters[i]!;
+        const next = letters[i + 1];
+        const k = THREE.MathUtils.clamp((u - cur.start) / cur.len, 0, 1);
+        const pose = cur.clip.sample(k);
+        return next && k > 0.6
+          ? blendPoses(pose, next.clip.sample(0), easeInOut((k - 0.6) / 0.4))
+          : pose;
+      },
     };
   }
-}
 
-/**
- * STUB: Future neural text/gloss -> pose generator (Section 7.4).
- * Delegates to LexiconMotionGenerator until a neural motion model is trained and validated.
- */
-export class NeuralMotionGeneratorStub implements MotionGenerator {
-  readonly name = "neural-motion-stub@0.0.0";
-  private readonly fallback = new LexiconMotionGenerator();
   clipFor(token: Token, signLanguage: string): MotionClip {
-    return this.fallback.clipFor(token, signLanguage);
+    if (token.type === "sign") {
+      return (
+        this.recorded(token.clip_id ?? undefined, signLanguage) ??
+        this.spell(spelledText(token), signLanguage)
+      );
+    }
+    if (token.type === "number") {
+      return (
+        this.recorded(this.libraryFor(signLanguage)?.index.numbers[token.value], signLanguage) ??
+        this.spell(token.value, signLanguage)
+      );
+    }
+    return this.spell(token.text, signLanguage);
   }
 }
 
@@ -291,54 +131,10 @@ function easeInOut(t: number): number {
   return c * c * (3 - 2 * c);
 }
 
-const _euler = new THREE.Euler();
-const _qA = new THREE.Quaternion();
-const _qB = new THREE.Quaternion();
-
-function anglesToQuat(deg: [number, number, number], target: THREE.Quaternion): THREE.Quaternion {
-  _euler.set(
-    THREE.MathUtils.degToRad(deg[0]),
-    THREE.MathUtils.degToRad(deg[1]),
-    THREE.MathUtils.degToRad(deg[2]),
-    "XYZ",
-  );
-  return target.setFromEuler(_euler);
-}
-
-function sampleClip(clip: MotionClip, u: number): Map<string, THREE.Quaternion> {
-  const kfs = clip.keyframes;
-  const out = new Map<string, THREE.Quaternion>();
-  if (kfs.length === 0) return out;
-  if (kfs.length === 1 || u <= kfs[0]!.t) {
-    for (const [bone, ang] of Object.entries(kfs[0]!.bones)) {
-      out.set(bone, anglesToQuat(ang, new THREE.Quaternion()));
-    }
-    return out;
-  }
-  const last = kfs[kfs.length - 1]!;
-  if (u >= last.t) {
-    for (const [bone, ang] of Object.entries(last.bones)) {
-      out.set(bone, anglesToQuat(ang, new THREE.Quaternion()));
-    }
-    return out;
-  }
-  let i = 0;
-  while (i < kfs.length - 2 && kfs[i + 1]!.t < u) i++;
-  const a = kfs[i]!;
-  const b = kfs[i + 1]!;
-  const alpha = easeInOut((u - a.t) / Math.max(1e-4, b.t - a.t));
-  const boneNames = new Set([...Object.keys(a.bones), ...Object.keys(b.bones)]);
-  for (const bone of boneNames) {
-    const qa = a.bones[bone] ? anglesToQuat(a.bones[bone]!, _qA) : _qA.identity();
-    const qb = b.bones[bone] ? anglesToQuat(b.bones[bone]!, _qB) : _qB.identity();
-    out.set(bone, qa.clone().slerp(qb, alpha));
-  }
-  return out;
-}
-
 export interface ActiveSignState {
   entry: TimelineEntry | undefined;
   activeNms: NonManualSignal[];
+  source: ClipSource | undefined;
 }
 
 /**
@@ -346,12 +142,18 @@ export interface ActiveSignState {
  * blending smoothly across adjacent tokens (co-articulation).
  */
 export class TimelinePlayer {
-  private readonly generator: MotionGenerator;
+  private generator: MotionGenerator;
   private readonly clipCache = new Map<string, MotionClip>();
   private nmsBySeg = new Map<string, NonManualSignal[]>();
 
   constructor(generator: MotionGenerator = new LexiconMotionGenerator()) {
     this.generator = generator;
+  }
+
+  /** Switch to another sign language's recordings. */
+  setGenerator(generator: MotionGenerator): void {
+    this.generator = generator;
+    this.clipCache.clear();
   }
 
   loadScripts(scripts: SignScript[]): void {
@@ -363,11 +165,12 @@ export class TimelinePlayer {
     }
   }
 
-  private clipFor(entry: TimelineEntry, signLanguage: string): MotionClip {
-    let clip = this.clipCache.get(entry.clipId);
+  clipFor(entry: TimelineEntry, signLanguage: string): MotionClip {
+    const key = `${signLanguage}|${entry.clipId}`;
+    let clip = this.clipCache.get(key);
     if (!clip) {
       clip = this.generator.clipFor(entry.token, signLanguage);
-      this.clipCache.set(entry.clipId, clip);
+      this.clipCache.set(key, clip);
     }
     return clip;
   }
@@ -379,40 +182,37 @@ export class TimelinePlayer {
   applyAt(rig: HumanoidRig, face: FaceControls, timeline: Timeline, t: number): ActiveSignState {
     const entry = entryAt(timeline, t);
     if (!entry) {
-      // Relax to signing-ready pose when between cues.
+      // Relax with the arms down when between cues.
       for (const [name, qRest] of rig.restPose) {
-        const bone = rig.bones.get(name);
-        if (!bone) continue;
-        const ready = SIGNING_READY[name];
-        const target = ready ? anglesToQuat(ready, _qA) : qRest;
-        bone.quaternion.slerp(target, 0.2);
+        rig.bones.get(name)?.quaternion.slerp(NEUTRAL.get(name) ?? qRest, 0.12);
       }
       face.setBrows(0);
       rig.root.updateMatrixWorld(true);
-      return { entry: undefined, activeNms: [] };
+      return { entry: undefined, activeNms: [], source: undefined };
     }
 
     const dur = Math.max(1e-3, entry.tEnd - entry.tStart);
     const u = Math.max(0, Math.min(1, (t - entry.tStart) / dur));
     const clip = this.clipFor(entry, timeline.signLanguage);
-    const pose = sampleClip(clip, u);
-
-    // Co-articulation: blend into the next token during the final 18% of this token.
     const idx = timeline.entries.indexOf(entry);
-    const next = idx >= 0 ? timeline.entries[idx + 1] : undefined;
-    if (next && next.tStart - entry.tEnd < 0.25 && u > 0.82) {
-      const blend = easeInOut((u - 0.82) / 0.18);
-      const nextPose = sampleClip(this.clipFor(next, timeline.signLanguage), 0);
-      for (const [bone, qNext] of nextPose) {
-        const qCur = pose.get(bone) ?? rig.restPose.get(bone)?.clone() ?? new THREE.Quaternion();
-        pose.set(bone, qCur.clone().slerp(qNext, blend));
-      }
+    const prev = timeline.entries[idx - 1];
+    const next = timeline.entries[idx + 1];
+
+    // Co-articulation: flow into the next sign, and raise / lower the arms at either end of a phrase.
+    let pose = clip.sample(u);
+    const lead = Math.min(0.3, 0.3 / dur);
+    if ((!prev || entry.tStart - prev.tEnd > 0.25) && u < lead) {
+      pose = blendPoses(NEUTRAL, pose, easeInOut(u / lead));
+    }
+    if (u > 1 - lead) {
+      const k = easeInOut((u - (1 - lead)) / lead);
+      const joined = next && next.tStart - entry.tEnd <= 0.25;
+      const target = joined ? this.clipFor(next, timeline.signLanguage).sample(0) : NEUTRAL;
+      pose = blendPoses(pose, target, k);
     }
 
     for (const [name, qRest] of rig.restPose) {
-      const bone = rig.bones.get(name);
-      if (!bone) continue;
-      bone.quaternion.copy(pose.get(name) ?? qRest);
+      rig.bones.get(name)?.quaternion.copy(pose.get(name) ?? qRest);
     }
 
     // Apply NMS tracks (brows raise/furrow, head tilt/shake).
@@ -434,6 +234,6 @@ export class TimelinePlayer {
     }
     face.setBrows(browVal);
     rig.root.updateMatrixWorld(true);
-    return { entry, activeNms };
+    return { entry, activeNms, source: clip.source };
   }
 }

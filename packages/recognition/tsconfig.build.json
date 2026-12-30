@@ -1,0 +1,5 @@
+{
+  "extends": "@signbridge/config/tsconfig.lib.json",
+  "compilerOptions": { "outDir": "dist", "rootDir": "src", "types": [] },
+  "include": ["src"]
+}

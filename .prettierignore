@@ -6,3 +6,7 @@ coverage
 pnpm-lock.yaml
 *.md
 packages/sign-core/src/generated
+# built by data/signs/build.mjs
+data/signs/psl.*.json
+packages/recognition/test/fixtures
+apps/web/public

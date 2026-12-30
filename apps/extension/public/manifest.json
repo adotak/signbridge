@@ -36,7 +36,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["avatar-loader.js", "chunks/*.js"],
+      "resources": ["avatar-loader.js", "chunks/*.js", "signs/*"],
       "matches": ["<all_urls>"]
     }
   ]

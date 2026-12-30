@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Protocol
@@ -94,10 +95,18 @@ class LexiconEntry:
     lemma: str
     pos: str | None = None
     status: str = "draft"
+    # Recorded motion. Without it the avatar spells the word.
+    clip_id: str | None = None
+    duration_ms: int | None = None
+
+
+MAX_PHRASE_WORDS = 5
 
 
 @dataclass
 class Lexicon:
+    """`by_word` is keyed by English and Urdu words, and by phrases such as "ice cream"."""
+
     sign_language: str
     by_word: dict[str, LexiconEntry] = field(default_factory=dict)
 
@@ -106,6 +115,7 @@ class Lexicon:
         doc = json.loads(path.read_text("utf-8"))
         lang = str(doc["sign_language"]).upper()
         by_word: dict[str, LexiconEntry] = {}
+        urdu: dict[str, LexiconEntry] = {}
         for s in doc.get("signs", []):
             if s.get("pos") == "LETTER":
                 continue
@@ -115,12 +125,27 @@ class Lexicon:
                 lemma=s["lemma"].lower(),
                 pos=s.get("pos"),
                 status=s.get("status", "draft"),
+                clip_id=s.get("clip_id"),
+                duration_ms=s.get("duration_ms"),
             )
             by_word.setdefault(entry.lemma, entry)
             by_word.setdefault(entry.gloss.lower(), entry)
             for syn in s.get("synonyms", []):
                 by_word.setdefault(str(syn).lower(), entry)
+            for word in s.get("words_ur", []):
+                urdu.setdefault(normalize_urdu(str(word)), entry)
+        for word, entry in urdu.items():
+            by_word.setdefault(word, entry)
         return cls(sign_language=lang, by_word=by_word)
+
+    def phrase_at(self, words: list[str], i: int) -> tuple[str, int] | None:
+        """Longest multi-word entry starting at `words[i]`, with its length."""
+        for n in range(min(MAX_PHRASE_WORDS, len(words) - i), 1, -1):
+            for sep in (" ", "-"):
+                phrase = sep.join(words[i : i + n])
+                if phrase in self.by_word:
+                    return phrase, n
+        return None
 
 
 @dataclass(frozen=True)
@@ -194,8 +219,8 @@ class UrduSource:
     def is_yes_no(self, words: list[str]) -> bool:
         return len(words) > 1 and words[0] == self.question_particle
 
-    def to_lemmas(self, words: list[str]) -> list[Word]:
-        """Translate known words; unknown words pass through and get fingerspelled."""
+    def to_lemmas(self, words: list[str], lexicon: Lexicon) -> list[Word]:
+        """Translate known words. Others pass through: the lexicon may know the Urdu word itself."""
         if self.is_yes_no(words):
             words = words[1:]
         out: list[Word] = []
@@ -206,11 +231,20 @@ class UrduSource:
                 out.append(Word(self.phrases[pair], pair))
                 i += 2
                 continue
+            if found := lexicon.phrase_at(words, i):
+                out.append(Word(found[0], found[0]))
+                i += found[1]
+                continue
             w = words[i]
             if i == 0 and w in self.clause_initial:
                 out.append(Word(self.clause_initial[w], w))
             elif w not in self.drop_words:
-                out.append(Word(self.words.get(w, w), w))
+                lemma = self.words.get(w, w)
+                known = lexicon.by_word.get(lemma)
+                # Prefer a recording of the Urdu word over a concept that could only be spelled.
+                if (known is None or known.clip_id is None) and w in lexicon.by_word:
+                    lemma = w
+                out.append(Word(lemma, w))
             i += 1
         return out
 
@@ -219,6 +253,33 @@ class UrduSource:
 class Word:
     lemma: str
     source: str
+
+
+@dataclass(frozen=True)
+class RomanUrdu:
+    """Urdu typed in Latin letters ("aap ka naam kya hai"), converted to Urdu script first."""
+
+    words: dict[str, str]
+
+    @classmethod
+    def from_yaml(cls, path: Path) -> RomanUrdu:
+        raw = yaml.safe_load(path.read_text("utf-8"))
+        words: dict[str, str] = {}
+        for urdu, spellings in raw["words"].items():
+            for spelling in str(spellings).split():
+                words.setdefault(spelling, normalize_urdu(str(urdu)))
+        return cls(words=words)
+
+    def matches(self, words: list[str], is_english: Callable[[str], bool]) -> bool:
+        """True when more words are Roman Urdu than English. Ties count as English."""
+        roman = sum(w in self.words and not is_english(w) for w in words)
+        shared = sum(w in self.words and is_english(w) for w in words)
+        english = sum(w not in self.words and is_english(w) for w in words)
+        return roman > english and roman >= shared
+
+    def to_urdu(self, words: list[str]) -> list[str]:
+        """Names and English words stay in Latin letters."""
+        return [self.words.get(w, w) for w in words]
 
 
 class TextToGlossTranslator(Protocol):
@@ -237,11 +298,38 @@ class RuleBasedTranslator:
     """Data-driven baseline translator using YAML grammar rules + lexicon."""
 
     def __init__(
-        self, rules: GrammarRules, lexicon: Lexicon, urdu: UrduSource | None = None
+        self,
+        rules: GrammarRules,
+        lexicon: Lexicon,
+        urdu: UrduSource | None = None,
+        roman: RomanUrdu | None = None,
     ) -> None:
         self.rules = rules
         self.lexicon = lexicon
         self.urdu = urdu
+        self.roman = roman
+
+    def _is_english(self, word: str) -> bool:
+        r = self.rules
+        return (
+            word in r.drop_words
+            or word in r.lemmas
+            or word in r.yes_no_starters
+            or self._lemmatize(word) in self.lexicon.by_word
+        )
+
+    def _english_words(self, words: list[str]) -> list[Word]:
+        out: list[Word] = []
+        i = 0
+        while i < len(words):
+            if found := self.lexicon.phrase_at(words, i):
+                out.append(Word(found[0], " ".join(words[i : i + found[1]])))
+                i += found[1]
+                continue
+            if words[i] not in self.rules.drop_words:
+                out.append(Word(self._lemmatize(words[i]), words[i]))
+            i += 1
+        return out
 
     def _normalize_words(self, clause: str) -> list[str]:
         raw_words = WORD_RE.findall(clause)
@@ -323,9 +411,7 @@ class RuleBasedTranslator:
                 time_toks.append(w)
             elif self.rules.wh_position == "final" and w.lemma in self.rules.wh_words:
                 wh_toks.append(w)
-            elif (
-                self.rules.negation_position == "final" and w.lemma in self.rules.negation_words
-            ):
+            elif self.rules.negation_position == "final" and w.lemma in self.rules.negation_words:
                 neg_toks.append(w)
             else:
                 core.append(w)
@@ -334,14 +420,12 @@ class RuleBasedTranslator:
             # Simple SOV heuristic for PSL: if core[1] is a VERB and core[2] is NOUN/PROPN, swap.
             e1 = self.lexicon.by_word.get(core[1].lemma)
             e2 = self.lexicon.by_word.get(core[2].lemma)
-            if e1 and e1.pos == "VERB" and (e2 is None or e2.pos in {"NOUN", "PROPN", "ADJ"}):
+            if e1 and e1.pos == "VERB" and (e2 is None or e2.pos in {None, "NOUN", "PROPN", "ADJ"}):
                 core = [core[0], *core[2:], core[1]]
 
         return [*lead, *time_toks, *core, *neg_toks, *wh_toks]
 
-    def _analyze(
-        self, sentence: str, source_lang: str
-    ) -> tuple[SentenceKind, list[list[Word]]]:
+    def _analyze(self, sentence: str, source_lang: str) -> tuple[SentenceKind, list[list[Word]]]:
         """Return the sentence type and its clauses, each already in sign order."""
         phrases = [self._normalize_words(p) for p in PHRASE_SPLIT_RE.split(sentence)]
         phrases = [p for p in phrases if p]
@@ -353,17 +437,20 @@ class RuleBasedTranslator:
             and not source_lang.lower().startswith("ps")
         )
 
+        if not is_urdu and self.urdu and self.roman and not source_lang.lower().startswith("en"):
+            is_urdu = self.roman.matches(surface, self._is_english)
+            if is_urdu:
+                phrases = [self.roman.to_urdu(p) for p in phrases]
+
         clauses: list[list[Word]] = []
         yes_no = False
         for words in phrases:
             if is_urdu and self.urdu is not None:
                 words = [normalize_urdu(w) for w in words]
                 yes_no = yes_no or self.urdu.is_yes_no(words)
-                mapped = self.urdu.to_lemmas(words)
+                mapped = self.urdu.to_lemmas(words, self.lexicon)
             else:
-                mapped = [
-                    Word(self._lemmatize(w), w) for w in words if w not in self.rules.drop_words
-                ]
+                mapped = self._english_words(words)
             clauses.extend(self._split_at_connectors(mapped))
 
         if is_urdu:
@@ -403,6 +490,8 @@ class RuleBasedTranslator:
                             type="sign",
                             gloss=entry.gloss,
                             sign_id=entry.sign_id,
+                            clip_id=entry.clip_id,
+                            duration_ms=entry.duration_ms,
                             source_word=word.source,
                             confidence=conf,
                         )
@@ -504,7 +593,7 @@ class RuleBasedTranslator:
             source=Source(lang=source_lang, text=text, t_start=t_start, t_end=t_end),
             segments=segments,
             rules_version=self.rules.version,
-            model_version="rule-based@0.2.0",
+            model_version="rule-based@0.3.0",
         )
 
 
@@ -541,8 +630,10 @@ def load_translator(sign_language: str, rules_dir: Path, lexicon_dir: Path) -> R
     if not lex_path.exists():
         raise FileNotFoundError(f"No lexicon seed file for {code}: {lex_path}")
     urdu_path = rules_dir / "source_ur.yaml"
+    roman_path = rules_dir / "source_roman_ur.yaml"
     return RuleBasedTranslator(
         GrammarRules.from_yaml(rules_path),
         Lexicon.from_seed_file(lex_path),
         UrduSource.from_yaml(urdu_path) if urdu_path.exists() else None,
+        RomanUrdu.from_yaml(roman_path) if roman_path.exists() else None,
     )

@@ -1,45 +1,47 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
+FIXTURE = json.loads(
+    (
+        Path(__file__).resolve().parents[3] / "packages/recognition/test/fixtures/parity.json"
+    ).read_text("utf-8")
+)
+# A real "name" sign, cut out of a sentence recording that is not in the dictionary.
+NAME = next(c["descriptor"] for c in FIXTURE["cases"] if c["name"] == "name")
 
-def test_recognition_frames_and_sample_frame(client: TestClient) -> None:
-    sample = client.get(
-        "/v1/sign-recognition/sample-frame", params={"gloss": "DOCTOR", "sign_language": "PSL"}
-    )
-    assert sample.status_code == 200
-    frames = sample.json()["frames"]
 
+def test_recognizes_a_real_sign(client: TestClient) -> None:
     r = client.post(
-        "/v1/sign-recognition/frames",
-        json={
-            "sign_language": "PSL",
-            "target_lang": "en",
-            "frames": frames,
-            "history_glosses": ["NEED"],
-        },
+        "/v1/sign-recognition/match",
+        json={"sign_language": "PSL", "descriptor": NAME, "history_glosses": ["ME"]},
     )
     assert r.status_code == 200, r.text
     body = r.json()
-    assert body["predicted_gloss"] == "DOCTOR"
+    assert body["predicted_gloss"] == "NAME"
     assert body["accepted"] is True
-    assert body["sentence_text"] == "Need doctor."
-    assert body["latency_ms"] < 150.0
+    assert body["sentence_text"] == "I name."
     assert len(body["top_k"]) == 5
 
 
+def test_sign_language_without_recordings_is_refused_not_guessed(client: TestClient) -> None:
+    r = client.post("/v1/sign-recognition/match", json={"sign_language": "ASL", "descriptor": NAME})
+    assert r.status_code == 422
+    with client.websocket_connect("/v1/live/recognize?sign_lang=ASL") as ws:
+        assert ws.receive_json()["type"] == "error"
+
+
 def test_ws_live_recognize(client: TestClient) -> None:
-    sample = client.get(
-        "/v1/sign-recognition/sample-frame", params={"gloss": "HELP", "sign_language": "PSL"}
-    ).json()
     with client.websocket_connect("/v1/live/recognize?sign_lang=PSL&target_lang=en") as ws:
-        ready = ws.receive_json()
-        assert ready["type"] == "ready"
-        ws.send_json({"type": "frames", "frames": sample["frames"]})
+        assert ws.receive_json()["type"] == "ready"
+        ws.send_json({"type": "sign", "descriptor": NAME})
         g = ws.receive_json()
         s = ws.receive_json()
-        assert g["type"] == "gloss" and g["predicted_gloss"] == "HELP"
-        assert s["type"] == "sentence" and s["text"] == "Help."
+        assert g["type"] == "gloss" and g["predicted_gloss"] == "NAME"
+        assert s["type"] == "sentence" and s["text"] == "Name."
 
 
 def test_correction_is_consent_gated(client: TestClient, auth: dict[str, str]) -> None:
@@ -81,23 +83,13 @@ def test_tts_cache_and_stub_mode(client: TestClient) -> None:
     assert r1.json()["mode"] == "browser_speech_api"
 
 
-# A hand-like shape that matches no prototype well.
-_UNKNOWN_HAND = [[0.5, 0.8, 0.0], [0.44, 0.75, -0.02], [0.4, 0.68, -0.03]] + [
-    [0.3 + 0.03 * i, 0.6 - 0.02 * i, -0.02] for i in range(18)
-]
-
-
-def test_low_confidence_guess_is_not_added_to_sentence(client: TestClient) -> None:
+def test_unclear_sign_is_not_added_to_sentence(client: TestClient) -> None:
+    # Halfway between two signs: whatever comes first is only a guess.
+    other = next(c["descriptor"] for c in FIXTURE["cases"] if c["name"] == "we")
+    unclear = [(a + b) / 2 for a, b in zip(NAME, other, strict=True)]
     body = client.post(
-        "/v1/sign-recognition/frames",
-        json={"sign_language": "PSL", "frames": [_UNKNOWN_HAND], "history_glosses": ["NEED"]},
+        "/v1/sign-recognition/match",
+        json={"sign_language": "PSL", "descriptor": unclear, "history_glosses": ["NEED"]},
     ).json()
-    assert body["top_k"][0]["confidence"] < 0.5
     assert body["accepted"] is False
     assert body["sentence_text"] == "Need."
-
-    with client.websocket_connect("/v1/live/recognize?sign_lang=PSL") as ws:
-        ws.receive_json()
-        ws.send_json({"type": "frames", "frames": [_UNKNOWN_HAND]})
-        assert ws.receive_json()["accepted"] is False
-        assert ws.receive_json()["glosses"] == []

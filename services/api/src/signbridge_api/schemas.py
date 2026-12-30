@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime
 from typing import Generic, Literal, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, SecretStr, field_validator
 
 from .models import ConsentType, ReviewTargetType
 
@@ -240,10 +240,11 @@ class CallTokenOut(BaseModel):
     livekit_url: str | None = None
 
 
-class RecognitionFramesIn(BaseModel):
+class RecognitionMatchIn(BaseModel):
     sign_language: str = Field(default="PSL", pattern=r"^[A-Z]{2,5}$")
     target_lang: Literal["en", "ur", "ps"] = "en"
-    frames: list[list[list[float]]] = Field(min_length=1, max_length=120)
+    # Computed on the device by `@signbridge/recognition`; video and landmarks are never sent.
+    descriptor: list[FiniteFloat] = Field(min_length=672, max_length=672)
     history_glosses: list[str] = Field(default_factory=list, max_length=32)
     top_k: int = Field(default=5, ge=1, le=10)
 

@@ -7,8 +7,8 @@
  *
  * Live mode: segments are appended to a queue with a catch-up policy (Section 7.4).
  */
-import type { SignScript, Token } from "./generated/signscript.js";
-import { clampSpeed, planFingerspelling } from "./fingerspelling.js";
+import type { SignScript, SignToken, Token } from "./generated/signscript.js";
+import { clampSpeed, normalizeForFingerspelling, planFingerspelling } from "./fingerspelling.js";
 
 export interface TimelineEntry {
   segmentId: string;
@@ -34,10 +34,18 @@ export const NOMINAL_SIGN_S = 0.6;
 export const TRANSITION_S = 0.12;
 export const NUMBER_DIGIT_S = 0.35;
 
+/** What the avatar spells for a sign that has no recording: the word as it was said. */
+export function spelledText(token: SignToken): string {
+  const word = token.source_word ?? "";
+  return normalizeForFingerspelling(word) ? word : token.gloss;
+}
+
 export function nominalTokenDuration(token: Token, signLanguage: string): number {
   switch (token.type) {
     case "sign":
-      return NOMINAL_SIGN_S;
+      return token.clip_id
+        ? (token.duration_ms ?? NOMINAL_SIGN_S * 1000) / 1000
+        : planFingerspelling(spelledText(token), { signLanguage }).totalMs / 1000;
     case "fingerspell":
       return planFingerspelling(token.text, { signLanguage }).totalMs / 1000;
     case "number": {
@@ -52,7 +60,7 @@ export function clipIdFor(token: Token, signLanguage: string): string {
   const lang = signLanguage.toLowerCase();
   switch (token.type) {
     case "sign":
-      return token.sign_id ?? `${lang}:gloss:${token.gloss}`;
+      return token.clip_id ?? `${lang}:gloss:${token.gloss}:${spelledText(token)}`;
     case "fingerspell":
       return `${lang}:fs:${token.text}`;
     case "number":
@@ -120,9 +128,28 @@ export function entryAt(timeline: Timeline, t: number): TimelineEntry | undefine
   return undefined;
 }
 
-/** Concatenate several timelines (e.g. one per caption cue), sorted by start time. */
+/**
+ * Concatenate several timelines (e.g. one per caption cue), sorted by start time.
+ * A cue that is still being signed when the next one starts is squeezed to finish in time, so
+ * signing never drifts away from the video.
+ */
 export function mergeTimelines(timelines: Timeline[]): Timeline {
-  const entries = timelines.flatMap((tl) => tl.entries).sort((a, b) => a.tStart - b.tStart);
+  const ordered = timelines
+    .filter((tl) => tl.entries.length > 0)
+    .sort((a, b) => a.entries[0]!.tStart - b.entries[0]!.tStart);
+  const entries = ordered.flatMap((tl, i) => {
+    const start = tl.entries[0]!.tStart;
+    const end = tl.entries[tl.entries.length - 1]!.tEnd;
+    const limit = ordered[i + 1]?.entries[0]!.tStart ?? Infinity;
+    if (end <= limit || limit <= start) return tl.entries;
+    const k = (limit - start) / (end - start);
+    return tl.entries.map((e) => ({
+      ...e,
+      tStart: round3(start + (e.tStart - start) * k),
+      tEnd: round3(start + (e.tEnd - start) * k),
+      speed: round3(e.speed / k),
+    }));
+  });
   const first = entries[0];
   const last = entries[entries.length - 1];
   return {

@@ -1,6 +1,6 @@
 {
   "sign_language": "ASL",
-  "source": "SignBridge starter concept list (unvalidated placeholders)",
+  "source": "SignBridge starter concept list (no recorded signs yet)",
   "license": "Apache-2.0 (metadata only; no sign media)",
   "signs": [
     {
@@ -29,7 +29,7 @@
       "lemma": "thank",
       "pos": "INTJ",
       "category": "greetings",
-      "synonyms": ["thanks", "shukriya"],
+      "synonyms": ["thank you", "thanks", "shukriya"],
       "definition": null,
       "status": "draft"
     },
@@ -289,7 +289,7 @@
       "lemma": "very",
       "pos": "ADV",
       "category": "basics",
-      "synonyms": ["really"],
+      "synonyms": ["very much", "really"],
       "definition": null,
       "status": "draft"
     },

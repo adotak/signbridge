@@ -24,7 +24,6 @@ COPY services/api services/api
 COPY services/recognition/src services/recognition/src
 COPY services/tts/src services/tts/src
 COPY data data
-COPY ml/artifacts ml/artifacts
 COPY packages/sign-core/schema packages/sign-core/schema
 # Safe by default: the API refuses to start until real secrets are set. docker-compose.yml
 # overrides this with "development".

@@ -12,6 +12,7 @@ import {
 import type { AvatarRenderer } from "@signbridge/avatar";
 import { SKIN_TONES } from "@signbridge/avatar";
 import { Button, LiveRegion, Select, Slider, Toggle } from "@signbridge/ui";
+import { loadLibrary, translateLocally } from "@/lib/signData";
 import {
   parseVttClient,
   SAMPLE_DURATION_S,
@@ -37,45 +38,6 @@ const SIZE_CLASSES: Record<AvatarSize, string> = {
   md: "max-w-md",
   lg: "max-w-xl",
 };
-
-/** Offline fallback so the player still demonstrates fingerspelling + sync if the API is offline. */
-function fallbackScriptForCue(cue: ParsedCue, signLanguage: SignLang): SignScript {
-  const words = cue.text.match(/[A-Za-z0-9]+/g) ?? [];
-  const drop = new Set(["a", "an", "the", "is", "are", "am", "to", "of", "do"]);
-  const tokens = words
-    .filter((w) => !drop.has(w.toLowerCase()))
-    .map((w) =>
-      /^[0-9]+$/.test(w)
-        ? ({ type: "number", value: w, confidence: 1 } as const)
-        : w.length > 7
-          ? ({ type: "fingerspell", text: w.toUpperCase(), confidence: 1 } as const)
-          : ({ type: "sign", gloss: w.toUpperCase(), sign_id: null, confidence: 0.7 } as const),
-    );
-  const isQ = cue.text.trim().endsWith("?");
-  return {
-    version: "1.0",
-    sign_language: signLanguage,
-    source: { lang: "en", text: cue.text, t_start: cue.t_start, t_end: cue.t_end },
-    segments: [
-      {
-        id: `offline_${Math.round(cue.t_start * 100)}`,
-        tokens,
-        nms: isQ
-          ? [
-              {
-                track: "brows",
-                action: "raise",
-                from_token: 0,
-                to_token: Math.max(0, tokens.length - 1),
-              },
-            ]
-          : [],
-        sentence_type: isQ ? "yes_no_question" : "statement",
-        speaker_id: cue.speaker ?? null,
-      },
-    ],
-  };
-}
 
 function formatTime(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -170,7 +132,14 @@ export function VideoSignPlayer() {
       const parsed = parseVttClient(vttText);
       setCues(parsed);
       applyDuration(parsed);
-      setScripts(parsed.map((c) => fallbackScriptForCue(c, lang)));
+      const local = await Promise.all(
+        parsed.map(async (c) => {
+          const script = await translateLocally(c.text, lang);
+          return { ...script, source: { ...script.source, t_start: c.t_start, t_end: c.t_end } };
+        }),
+      ).catch(() => []);
+      if (request !== latestRequest.current) return;
+      setScripts(local);
       setApiNotice(t("offlineFallback"));
       setAnnouncement(t("loadedCount", { count: parsed.length, lang }));
     }
@@ -202,6 +171,9 @@ export function VideoSignPlayer() {
         background: "#f4f1e8",
       });
       rendererRef.current = r;
+      loadLibrary(signLang)
+        .then((library) => !disposed && r.setLibrary(library))
+        .catch(() => undefined); // without recordings the avatar stays at rest; captions still work
       const resize = () => r.resize(wrap.clientWidth, wrap.clientHeight);
       resize();
       ro = new ResizeObserver(resize);
@@ -214,6 +186,16 @@ export function VideoSignPlayer() {
       rendererRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    let stale = false;
+    loadLibrary(signLang)
+      .then((library) => !stale && rendererRef.current?.setLibrary(library))
+      .catch(() => undefined);
+    return () => {
+      stale = true;
+    };
+  }, [signLang]);
 
   useEffect(() => {
     rendererRef.current?.loadScripts(scripts);

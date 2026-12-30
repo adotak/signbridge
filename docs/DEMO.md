@@ -4,7 +4,7 @@
 2. `./dev.ps1 local` (no Docker) — or `make dev` with Docker running.
 3. Open http://localhost:8000/docs → `POST /v1/auth/guest` → copy `access_token` → **Authorize**.
    - `GET /v1/sign-languages` → `ASL`, `PSL`.
-   - `GET /v1/signs?lang=PSL&query=tomorrow` → one `draft` sign `TOMORROW`.
+   - `GET /v1/signs?lang=PSL&query=tomorrow` → `draft` signs including `TOMORROW`.
    - `PUT /v1/me/preferences` `{"sign_language":"PSL","avatar_speed":1.25}` → echoed back.
    - `POST /v1/me/consents` `{"type":"mic","granted":true}` → 201.
    - `GET /v1/feature-flags` → `non_manual_signals: true`, others false.
@@ -23,7 +23,7 @@
 3. Built-in 2-minute sample lesson loads automatically via `POST /v1/media/process` (or falls back cleanly if API is stopped).
 4. Press **Play**:
    - Captions update in sync (speaker badge + high-contrast bar, max 3 lines).
-   - Avatar animates through glosses with SLERP co-articulation; OOV words (`AYESHA`, `PESHAWAR`, `SIGNBRIDGE`) are fingerspelled (`FS:...`); questions raise/furrow brows; negations shake head.
+   - Avatar animates through glosses with SLERP co-articulation; words without a recording (`AYESHA`, `SIGNBRIDGE`) are fingerspelled; questions raise/furrow brows; negations shake head.
 5. Test **Pause**, **Seek** slider, **Signing speed** (0.5×–1.5×), **Replay last 5 s (slow)**, **Avatar position** (left/right), **Size**, and **Caption contrast/size**.
 6. Optionally upload any local `.mp4`/`.webm` video + `.vtt`/`.srt` file.
 7. Click **Report a wrong sign** → rate Understandable/Natural, pick an error tag, submit → persisted via `POST /v1/reviews`.
@@ -57,17 +57,17 @@
 
 ---
 
-# Demo script — Phase 4 (Sign → Text → Speech & Counter Mode)
+# Demo script — Translator, dictionary and teaching
 
-1. Start API + Web (`./dev.ps1 local` or `make dev`).
-2. Open http://localhost:3000/en/counter (or `/ur/counter`).
-3. On the **Signer → Text & Speech** side:
-   - Grant **I consent to on-device landmark extraction** and click **Start camera** (if a webcam is present, MediaPipe extracts 21-point landmarks locally; raw video never leaves the device).
-   - Or click sample landmark frames (`HELLO`, `HELP`, `MEDICINE`, `DOCTOR`) → displays recognized glosses, fluent sentence, confidence, top-k, and latency (< 150 ms/step), and speaks via TTS.
-   - Click **That's wrong** → verify that submitting without **I consent to save this correction** returns `403`, and with consent returns `201`.
-4. On the **Hearing → Sign Avatar & Captions** side:
-   - Type a reply ("Where is the pharmacy?") and click **Sign it** → translates via `/v1/translate/text-to-sign` and animates the avatar + high-contrast caption.
-5. Reproduce the signer-independent benchmark: `.venv/Scripts/python.exe ml/training/train_landmark_mlp.py`.
+1. Start API + Web (`./dev.ps1 local` or `make dev`) and open http://localhost:3000/en.
+2. **Text to sign:** choose "I need a doctor", then `mujhe madad chahiye`. The avatar performs the recorded signs; the
+   word chips follow along. Type "I need water": *water* has a dashed outline because it is spelled.
+3. **Sign to text:** choose **Sign to text and speech → Turn on camera**. Make one sign, lower your hands, repeat. When it
+   isn't sure it offers choices; choosing one teaches it for this visit. Try **Letters** too.
+4. **Dictionary:** search `hospital` or `ہسپتال`, play it slowly, then **See the real signer** to compare.
+5. **Teach a sign:** choose *water*, make the sign three times, save. Go back to Translate and type "I need water".
+6. **Face to face** shows both directions side by side.
+7. Stop the API and sign a sentence: it still works, in the written word order, and says so.
 
 ---
 

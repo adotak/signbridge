@@ -48,6 +48,7 @@ services:
       SIGNBRIDGE_CORS_ORIGINS: http://localhost:3000
       SIGNBRIDGE_RULES_DIR: /app/data/rules
       SIGNBRIDGE_LEXICON_DIR: /app/data/lexicon_seed
+      SIGNBRIDGE_SIGNS_DIR: /app/data/signs
     ports: ["8000:8000"]
     depends_on:
       postgres: { condition: service_healthy }

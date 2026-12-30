@@ -170,9 +170,8 @@ def test_sign_languages_and_signs(client: TestClient) -> None:
     r = client.get("/v1/signs", params={"lang": "PSL", "query": "tomorrow"})
     assert r.status_code == 200
     page = r.json()
-    assert page["total"] == 1
-    assert page["items"][0]["gloss"] == "TOMORROW"
-    assert page["items"][0]["status"] == "draft"
+    assert "TOMORROW" in {s["gloss"] for s in page["items"]}  # also "day after tomorrow"
+    assert all(s["status"] == "draft" for s in page["items"])
     r = client.get("/v1/signs", params={"lang": "ASL", "limit": 5})
     assert len(r.json()["items"]) == 5
     assert r.json()["total"] >= 50

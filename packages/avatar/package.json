@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@signbridge/config": "workspace:*",
+    "@types/node": "^22.20.7",
     "@types/three": "^0.171.0",
     "typescript": "^5.7.2",
     "vitest": "^3.0.0"

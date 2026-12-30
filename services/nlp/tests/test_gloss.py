@@ -50,8 +50,13 @@ def test_psl_sov_ordering_and_oov_fingerspelling() -> None:
     script = tr.translate("I like Peshawar.")
     dumped = script.model_dump(mode="json", exclude_none=True)
     jsonschema.validate(dumped, SCHEMA)
-    # PSL prefers SOV: ME, FS:PESHAWAR, LIKE
-    assert _glosses(dumped) == ["ME", "FS:PESHAWAR", "LIKE"]
+    # PSL prefers SOV, and Peshawar has a recorded sign of its own.
+    assert _glosses(dumped) == ["ME", "PESHAWAR", "LIKE"]
+    assert _glosses(tr.translate("I like Swat.").model_dump(mode="json")) == [
+        "ME",
+        "FS:SWAT",
+        "LIKE",
+    ]
 
 
 def test_wh_question_and_negation_and_numbers() -> None:
@@ -112,7 +117,7 @@ def _translate(text: str, lang: str = "PSL") -> dict[str, object]:
         ("یہ دوا نہ لیں۔", ["THIS", "MEDICINE", "TAKE", "NOT"], "negation"),
         ("کیا آپ کو درد ہے؟", ["YOU", "PAIN"], "yes_no_question"),
         ("آپ کا نام کیا ہے؟", ["YOU", "NAME", "WHAT"], "wh_question"),
-        ("مجھے پشاور جانا ہے", ["ME", "FS:پشاور", "GO"], "statement"),
+        ("مجھے پشاور جانا ہے", ["ME", "PESHAWAR", "GO"], "statement"),
         ("۲٫۵ دوا", ["NUM:2.5", "MEDICINE"], "statement"),
         ("جی نہیں", ["NO"], "negation"),
         ("کبھی نہیں", ["NOT"], "negation"),
@@ -159,3 +164,60 @@ def test_negation_stays_in_its_own_clause() -> None:
 
     because = _translate("I did not come because I was sick.")
     assert _glosses(because) == ["ME", "COME", "NOT", "BECAUSE", "ME", "SICK"]
+
+
+def _tokens(text: str) -> list[dict[str, object]]:
+    segments = _translate(text)["segments"]
+    assert isinstance(segments, list)
+    return [t for seg in segments for t in seg["tokens"]]
+
+
+def test_recorded_signs_carry_their_clip_and_others_do_not() -> None:
+    doctor, water = _tokens("doctor water")
+    assert doctor["clip_id"] == "pk-hfad-1_doctor(physician)"
+    assert isinstance(doctor["duration_ms"], int) and doctor["duration_ms"] > 300
+    # No recording exists, so the avatar must spell it rather than invent a sign.
+    assert water["gloss"] == "WATER" and "clip_id" not in water
+
+
+def test_every_clip_in_the_lexicon_exists_in_the_motion_pack() -> None:
+    index = json.loads((ROOT / "data/signs/psl.index.json").read_text("utf-8"))
+    signs = json.loads((LEX_DIR / "signs_psl.json").read_text("utf-8"))["signs"]
+    clips = [s["clip_id"] for s in signs if s.get("clip_id")]
+    assert len(clips) > 700
+    assert set(clips) <= set(index["clips"])
+
+
+def test_words_are_not_paired_with_a_sign_of_another_meaning() -> None:
+    assert _tokens("bad")[0].get("clip_id") is None  # not "poverty"
+    assert _tokens("I sleep")[1].get("clip_id") is None  # not "relax"
+    assert _tokens("the train")[0]["clip_id"] == "pk-hfad-1_train(vehicle)"
+    assert _tokens("close the door")[0]["clip_id"] == "pk-hfad-1_shut"
+
+
+def test_multi_word_signs_are_kept_together() -> None:
+    assert _glosses(_translate("Where is the railway station?")) == ["RAILWAY-STATION", "WHERE"]
+
+
+@pytest.mark.parametrize(
+    ("roman", "urdu"),
+    [
+        ("aap ka naam kya hai", "آپ کا نام کیا ہے"),
+        ("mujhe madad chahiye", "مجھے مدد چاہیے"),
+        ("kya aap ko dard hai?", "کیا آپ کو درد ہے؟"),
+        ("main lahore ja raha hoon", "میں لاہور جا رہا ہوں"),
+    ],
+)
+def test_roman_urdu_reads_like_urdu(roman: str, urdu: str) -> None:
+    tr = load_translator("PSL", RULES_DIR, LEX_DIR)
+    got = _glosses(tr.translate(roman, source_lang="auto").model_dump(mode="json"))
+    assert got == _glosses(tr.translate(urdu, source_lang="ur").model_dump(mode="json"))
+
+
+@pytest.mark.parametrize(
+    "text", ["We are going to the market", "Is he here?", "I do like tea", "The bus is on the road"]
+)
+def test_english_is_not_mistaken_for_roman_urdu(text: str) -> None:
+    tr = load_translator("PSL", RULES_DIR, LEX_DIR)
+    auto = tr.translate(text, source_lang="auto").model_dump(mode="json")
+    assert _glosses(auto) == _glosses(tr.translate(text, source_lang="en").model_dump(mode="json"))

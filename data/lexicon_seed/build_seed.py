@@ -1,25 +1,27 @@
-"""Generator for the starter lexicon seed files (~200 concepts + manual alphabets).
+"""Generator for the lexicon seed files: starter concepts, recorded PSL signs, manual alphabets.
 
-Run: python data/lexicon_seed/build_seed.py
+Run: python data/lexicon_seed/build_seed.py  (after `node data/signs/build.mjs`)
 
-IMPORTANT: every entry is `draft`. These are concept placeholders (gloss + lemma + category),
-NOT validated sign descriptions. Phonological fields (handshape, location, movement, orientation)
-are intentionally left empty until Deaf reviewers supply/validate them (Section 8.6).
+PSL entries with a `clip_id` play a real recording from `data/signs`. Entries without one are words
+SignBridge knows but has no sign for; the avatar spells them. Every entry stays `draft` until a Deaf
+reviewer confirms that the word and the recording belong together (Section 8.6).
 """
 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
+CLIPS = HERE.parent / "signs" / "psl.clips.json"
 
 # (gloss, lemma, pos, category, synonyms)
 CONCEPTS: list[tuple[str, str, str, str, list[str]]] = [
     # Greetings & politeness
     ("HELLO", "hello", "INTJ", "greetings", ["hi", "hey", "salam", "assalam"]),
     ("GOODBYE", "goodbye", "INTJ", "greetings", ["bye", "farewell"]),
-    ("THANK-YOU", "thank", "INTJ", "greetings", ["thanks", "shukriya"]),
+    ("THANK-YOU", "thank", "INTJ", "greetings", ["thank you", "thanks", "shukriya"]),
     ("PLEASE", "please", "INTJ", "greetings", ["kindly"]),
     ("SORRY", "sorry", "INTJ", "greetings", ["apologize", "apologies"]),
     ("EXCUSE-ME", "excuse", "INTJ", "greetings", ["pardon"]),
@@ -46,7 +48,7 @@ CONCEPTS: list[tuple[str, str, str, str, list[str]]] = [
     ("MORE", "more", "ADV", "basics", ["extra"]),
     ("AGAIN", "again", "ADV", "basics", ["repeat"]),
     ("ALSO", "also", "ADV", "basics", ["too"]),
-    ("VERY", "very", "ADV", "basics", ["really"]),
+    ("VERY", "very", "ADV", "basics", ["very much", "really"]),
     ("ONLY", "only", "ADV", "basics", ["just"]),
     ("BECAUSE", "because", "CONJ", "basics", ["since"]),
     ("IF", "if", "CONJ", "basics", []),
@@ -271,6 +273,90 @@ LATIN = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
 URDU = list("ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنوہھءیے")
 
 
+# Concepts whose words also match a sign with another meaning. None = no recording; spell it.
+CLIP_OVERRIDES: dict[str, str | None] = {
+    "ME": "i(me)",
+    "CLOSE": "shut",
+    "EXCUSE-ME": "forgive",
+    "NEED": "necessary",  # the recording is labelled ضرورت (need) as well as ضروری
+    "PRACTICE": None,  # "train" is the vehicle
+    "SLEEP": None,  # "rest" is not sleep
+    "HAVE": None,  # the recording is the Urdu auxiliary, not possession
+    "BAD": None,  # "poor" is poverty
+    "RIGHT": None,  # the recording is a legal right
+}
+
+
+def load_clips() -> list[dict[str, object]]:
+    return list(json.loads(CLIPS.read_text("utf-8"))["signs"])
+
+
+def gloss_for(label: str) -> str:
+    return re.sub(r"[^A-Z0-9]+", "-", label.upper()).strip("-")
+
+
+def add_recordings(signs: list[dict[str, object]]) -> None:
+    """Attach recorded clips to the starter concepts, then add every other recorded sign."""
+    clips = [c for c in load_clips() if c["category"] != "letters" or c["en"] or c["ur"]]
+    by_label = {str(c["clip_id"]).split("_", 1)[1]: c for c in clips}
+    by_word: dict[str, dict[str, object]] = {}
+    for c in clips:
+        for w in c["en"]:  # type: ignore[attr-defined]
+            by_word.setdefault(w, c)
+
+    used: dict[str, dict[str, object]] = {}
+    glosses = {str(s["gloss"]) for s in signs}
+    claimed: set[str] = set()
+    for s in signs:
+        words = [str(s["lemma"]).replace("-", " "), str(s["gloss"]).lower().replace("-", " ")]
+        words += [str(w) for w in s["synonyms"]]  # type: ignore[attr-defined]
+        gloss = str(s["gloss"])
+        clip = (
+            by_label.get(CLIP_OVERRIDES[gloss] or "")
+            if gloss in CLIP_OVERRIDES
+            else next((by_word[w] for w in words if w in by_word), None)
+        )
+        # A synonym with a recording of its own ("my", "rest") belongs to that recording.
+        s["synonyms"] = [w for w in words[2:] if by_word.get(w, clip) is clip]
+        claimed.update([*words[:2], *s["synonyms"]])  # type: ignore[misc]
+        if clip is None:
+            continue
+        s["clip_id"], s["duration_ms"] = clip["clip_id"], clip["duration_ms"]
+        s["words_ur"] = clip["ur"]
+        used.setdefault(str(clip["clip_id"]), s)
+
+    for n, c in enumerate(clips, start=1):
+        label = str(c["clip_id"]).split("_", 1)[1]
+        en = [str(w) for w in c["en"]]  # type: ignore[attr-defined]
+        ur = [str(w) for w in c["ur"]]  # type: ignore[attr-defined]
+        fresh = [w for w in en if w not in claimed]
+        if owner := used.get(str(c["clip_id"])):
+            owner["synonyms"] = [*owner["synonyms"], *fresh]  # type: ignore[misc]
+            continue
+        gloss = gloss_for(label.split("(")[0] if c["category"] != "letters" else (en + ur)[0])
+        if not gloss or gloss in glosses:
+            gloss = gloss_for(label)
+        if gloss in glosses:
+            gloss = f"{gloss}-ALT"
+        glosses.add(gloss)
+        words = fresh or ur
+        signs.append(
+            {
+                "id": f"psl_r{n:04d}",
+                "gloss": gloss,
+                "lemma": words[0] if words else gloss.lower(),
+                "pos": None,
+                "category": c["category"],
+                "synonyms": words[1:],
+                "words_ur": ur,
+                "definition": None,
+                "clip_id": c["clip_id"],
+                "duration_ms": c["duration_ms"],
+                "status": "draft",
+            }
+        )
+
+
 def build(lang: str) -> dict[str, object]:
     prefix = lang.lower()
     signs: list[dict[str, object]] = []
@@ -287,6 +373,8 @@ def build(lang: str) -> dict[str, object]:
                 "status": "draft",
             }
         )
+    if lang == "PSL":
+        add_recordings(signs)
     for ch in LATIN:
         signs.append(
             {
@@ -314,16 +402,21 @@ def build(lang: str) -> dict[str, object]:
                     "status": "draft",
                 }
             )
-    return {
-        "sign_language": lang,
-        "source": "SignBridge starter concept list (unvalidated placeholders)",
-        "license": "Apache-2.0 (metadata only; no sign media)",
-        "signs": signs,
-    }
+    if lang == "PSL":
+        source = (
+            "SignBridge starter concepts + recorded signs from sign-language-translator "
+            "(Hamza Foundation Academy for the Deaf, Lahore)"
+        )
+        licence = "Apache-2.0 (concept list); CC BY 4.0 (recorded signs and their words)"
+    else:
+        source = "SignBridge starter concept list (no recorded signs yet)"
+        licence = "Apache-2.0 (metadata only; no sign media)"
+    return {"sign_language": lang, "source": source, "license": licence, "signs": signs}
 
 
 if __name__ == "__main__":
     for lang in ("ASL", "PSL"):
         out = HERE / f"signs_{lang.lower()}.json"
-        out.write_text(json.dumps(build(lang), ensure_ascii=False, indent=1) + "\n", "utf-8")
-        print(f"wrote {out} ({len(CONCEPTS)} concepts)")
+        doc = build(lang)
+        out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        print(f"wrote {out} ({len(doc['signs'])} entries)")

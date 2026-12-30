@@ -9,7 +9,12 @@
 - **Ephemeral by default:** `sessions`/`transcripts` exist in the schema but nothing is persisted unless the user opts into history (Phase 1+).
 
 ## Biometrics
-Face/hand landmarks and voice are treated as biometric data: never used for identification, no face-recognition features, landmark-only processing for sign recognition (no video leaves the device by default).
+Face/hand landmarks and voice are treated as biometric data: never used for identification, no face-recognition features, sign recognition runs in the browser and sends neither video nor landmarks.
+
+- Signs a user teaches are stored in that browser only, until the user exports them.
+- Corrections are sent only when the user turns on "Send my corrections", and contain the two words, nothing else.
+- MediaPipe's usage metrics are blocked by the Content-Security-Policy (ADR-0021).
+- Speech input uses the browser's own speech recognition, which may send audio to the browser's maker. The home page says so.
 
 ## Regulatory notes (to complete with legal review)
 - GDPR (EU users): lawful basis = consent; DPIA required for biometric processing.

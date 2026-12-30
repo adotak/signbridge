@@ -3,7 +3,10 @@ import {
   buildTimeline,
   catchUp,
   entryAt,
+  mergeTimelines,
+  nominalTokenDuration,
   planFingerspelling,
+  spelledText,
   type SignScript,
   type Token,
 } from "../src/index.js";
@@ -65,8 +68,8 @@ describe("timeline", () => {
     for (let i = 1; i < tl.entries.length; i++) {
       expect(tl.entries[i]!.tStart).toBeCloseTo(tl.entries[i - 1]!.tEnd, 3);
     }
-    expect(tl.entries[0]!.clipId).toBe("psl_00231");
-    expect(tl.entries[1]!.clipId).toBe("psl:gloss:CLASS");
+    expect(tl.entries[0]!.clipId).toBe("psl:gloss:TOMORROW:TOMORROW");
+    expect(tl.entries[1]!.clipId).toBe("psl:gloss:CLASS:CLASS");
     expect(tl.entries[2]!.clipId).toBe("psl:fs:ALI");
     expect(tl.entries[3]!.clipId).toBe("psl:num:3");
   });
@@ -77,6 +80,34 @@ describe("timeline", () => {
     expect(tl.entries[0]!.speed).toBe(1.5);
     const roomy = { ...script, source: { ...script.source, t_start: 5, t_end: 60 } };
     expect(buildTimeline(roomy, { speed: 0.8 }).entries[0]!.speed).toBe(0.8);
+  });
+
+  it("gives a recorded sign its real length and a missing one the time to spell it", () => {
+    const recorded = {
+      type: "sign",
+      gloss: "HELP",
+      clip_id: "x",
+      duration_ms: 1500,
+      confidence: 1,
+    } as const;
+    expect(nominalTokenDuration(recorded, "PSL")).toBe(1.5);
+    const spelled = { type: "sign", gloss: "EAT", source_word: "eating", confidence: 1 } as const;
+    expect(nominalTokenDuration(spelled, "PSL")).toBeCloseTo(
+      planFingerspelling("eating", { signLanguage: "PSL" }).totalMs / 1000,
+    );
+    expect(spelledText(spelled)).toBe("eating");
+  });
+
+  it("squeezes a cue that would run into the next one", () => {
+    const cue = (t_start: number, t_end: number): SignScript => ({
+      ...script,
+      source: { ...script.source, t_start, t_end },
+    });
+    const merged = mergeTimelines([buildTimeline(cue(0, 0.5)), buildTimeline(cue(0.5, 9))]);
+    for (let i = 1; i < merged.entries.length; i++) {
+      expect(merged.entries[i]!.tStart).toBeGreaterThanOrEqual(merged.entries[i - 1]!.tEnd - 1e-3);
+    }
+    expect(merged.entries).toHaveLength(8);
   });
 
   it("entryAt finds the active token (seek support)", () => {

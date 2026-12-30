@@ -10,7 +10,8 @@ import {
   type AvatarAppearance,
   type PlaceholderAvatar,
 } from "./placeholder.js";
-import { TimelinePlayer, type ActiveSignState } from "./player.js";
+import type { MotionLibrary } from "./motion.js";
+import { LexiconMotionGenerator, TimelinePlayer, type ActiveSignState } from "./player.js";
 import { applyNeutralPose, resetToRestPose } from "./rig.js";
 
 export type PosePreset = "t-pose" | "neutral";
@@ -33,6 +34,8 @@ export interface AvatarRenderer {
   /** Load scripts for NMS tracks and sync the avatar to media time `t` (seconds). */
   loadScripts(scripts: SignScript[]): void;
   syncTime(timeline: Timeline, t: number): ActiveSignState;
+  /** Recorded signs to play. Until this is set the avatar can only stand still or spell in ASL. */
+  setLibrary(library: MotionLibrary | undefined): void;
   resize(width: number, height: number): void;
   dispose(): void;
 }
@@ -48,9 +51,9 @@ export function createAvatarRenderer(
   scene.background = new THREE.Color(opts.background ?? "#f4f1e8");
 
   // Even, frontal lighting.
-  scene.add(new THREE.HemisphereLight("#ffffff", "#9a9a9a", 1.6));
-  const key = new THREE.DirectionalLight("#ffffff", 1.4);
-  key.position.set(0.3, 1.8, 2.5);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#b9aea4", 1.9));
+  const key = new THREE.DirectionalLight("#fff6ea", 1.9);
+  key.position.set(0.9, 2.6, 2.4);
   scene.add(key);
 
   const avatar = createPlaceholderAvatar({ ...DEFAULT_APPEARANCE, ...opts.appearance });
@@ -58,19 +61,19 @@ export function createAvatarRenderer(
   const player = new TimelinePlayer();
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 20);
-  const target = new THREE.Vector3(0, 1.3, 0);
+  const target = new THREE.Vector3(0, 1.41, 0);
   let zoom = 1;
   let pose: PosePreset = opts.pose ?? "t-pose";
 
   const frame = () => {
     // T-pose spans ~1.4 m wide; neutral fits a narrower waist-up frame.
-    const width = pose === "t-pose" ? 1.7 : 1.0;
+    const width = pose === "t-pose" ? 1.7 : 0.9;
     const aspect = camera.aspect || 1;
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const distForWidth = width / 2 / Math.tan(vFov / 2) / aspect;
-    const distForHeight = 0.95 / 2 / Math.tan(vFov / 2);
+    const distForHeight = 0.82 / 2 / Math.tan(vFov / 2);
     const dist = Math.max(distForWidth, distForHeight) / zoom;
-    camera.position.set(0, target.y, dist);
+    camera.position.set(0, target.y + 0.03, dist);
     camera.lookAt(target);
   };
 
@@ -124,6 +127,9 @@ export function createAvatarRenderer(
     },
     syncTime(timeline, t) {
       return player.applyAt(avatar.rig, avatar.face, timeline, t);
+    },
+    setLibrary(library) {
+      player.setGenerator(new LexiconMotionGenerator(library));
     },
     resize(w, h) {
       renderer.setSize(w, h, false);

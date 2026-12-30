@@ -9,11 +9,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 
-from signbridge_recognition import (
-    PrototypeLandmarkRecognizer,
-    gloss_to_sentence,
-    load_starter_vocab,
-)
+from signbridge_recognition import TemplateRecognizer, gloss_to_sentence
 from signbridge_tts import CachedTTSService, StubTTSAdapter
 
 from .config import Settings, get_settings
@@ -23,7 +19,7 @@ from .models import AuditLog, RecognitionEvent
 from .schemas import (
     RecognitionCorrectionIn,
     RecognitionCorrectionOut,
-    RecognitionFramesIn,
+    RecognitionMatchIn,
     RecognitionOut,
     RecognitionPredictionOut,
     TTSIn,
@@ -41,49 +37,33 @@ _tts_service = CachedTTSService(StubTTSAdapter())
 
 
 @lru_cache(maxsize=8)
-def _recognizer(sign_language: str, lexicon_dir: str) -> PrototypeLandmarkRecognizer:
-    vocab = load_starter_vocab(Path(lexicon_dir), sign_language=sign_language, limit=250)
-    weights = (
-        Path(lexicon_dir).parent.parent
-        / "ml"
-        / "artifacts"
-        / f"landmarks_{sign_language.lower()}.npz"
-    )
-    return PrototypeLandmarkRecognizer(
-        vocab=vocab, weights_path=weights if weights.exists() else None
-    )
+def _load(sign_language: str, signs_dir: str, lexicon_dir: str) -> TemplateRecognizer:
+    return TemplateRecognizer.load(sign_language, Path(signs_dir), Path(lexicon_dir))
 
 
-@phase4.post("/sign-recognition/frames", response_model=RecognitionOut, tags=["recognition"])
-def recognize_frames(body: RecognitionFramesIn, settings: SettingsDep) -> RecognitionOut:
-    rec = _recognizer(body.sign_language.upper(), str(settings.lexicon_dir))
-    res = rec.predict(body.frames, sign_language=body.sign_language, top_k=body.top_k)
+def _recognizer(sign_language: str, settings: Settings) -> TemplateRecognizer:
+    try:
+        return _load(sign_language, str(settings.signs_dir), str(settings.lexicon_dir))
+    except FileNotFoundError as exc:
+        raise ProblemError(
+            422,
+            "Unsupported sign language",
+            f"There are no recorded signs for '{sign_language}' to compare with yet.",
+        ) from exc
+
+
+@phase4.post("/sign-recognition/match", response_model=RecognitionOut, tags=["recognition"])
+def recognize_sign(body: RecognitionMatchIn, settings: SettingsDep) -> RecognitionOut:
+    res = _recognizer(body.sign_language, settings).predict(body.descriptor, top_k=body.top_k)
     seq = [*body.history_glosses, *([res.predicted_gloss] if res.accepted else [])]
-    sentence = gloss_to_sentence(seq, target_lang=body.target_lang)
     return RecognitionOut(
         predicted_gloss=res.predicted_gloss,
         accepted=res.accepted,
         top_k=[RecognitionPredictionOut(gloss=p.gloss, confidence=p.confidence) for p in res.top_k],
-        sentence_text=sentence,
+        sentence_text=gloss_to_sentence(seq, target_lang=body.target_lang),
         latency_ms=res.latency_ms,
         model_version=res.model_version,
     )
-
-
-@phase4.get("/sign-recognition/sample-frame", tags=["recognition"])
-def sample_frame(
-    settings: SettingsDep,
-    gloss: Annotated[str, Query(min_length=1, max_length=120)] = "HELLO",
-    sign_language: SignLangQuery = "PSL",
-) -> dict[str, object]:
-    """Return a clean synthetic landmark frame for `gloss` (demo/testing helper)."""
-    rec = _recognizer(sign_language.upper(), str(settings.lexicon_dir))
-    return {
-        "gloss": gloss.upper(),
-        "sign_language": sign_language.upper(),
-        "frames": [rec.prototype_frame_for(gloss.upper())],
-        "model_version": rec.model_version,
-    }
 
 
 @phase4.post(
@@ -148,7 +128,12 @@ async def ws_live_recognize(
     settings: Settings = Depends(get_settings),
 ) -> None:
     await websocket.accept()
-    rec = _recognizer(sign_lang.upper(), str(settings.lexicon_dir))
+    try:
+        rec = _recognizer(sign_lang, settings)
+    except ProblemError as exc:
+        await websocket.send_json({"type": "error", "detail": exc.detail})
+        await websocket.close(code=1008)
+        return
     gloss_buffer: list[str] = []
     await websocket.send_json(
         {"type": "ready", "sign_language": sign_lang.upper(), "model_version": rec.model_version}
@@ -170,14 +155,11 @@ async def ws_live_recognize(
             if kind == "clear":
                 gloss_buffer.clear()
                 continue
-            if kind == "frames":
-                frames = msg.get("frames") or []
-                if not frames:
-                    continue
+            if kind == "sign":
                 try:
-                    res = rec.predict(frames, sign_language=sign_lang, top_k=5)
-                except (TypeError, ValueError, IndexError):
-                    await websocket.send_json({"type": "error", "detail": "Invalid frames."})
+                    res = rec.predict(msg.get("descriptor") or [], top_k=5)
+                except (TypeError, ValueError):
+                    await websocket.send_json({"type": "error", "detail": "Invalid descriptor."})
                     continue
                 if res.accepted and gloss_buffer[-1:] != [res.predicted_gloss]:
                     gloss_buffer.append(res.predicted_gloss)

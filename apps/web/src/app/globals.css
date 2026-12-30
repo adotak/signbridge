@@ -7,6 +7,8 @@
   --sb-surface: #fffefa;
   --sb-surface-soft: #e8f3ee;
   --sb-border: #d6e4dd;
+  --sb-control: #789188; /* 3:1 against surfaces, for the edges of inputs and buttons */
+  --sb-danger: #b3261e;
   --sb-fg: #18332c;
   --sb-muted: #4b625b;
   --sb-accent: #176b5b;
@@ -31,6 +33,8 @@
     --sb-surface: #1a2a25;
     --sb-surface-soft: #20362f;
     --sb-border: #355047;
+    --sb-control: #7f9c91;
+    --sb-danger: #c5362d;
     --sb-fg: #f0f7f2;
     --sb-muted: #bfd0c7;
     --sb-accent: #83d6b8;
@@ -87,6 +91,13 @@ html[lang="ps"] body {
 ::selection {
   background: var(--sb-accent);
   color: var(--sb-on-accent);
+}
+
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
 }
 
 /* Native controls size to their content; keep them inside narrow phone screens. */

@@ -27,6 +27,15 @@ class SignToken(BaseModel):
     type: Literal['sign']
     gloss: Annotated[str, Field(min_length=1)]
     sign_id: str | None = None
+    clip_id: Annotated[
+        str | None,
+        Field(
+            description='Recorded motion for this sign. Without one the word is fingerspelled.'
+        ),
+    ] = None
+    duration_ms: Annotated[
+        int | None, Field(description='Length of the recording at normal speed.', ge=1)
+    ] = None
     source_word: str | None = None
     confidence: Annotated[float, Field(ge=0.0, le=1.0)]
 

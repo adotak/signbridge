@@ -62,6 +62,12 @@ await cp(join(root, "src/offscreen/offscreen.html"), join(dist, "offscreen.html"
 await cp(join(root, "src/popup/popup.html"), join(dist, "popup.html"));
 await cp(join(root, "src/options/options.html"), join(dist, "options.html"));
 
+// Recorded signs, loaded only when the avatar is shown
+const signs = resolve(root, "../../data/signs");
+await mkdir(join(dist, "signs"), { recursive: true });
+for (const f of ["psl.index.json", "psl.motion.bin"])
+  await cp(join(signs, f), join(dist, "signs", f));
+
 // 4. Verify initial bundle size budget (< 1.5 MB excluding lazy avatar/Three chunks)
 let initialBytes = 0;
 for (const f of await readdir(dist)) {

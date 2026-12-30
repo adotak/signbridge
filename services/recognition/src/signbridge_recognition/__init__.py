@@ -1,193 +1,137 @@
-"""Landmark normalization, fingerspelling + isolated sign recognition, and gloss->sentence.
+"""Isolated sign recognition by matching against recorded signs, and gloss -> sentence.
 
-Privacy: operates strictly on 3D pose/hand/face landmarks (never raw video).
-Honesty: ships a deterministic geometric/prototype classifier (`model_version = ...-proto@0.1.0`)
-over the starter vocabulary when no trained ONNX weights are loaded. See `docs/STUBS.md` and
-`ml/model_cards/ISOLATED_SIGN_MODEL_CARD.md`.
+This is the server-side twin of `packages/recognition` (TypeScript), which the web app runs on the
+device. Clients send a *descriptor* (16 moments x 42 numbers) and never video or landmarks. The two
+implementations are kept equal by `packages/recognition/test/fixtures/parity.json`.
 """
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
 
 import numpy as np
 from numpy.typing import NDArray
 
-# Below this, a prediction is a guess: show it, but never add it to the sentence or speak it.
-# Clean synthetic samples score 0.53 or more. Re-tune once real signer data exists.
-MIN_CONFIDENCE = 0.5
+Array = NDArray[np.float32]
+
+STEPS = 16
+HAND_FEATURES = 21
+FEATURES = HAND_FEATURES * 2
+DESCRIPTOR_LENGTH = STEPS * FEATURES
+
+# Same values as packages/recognition/src/matcher.ts.
+_WEIGHTS = np.array([0, *[1.6] * 2, *[0.55] * 3, *[0.4] * 3, *[0.42] * 12], dtype=np.float32)
+_MISSING_HAND = 1.1
+_MAX_DISTANCE = 0.62
+_MAX_RATIO = 0.9
+_TEMPERATURE = 0.045
+_SLACK = 3
+_BAND = 5
+_SKIP = 0.12
+_WARP = 0.08
+_MIRROR_PENALTY = 1.08
+_QUANT = 42.0
+_MIRROR_FEATURES = (1, 3, 6)  # sideways position, pointing direction and palm direction
 
 
 @dataclass(frozen=True)
 class Prediction:
     gloss: str
     confidence: float
+    distance: float
 
 
 @dataclass(frozen=True)
 class RecognitionResult:
-    predicted_gloss: str
     top_k: list[Prediction]
+    accepted: bool
     latency_ms: float
     model_version: str
-    is_experimental: bool = False
 
     @property
-    def accepted(self) -> bool:
-        return bool(self.top_k) and self.top_k[0].confidence >= MIN_CONFIDENCE
+    def predicted_gloss(self) -> str:
+        return self.top_k[0].gloss
 
 
-class SignRecognizer(Protocol):
-    model_version: str
-
-    def predict(
-        self, frames: list[list[list[float]]], *, sign_language: str = "PSL", top_k: int = 5
-    ) -> RecognitionResult: ...
-
-
-def normalize_landmarks(
-    frame: list[list[float]], *, mirror_left_handed: bool = False
-) -> NDArray[np.float32]:
-    """Normalize a single frame of (N, 3) landmarks:
-    - translate origin to midpoint of shoulders (indices 0 and 1 if pose/compact, else centroid)
-    - scale by inter-shoulder distance (clamped >= 1e-3)
-    - optionally mirror X axis for left-handed signer invariance.
-    Returns flattened float32 feature vector.
-    """
-    arr = np.asarray(frame, dtype=np.float32)
-    if arr.ndim != 2 or arr.shape[0] == 0:
-        return np.zeros(63, dtype=np.float32)
-    if arr.shape[1] < 3:
-        pad = np.zeros((arr.shape[0], 3 - arr.shape[1]), dtype=np.float32)
-        arr = np.concatenate([arr, pad], axis=1)
-    arr = arr[:, :3]
-
-    if arr.shape[0] >= 2:
-        center = (arr[0] + arr[1]) * 0.5
-        scale = float(np.linalg.norm(arr[0] - arr[1]))
-    else:
-        center = arr.mean(axis=0)
-        scale = 1.0
-    scale = max(scale, 1e-3)
-    normed = (arr - center) / scale
-    if mirror_left_handed:
-        normed[:, 0] *= -1.0
-    out: NDArray[np.float32] = np.asarray(normed.reshape(-1), dtype=np.float32)
-    return out
+def mirror(descriptor: Array) -> Array:
+    """The same sign made with the other hand."""
+    d = descriptor.reshape(STEPS, 2, HAND_FEATURES)[:, ::-1].copy()
+    d[:, :, _MIRROR_FEATURES] *= -1
+    return d.reshape(-1)
 
 
-def summarize_sequence(
-    frames: list[list[list[float]]], *, feature_dim: int = 63
-) -> NDArray[np.float32]:
-    """Temporal summary (mean + std + delta) of normalized landmark frames -> fixed vector."""
-    if not frames:
-        return np.zeros(feature_dim * 2, dtype=np.float32)
-    vecs = []
-    for f in frames:
-        v = normalize_landmarks(f)
-        if v.shape[0] < feature_dim:
-            v = np.pad(v, (0, feature_dim - v.shape[0]))
-        else:
-            v = v[:feature_dim]
-        vecs.append(v)
-    mat = np.stack(vecs, axis=0)
-    mean = mat.mean(axis=0)
-    delta = mat[-1] - mat[0]
-    return np.concatenate([mean, delta]).astype(np.float32)
+def distances(query: Array, templates: Array) -> NDArray[np.float64]:
+    """Dynamic-time-warping distance from one descriptor to each of N templates."""
+    q = query.reshape(STEPS, 1, 1, 2, HAND_FEATURES)
+    t = templates.reshape(1, -1, STEPS, 2, HAND_FEATURES)
+    q_up, t_up = q[..., 0] > 0.5, t[..., 0] > 0.5
+    apart = np.sqrt((((q - t) ** 2) * _WEIGHTS).sum(-1)) * 0.7
+    step = np.where(q_up & t_up, apart, 0.0) + np.where(q_up != t_up, _MISSING_HAND, 0.0)
+    cost = step.sum(-1)  # (query step, template, template step)
+
+    n = templates.shape[0]
+    prev = np.full((n, STEPS + 1), np.inf)
+    prev[:, : _SLACK + 1] = np.arange(_SLACK + 1) * _SKIP
+    for i in range(1, STEPS + 1):
+        cur = np.full((n, STEPS + 1), np.inf)
+        if i <= _SLACK:
+            cur[:, 0] = i * _SKIP
+        for j in range(max(1, i - _BAND), min(STEPS, i + _BAND) + 1):
+            best = np.minimum(prev[:, j - 1], np.minimum(prev[:, j], cur[:, j - 1]) + _WARP)
+            cur[:, j] = cost[i - 1, :, j - 1] + best
+        prev = cur
+    ends = prev[:, STEPS - _SLACK :] + np.arange(_SLACK, -1, -1) * _SKIP
+    return np.asarray(ends.min(axis=1) / STEPS, dtype=np.float64)
 
 
-def load_starter_vocab(
-    lexicon_dir: Path, sign_language: str = "PSL", limit: int = 120
-) -> list[str]:
-    """Load starter isolated sign glosses + Latin manual alphabet for recognition."""
-    path = lexicon_dir / f"signs_{sign_language.lower()}.json"
-    if not path.exists():
-        return [chr(c) for c in range(ord("A"), ord("Z") + 1)]
-    doc = json.loads(path.read_text("utf-8"))
-    words = [s["gloss"] for s in doc.get("signs", []) if s.get("pos") != "LETTER"][:limit]
-    letters = [s["gloss"] for s in doc.get("signs", []) if s.get("pos") == "LETTER"][:26]
-    return [*words, *letters]
+class TemplateRecognizer:
+    """Compares a sign with one recorded example of every sign in the dictionary."""
 
+    def __init__(self, sign_language: str, glosses: list[str], templates: Array) -> None:
+        self.sign_language = sign_language
+        self.glosses = glosses
+        self.templates = templates
+        self.model_version = f"{sign_language.lower()}-templates@1.0.0"
 
-class PrototypeLandmarkRecognizer:
-    """Deterministic landmark prototype recognizer + optional ONNX weights.
+    @classmethod
+    def load(cls, sign_language: str, signs_dir: Path, lexicon_dir: Path) -> TemplateRecognizer:
+        """Raises FileNotFoundError when a sign language has no recordings."""
+        lang = sign_language.lower()
+        index = json.loads((signs_dir / f"{lang}.templates.json").read_text("utf-8"))
+        raw = np.fromfile(signs_dir / f"{lang}.templates.bin", dtype=np.int8)
+        lexicon = json.loads((lexicon_dir / f"signs_{lang}.json").read_text("utf-8"))["signs"]
+        gloss_of: dict[str, str] = {}
+        for s in lexicon:
+            if s.get("clip_id"):
+                gloss_of.setdefault(s["clip_id"], s["gloss"])
+        glosses = [gloss_of.get(i, i.split("_", 1)[-1].upper()) for i in index["ids"]]
+        templates = (raw.astype(np.float32) / _QUANT).reshape(len(glosses), DESCRIPTOR_LENGTH)
+        return cls(sign_language.upper(), glosses, templates)
 
-    STUB notice: when no trained ONNX weights exist, builds deterministic class prototypes
-    in normalized landmark space so the pipeline can be exercised end-to-end without faking
-    accuracy claims on real human video.
-    """
-
-    def __init__(self, vocab: list[str], weights_path: Path | None = None) -> None:
-        self.vocab = vocab or ["HELLO", "THANK-YOU", "YES", "NO"]
-        self.feature_dim = 63
-        self.model_version = "landmark-proto-stub@0.1.0"
-        self._centroids = self._build_or_load_centroids(weights_path)
-
-    @staticmethod
-    def _base_points_for(gloss: str) -> NDArray[np.float32]:
-        seed = int.from_bytes(hashlib.sha256(gloss.encode("utf-8")).digest()[:4], "big")
-        rng = np.random.default_rng(seed)
-        v = rng.normal(0.0, 1.0, size=63).astype(np.float32)
-        v = v / max(1e-6, float(np.linalg.norm(v)))
-        return v.reshape(21, 3)
-
-    def _build_or_load_centroids(self, weights_path: Path | None) -> NDArray[np.float32]:
-        if weights_path and weights_path.exists():
-            data = np.load(weights_path)
-            self.model_version = "landmark-mlp@0.1.0"
-            return np.asarray(data["centroids"], dtype=np.float32)
-
-        dim = self.feature_dim * 2
-        centroids = np.zeros((len(self.vocab), dim), dtype=np.float32)
-        for idx, gloss in enumerate(self.vocab):
-            pts = self._base_points_for(gloss)
-            normed = normalize_landmarks(pts.tolist())
-            vec = np.concatenate([normed, np.zeros(self.feature_dim, dtype=np.float32)])
-            centroids[idx] = vec / max(1e-6, float(np.linalg.norm(vec)))
-        return centroids
-
-    def prototype_frame_for(self, gloss: str) -> list[list[float]]:
-        """Generate a clean synthetic 21-point landmark frame matching `gloss`."""
-        pts = self._base_points_for(gloss)
-        return [[round(float(x), 4) for x in row] for row in pts]
-
-    def predict(
-        self, frames: list[list[list[float]]], *, sign_language: str = "PSL", top_k: int = 5
-    ) -> RecognitionResult:
+    def predict(self, descriptor: list[float], *, top_k: int = 5) -> RecognitionResult:
         t0 = time.perf_counter()
-        feat = summarize_sequence(frames, feature_dim=self.feature_dim)
-        norm = float(np.linalg.norm(feat))
-        if norm < 1e-6:
-            preds = [Prediction(gloss=self.vocab[0], confidence=0.0)]
-            return RecognitionResult(
-                predicted_gloss=preds[0].gloss,
-                top_k=preds,
-                latency_ms=round((time.perf_counter() - t0) * 1000, 2),
-                model_version=self.model_version,
-            )
-
-        feat_u = feat / norm
-        sims = self._centroids @ feat_u
-        # Softmax with temperature
-        scaled = (sims - float(np.max(sims))) * 8.0
-        exps = np.exp(scaled)
-        probs = exps / float(np.sum(exps))
-        order = np.argsort(-probs)[: max(1, min(top_k, len(self.vocab)))]
-        preds = [
-            Prediction(gloss=self.vocab[int(i)], confidence=round(float(probs[int(i)]), 4))
-            for i in order
-        ]
-        latency = round((time.perf_counter() - t0) * 1000, 2)
+        query = np.asarray(descriptor, dtype=np.float32)
+        if query.shape != (DESCRIPTOR_LENGTH,) or not np.isfinite(query).all():
+            raise ValueError(f"A descriptor is {DESCRIPTOR_LENGTH} finite numbers.")
+        d = np.minimum(
+            distances(query, self.templates),
+            distances(mirror(query), self.templates) * _MIRROR_PENALTY,
+        )
+        order = np.argsort(d, kind="stable")[: max(top_k, 10)]
+        ranked = d[order]
+        scores = np.exp((ranked[0] - ranked) / _TEMPERATURE)
+        scores = scores / scores.sum()
         return RecognitionResult(
-            predicted_gloss=preds[0].gloss,
-            top_k=preds,
-            latency_ms=latency,
+            top_k=[
+                Prediction(self.glosses[int(i)], round(float(s), 4), round(float(x), 4))
+                for i, s, x in zip(order[:top_k], scores, ranked, strict=False)
+            ],
+            accepted=bool(ranked[0] <= _MAX_DISTANCE and ranked[0] / ranked[1] <= _MAX_RATIO),
+            latency_ms=round((time.perf_counter() - t0) * 1000, 2),
             model_version=self.model_version,
         )
 

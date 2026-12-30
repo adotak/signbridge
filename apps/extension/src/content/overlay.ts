@@ -1,7 +1,7 @@
 /**
  * Closed Shadow DOM overlay for the signing avatar + accessible caption bar (Section 12 & 13).
  */
-import type { AvatarRenderer } from "@signbridge/avatar";
+import type { AvatarRenderer, MotionLibrary } from "@signbridge/avatar";
 import { MACHINE_SIGN_DISCLAIMER, type SignScript, type Timeline } from "@signbridge/sign-core";
 import type { ContrastPreset, ExtensionSettings } from "../shared/types";
 
@@ -69,6 +69,12 @@ export function createShadowOverlay(
       });
       renderer = r;
       r.resize(260, 210);
+      if (typeof chrome !== "undefined" && chrome.runtime?.getURL) {
+        // Recorded signs. Without them the avatar rests while captions carry on.
+        mod.MotionLibrary.load(chrome.runtime.getURL("signs"), "PSL")
+          .then((library: MotionLibrary) => renderer === r && r.setLibrary(library))
+          .catch(() => undefined);
+      }
     } catch {
       // Fallback gracefully to gloss badge if WebGL/module load fails on a strict CSP page.
     } finally {

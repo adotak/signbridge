@@ -1,0 +1,196 @@
+# Roman Urdu: Urdu word -> the ways people type it in Latin letters.
+# Used only to convert to Urdu script; the Urdu word is then translated as usual.
+# STATUS: draft — written without a native-speaker review. Quote "no", "on", "yes".
+source_lang: ur-Latn
+
+words:
+  # Pronouns
+  میں: main mein mai mn
+  مجھے: mujhe mujhay mujay muje
+  میرا: mera
+  میری: meri
+  میرے: mere meray
+  ہم: hum ham
+  ہمیں: hamein humein hamain
+  ہمارا: hamara humara
+  ہماری: hamari humari
+  آپ: aap ap
+  تم: tum
+  تمہیں: tumhein tumhain
+  تمہارا: tumhara
+  تمہاری: tumhari
+  وہ: woh wo
+  یہ: yeh ye
+  اس: is iss us uss
+  اپنا: apna
+  اپنی: apni
+  اپنے: apne apnay
+  # Particles and helper verbs
+  کا: ka
+  کی: ki
+  کے: ke kay
+  کو: ko
+  نے: ne nay
+  سے: se say
+  پر: par pe pr
+  ہے: hai hy hay he
+  ہیں: hain hein
+  ہوں: hoon hun hu
+  ہو: ho
+  تھا: tha
+  تھی: thi
+  تھے: thay the
+  گا: ga
+  گی: gi
+  گے: gay ge
+  رہا: raha rha
+  رہی: rahi rhi
+  رہے: rahe rhy
+  # Yes, no, connecting words
+  جی: ji jee
+  ہاں: haan han
+  نہیں: nahi nahin nai nhi nahe
+  مت: mat
+  اور: aur or
+  یا: ya
+  لیکن: lekin
+  مگر: magar
+  اگر: agar
+  کیونکہ: kyunke kyunkay kyonke
+  بھی: bhi
+  بہت: bohat bahut boht buhat
+  زیادہ: ziada zyada ziyada
+  کچھ: kuch kuchh
+  سب: sab
+  صرف: sirf
+  شاید: shayad shayed
+  ساتھ: sath saath
+  لیے: liye liay
+  # Questions
+  کیا: kya kia
+  کون: kaun kon
+  کہاں: kahan kahaan
+  کب: kab
+  کیوں: kyun kyon kiun kyu
+  کیسے: kaise kesay kese
+  کیسا: kaisa kesa
+  کیسی: kaisi kesi
+  کتنا: kitna
+  کتنے: kitne kitnay
+  # Greetings
+  سلام: salam salaam assalam
+  شکریہ: shukriya shukria shukrya
+  معاف: maaf muaf
+  خوش: khush
+  آمدید: amdeed
+  # People
+  ماں: maa
+  امی: ammi ami
+  ابو: abbu abu
+  باپ: baap
+  بھائی: bhai
+  بہن: behan bhen behn
+  بیٹا: beta
+  بیٹی: beti
+  بچہ: bacha bachha
+  بچے: bachay bache
+  دوست: dost
+  استاد: ustad ustaad
+  لوگ: log
+  لڑکا: larka
+  لڑکی: larki
+  # Time
+  آج: aaj aj
+  کل: kal
+  ابھی: abhi
+  اب: ab
+  صبح: subha subah
+  شام: sham shaam
+  رات: raat rat
+  دن: din
+  ہفتہ: hafta
+  مہینہ: mahina maheena
+  سال: saal
+  وقت: waqt
+  گھنٹہ: ghanta
+  منٹ: minat
+  پہلے: pehle pehlay
+  بعد: baad
+  ہمیشہ: hamesha
+  # Actions
+  آؤ: aao ao
+  آئیں: aayen aaen ayen
+  آنا: aana ana
+  آیا: aaya aya
+  آئی: aayi ayi
+  جا: ja jaa
+  جاتا: jata jaata
+  جاتی: jati jaati
+  جاؤں: jaon jaun
+  جاؤ: jao jaao
+  جائیں: jayen jaen jaayen
+  جانا: jana jaana
+  گیا: gaya gya
+  گئی: gayi gai
+  کرو: karo kro
+  کریں: karein karen krein
+  کرنا: karna krna
+  کرتا: karta krta
+  کرتی: karti krti
+  دیکھو: dekho
+  دیکھیں: dekhein dekhen
+  کھانا: khana khaana
+  کھائیں: khayen
+  پینا: peena pina
+  پئیں: piyen
+  دو: do
+  لینا: lena
+  لیں: lein len
+  چاہیے: chahiye chahie chahye chaiye
+  ضرورت: zaroorat zarurat
+  چاہتا: chahta
+  چاہتی: chahti
+  مدد: madad
+  انتظار: intezar intizar
+  سمجھ: samajh samjh
+  کام: kaam kam
+  # Places and things
+  گھر: ghar
+  ہسپتال: haspatal hospitaal
+  سکول: iskool
+  بازار: bazar bazaar
+  مسجد: masjid
+  شہر: shehar shehr
+  ملک: mulk
+  پاکستان: pakistaan
+  کتاب: kitab kitaab
+  پانی: pani paani
+  چائے: chai chaye chay
+  دودھ: doodh dudh
+  روٹی: roti
+  چاول: chawal
+  نام: naam nam
+  سوال: sawal sawaal
+  جواب: jawab jawaab
+  مسئلہ: masla maslah
+  پیسے: paise paisay pese
+  # Health
+  ڈاکٹر: daktar
+  دوا: dawa
+  دوائی: dawai dawayi
+  درد: dard
+  بیمار: bimar beemar
+  بخار: bukhar
+  # Descriptions
+  اچھا: acha achha accha
+  اچھی: achi achhi achchi
+  برا: bura
+  بڑا: bara barra
+  چھوٹا: chota chhota
+  نیا: naya
+  ٹھیک: theek thik thek teek
+  گرم: garam
+  ٹھنڈا: thanda
+  خوبصورت: khubsurat khoobsurat
+  مشکل: mushkil
+  آسان: asaan asan

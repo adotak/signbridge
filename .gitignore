@@ -16,6 +16,11 @@ out/
 *.tsbuildinfo
 coverage/
 
+# copied from data/signs and node_modules by apps/web/scripts/sync-assets.mjs
+apps/web/public/signs/
+apps/web/public/mediapipe/
+apps/web/public/models/
+
 # env / secrets
 .env
 .env.*
