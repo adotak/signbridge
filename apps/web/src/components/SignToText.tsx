@@ -59,14 +59,23 @@ async function loadKnown(lang: SignLang): Promise<Map<string, KnownSign>> {
 }
 
 /** Camera signing in, text and speech out. */
-export function SignToText({ lang, compact = false }: { lang: SignLang; compact?: boolean }) {
+export function SignToText({
+  lang,
+  compact = false,
+  onSend,
+}: {
+  lang: SignLang;
+  compact?: boolean;
+  /** Shows a send button, e.g. in a call, and leaves speaking to the other side. */
+  onSend?: (text: string, signs: string) => void;
+}) {
   const t = useTranslations("toText");
   const locale = useLocale();
   const [out, setOut] = useState<TextLang>(locale === "ur" ? "ur" : "en");
   const [mode, setMode] = useState<Mode>("words");
   const [items, setItems] = useState<Item[]>([]);
   const [last, setLast] = useState<LastSign | null>(null);
-  const [aloud, setAloud] = useState(true);
+  const [aloud, setAloud] = useState(!onSend);
   const [share, setShare] = useState(false);
   const [notice, setNotice] = useState("");
   const [known, setKnown] = useState<Map<string, KnownSign>>(new Map());
@@ -169,6 +178,10 @@ export function SignToText({ lang, compact = false }: { lang: SignLang; compact?
       ),
     [items, meaning, out],
   );
+  const signed = items
+    .map((i) => meaning.get(i.key))
+    .filter((w): w is SignWord => w !== undefined && w !== WORD_BREAK)
+    .map(label);
   const lastId = last?.added !== null ? items.find((i) => i.key === last?.added)?.id : undefined;
 
   return (
@@ -213,6 +226,12 @@ export function SignToText({ lang, compact = false }: { lang: SignLang; compact?
           >
             {sentence || t("waiting")}
           </p>
+          {signed.length > 1 ? (
+            // The sentence adds small words, so always show what was really signed.
+            <p className="text-sm text-[var(--sb-muted)]" data-testid="as-signed">
+              {t("asSigned")} <bdi>{signed.join(" · ")}</bdi>
+            </p>
+          ) : null}
 
           {last ? (
             <div
@@ -233,7 +252,23 @@ export function SignToText({ lang, compact = false }: { lang: SignLang; compact?
           ) : null}
 
           <div className="flex flex-wrap gap-2">
-            <PillButton disabled={!sentence} onClick={() => say(sentence)}>
+            {onSend ? (
+              <PillButton
+                disabled={!sentence}
+                onClick={() => {
+                  onSend(sentence, signed.join(" "));
+                  setItems([]);
+                  setLast(null);
+                }}
+              >
+                {t("send")}
+              </PillButton>
+            ) : null}
+            <PillButton
+              variant={onSend ? "secondary" : "primary"}
+              disabled={!sentence}
+              onClick={() => say(sentence)}
+            >
               <Icon name="speaker" /> {t("speak")}
             </PillButton>
             {mode === "letters" ? (

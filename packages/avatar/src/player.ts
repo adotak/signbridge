@@ -16,9 +16,19 @@ import {
   type Token,
 } from "@signbridge/sign-core";
 import { aslLetterPose } from "./alphabet.js";
-import { sampleMotion, handPose, type BonePose, type MotionLibrary } from "./motion.js";
+import {
+  forearmTwist,
+  handPose,
+  sampleFace,
+  sampleMotion,
+  SIDES,
+  type BonePose,
+  type FaceState,
+  type MotionLibrary,
+} from "./motion.js";
 import { neutralPose, type HumanoidRig } from "./rig.js";
-import type { FaceControls } from "./placeholder.js";
+import type { FaceControls } from "./avatar.js";
+import { TWIST_BONES } from "./human.js";
 
 /**
  * Where a clip comes from: `recorded` signers, `authored` by hand (ASL alphabet), or `none` when
@@ -31,6 +41,8 @@ export interface MotionClip {
   source: ClipSource;
   /** Bone rotations at normalized time 0..1. */
   sample(u: number): BonePose;
+  /** The recorded signer's face, when it was tracked. */
+  face?(u: number): FaceState | null;
 }
 
 export interface MotionGenerator {
@@ -70,14 +82,20 @@ export class LexiconMotionGenerator implements MotionGenerator {
   private recorded(clipId: string | undefined, signLanguage: string): MotionClip | undefined {
     const motion = clipId ? this.libraryFor(signLanguage)?.get(clipId) : undefined;
     if (!motion || !clipId) return undefined;
-    return { clipId, source: "recorded", sample: (u) => sampleMotion(motion, u) };
+    return {
+      clipId,
+      source: "recorded",
+      sample: (u) => sampleMotion(motion, u),
+      face: (u) => sampleFace(motion, u),
+    };
   }
 
   /** One letter or digit. The arm raise and drop at the ends of its recording are skipped. */
   private letter(ch: string, signLanguage: string): MotionClip | undefined {
     const index = this.libraryFor(signLanguage)?.index;
     const rec = this.recorded(index?.letters[ch] ?? index?.numbers[ch], signLanguage);
-    if (rec) return { ...rec, sample: (u) => rec.sample(0.3 + 0.4 * u) };
+    if (rec)
+      return { clipId: rec.clipId, source: rec.source, sample: (u) => rec.sample(0.3 + 0.4 * u) };
     const pose = signLanguage === "ASL" ? aslLetterPose(ch) : undefined;
     return pose ? { clipId: `asl:${ch}`, source: "authored", sample: () => pose } : undefined;
   }
@@ -129,6 +147,21 @@ export class LexiconMotionGenerator implements MotionGenerator {
 function easeInOut(t: number): number {
   const c = Math.max(0, Math.min(1, t));
   return c * c * (3 - 2 * c);
+}
+
+/** Head and eyes come alive a little: eyes stay on the viewer, forearms share the wrist's roll. */
+function finishPose(rig: HumanoidRig): void {
+  for (const side of SIDES) {
+    const twist = rig.bones.get(TWIST_BONES[side]);
+    const hand = rig.bones.get(`${side}Hand`);
+    if (twist && hand) {
+      twist.quaternion.identity().slerp(forearmTwist(hand.quaternion), 0.55);
+    }
+    const eye = rig.bones.get(`${side}Eye`);
+    const head = rig.bones.get("head");
+    if (eye && head) eye.quaternion.identity().slerp(head.quaternion.clone().invert(), 0.7);
+  }
+  rig.root.updateMatrixWorld(true);
 }
 
 export interface ActiveSignState {
@@ -187,7 +220,9 @@ export class TimelinePlayer {
         rig.bones.get(name)?.quaternion.slerp(NEUTRAL.get(name) ?? qRest, 0.12);
       }
       face.setBrows(0);
-      rig.root.updateMatrixWorld(true);
+      face.setMouthOpen(0);
+      face.setMouth(0.12, 0);
+      finishPose(rig);
       return { entry: undefined, activeNms: [], source: undefined };
     }
 
@@ -215,12 +250,16 @@ export class TimelinePlayer {
       rig.bones.get(name)?.quaternion.copy(pose.get(name) ?? qRest);
     }
 
+    // The signer's own expression, fading in and out with the sign.
+    const recordedFace = clip.face?.(u);
+    const strength = Math.min(1, u / lead, (1 - u) / lead);
+
     // Apply NMS tracks (brows raise/furrow, head tilt/shake).
     const segNms = this.nmsBySeg.get(entry.segmentId) ?? [];
     const activeNms = segNms.filter(
       (n) => entry.tokenIndex >= n.from_token && entry.tokenIndex <= n.to_token,
     );
-    let browVal = 0;
+    let browVal = (recordedFace?.brow ?? 0) * strength;
     const head = rig.bones.get("head");
     for (const n of activeNms) {
       if (n.track === "brows") {
@@ -233,7 +272,12 @@ export class TimelinePlayer {
       }
     }
     face.setBrows(browVal);
-    rig.root.updateMatrixWorld(true);
+    face.setMouthOpen((recordedFace?.mouthOpen ?? 0) * strength);
+    face.setMouth(
+      THREE.MathUtils.lerp(0.12, recordedFace?.smile ?? 0, strength),
+      (recordedFace?.pucker ?? 0) * strength,
+    );
+    finishPose(rig);
     return { entry, activeNms, source: clip.source };
   }
 }

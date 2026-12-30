@@ -10,14 +10,20 @@ export type CameraStatus = "off" | "starting" | "on" | "blocked" | "failed";
 export type SigningState = "nobody" | "ready" | "signing";
 
 /** Runs the camera and reports each finished sign. Everything stays on the device. */
-export function useSignCamera(onSign: (segment: SignSegment, aspect: number) => void) {
+export function useSignCamera(
+  onSign: (segment: SignSegment, aspect: number) => void,
+  /** Also hand over every tracked frame; null while nobody is in view. */
+  onFrame?: (frame: BodyFrame | null, now: number, aspect: number) => void,
+) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<CameraStatus>("off");
   const [signing, setSigning] = useState<SigningState>("nobody");
   const session = useRef<{ stop: () => void } | null>(null);
   const onSignRef = useRef(onSign);
+  const onFrameRef = useRef(onFrame);
   useEffect(() => {
+    onFrameRef.current = onFrame;
     onSignRef.current = onSign;
   });
 
@@ -71,6 +77,7 @@ export function useSignCamera(onSign: (segment: SignSegment, aspect: number) => 
         const now = performance.now();
         const frame = tracker?.track(video, now) ?? null;
         draw(overlayRef.current, video, frame);
+        onFrameRef.current?.(frame, now, aspect);
         if (!frame) {
           segmenter.reset();
           setSigning("nobody");

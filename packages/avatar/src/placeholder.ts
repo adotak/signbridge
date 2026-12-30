@@ -6,14 +6,8 @@
  * allow full facial expression (see docs/STUBS.md and ADR-0004).
  */
 import * as THREE from "three";
-import { buildRig, FINGERS, fingerBoneNames, PROPORTIONS, type HumanoidRig } from "./rig.js";
-
-export interface AvatarAppearance {
-  skinTone: string;
-  outfit: string;
-  /** Outline hands with a contrasting colour (Section 7.5 "hands highlight"). */
-  highlightHands: boolean;
-}
+import type { Avatar, AvatarAppearance, FaceControls } from "./avatar.js";
+import { buildRig, FINGERS, fingerBoneNames, PROPORTIONS } from "./rig.js";
 
 export const SKIN_TONES = {
   light: "#f1c9a5",
@@ -30,19 +24,7 @@ export const DEFAULT_APPEARANCE: AvatarAppearance = {
   highlightHands: false,
 };
 
-export interface FaceControls {
-  /** -1 (furrow) .. 0 .. 1 (raise). Drives the "brows" NMS track. */
-  setBrows(value: number): void;
-  /** 0 closed .. 1 open. */
-  setMouthOpen(value: number): void;
-}
-
-export interface PlaceholderAvatar {
-  rig: HumanoidRig;
-  object: THREE.Object3D;
-  face: FaceControls;
-  setAppearance(a: Partial<AvatarAppearance>): void;
-  dispose(): void;
+export interface PlaceholderAvatar extends Avatar {
   triangleCount: number;
 }
 
@@ -251,6 +233,8 @@ export function createPlaceholderAvatar(
     setMouthOpen(v) {
       mouth.scale.y = 1 + THREE.MathUtils.clamp(v, 0, 1) * 3;
     },
+    setMouth() {},
+    setBlink() {},
   };
 
   return {

@@ -1,4 +1,6 @@
-/** Recognised signs -> readable text. Reorders at most a question word and never adds content. */
+/** Recognised signs -> readable text. Adds small grammar words at most, never content. */
+import { englishSentence, urduSentence } from "./grammar.js";
+
 export interface SignWord {
   en: string;
   ur: string;
@@ -9,15 +11,6 @@ export interface SignWord {
 const QUESTION_EN = new Set(["what", "where", "who", "whom", "when", "why", "how", "which"]);
 const QUESTION_UR = /^(کیا|کون|کہاں|کب|کیوں|کیسا|کیسے|کیسی|کس|کتنا|کتنے|کونسا)$/;
 
-/** Fixed questions whose English word order would otherwise be unclear. */
-const PHRASES: Record<string, string> = {
-  "you name what": "What is your name?",
-  "your name what": "What is your name?",
-  "you of name what is": "What is your name?",
-  "you how": "How are you?",
-  "help me": "Help me.",
-};
-
 const ARABIC = /[\u0600-\u06ff]/;
 
 /** Ends a spelled word, so the next letters start a new one. */
@@ -25,10 +18,14 @@ export const WORD_BREAK: SignWord = { en: " ", ur: " " };
 
 export function signsToText(words: readonly SignWord[], lang: "en" | "ur"): string {
   const out: string[] = [];
+  const spelledOut = new Set<string>(); // names keep their capital
   let spelled = "";
   const flush = () => {
-    if (spelled)
-      out.push(ARABIC.test(spelled) ? spelled : spelled[0] + spelled.slice(1).toLowerCase());
+    if (spelled) {
+      const word = ARABIC.test(spelled) ? spelled : spelled[0] + spelled.slice(1).toLowerCase();
+      spelledOut.add(word);
+      out.push(word);
+    }
     spelled = "";
   };
   for (const w of words) {
@@ -43,10 +40,14 @@ export function signsToText(words: readonly SignWord[], lang: "en" | "ur"): stri
   flush();
   if (out.length === 0) return "";
 
+  const natural =
+    lang === "ur"
+      ? urduSentence(out)
+      : englishSentence(out.map((w) => (spelledOut.has(w) ? w : w.toLowerCase())));
+  if (natural) return natural;
+
   if (lang === "ur") return out.join(" ") + (out.some((w) => QUESTION_UR.test(w)) ? "؟" : "۔");
 
-  const phrase = PHRASES[out.join(" ").toLowerCase()];
-  if (phrase) return phrase;
   const last = out[out.length - 1]!.toLowerCase();
   const isQuestion = out.some((w) => QUESTION_EN.has(w.toLowerCase()));
   if (out.length > 1 && QUESTION_EN.has(last)) out.unshift(out.pop()!);

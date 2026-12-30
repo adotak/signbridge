@@ -9,11 +9,11 @@
 
 ## Data
 
-One recording per sign by one male signer in one studio (see `data/signs/README.md`).
+One recording per sign, by one of a few adult male signers (see `data/signs/README.md`).
 
 ## Results
 
-See `docs/EVAL.md`. On signs cut from real sentences by the same signer: top-1 50%, top-5 69% (n = 26). **For other
+See `docs/EVAL.md`. On signs cut from real sentences by the same signers: top-1 50%, top-5 69% (n = 26). **For other
 signers nothing has been measured.** Expect it to be worse until the user corrects it or teaches their own signs.
 
 | Slice | Status |

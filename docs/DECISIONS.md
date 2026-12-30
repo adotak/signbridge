@@ -172,3 +172,29 @@ works in both directions, including for ASL. Export and import are explicit file
 Version 0.10.18, used before, does so too.
 **Decision:** A Content-Security-Policy limits connections to SignBridge, its API and the model download, which blocks
 the metrics. **Consequences:** Any new service the web app calls must be added in `apps/web/next.config.ts`.
+
+## ADR-0022 — Realistic signers from MakeHuman data
+**Context:** The simple figure was hard to read and looked unfinished. Real signers' videos are only 640 × 480, and changing
+a real person's likeness, or putting words in their hands, needs a consent nobody has given.
+**Decision:** Build two people who don't exist from MakeHuman's CC0 data with our own converter
+(`data/avatar/build_human.py`). Both share one skeleton and the simple figure's arm lengths, so every recorded sign plays on
+all three. The picture never has fewer than 720 lines. **Consequences:** About 2 MB per person and about 31,000 triangles, slightly above
+the 30,000 in the original brief. "Simple figure" stays available for slow phones and is used when the model can't load.
+
+## ADR-0023 — Motion pack version 2
+**Decision:** 25 frames per second instead of 15, plus brows, mouth, smile, lips and body turn: 105 bytes per frame, 3.1 MB in
+total. Hands are placed by their middle and, near the face, relative to the face. `frameBytes` in the index keeps version 1
+files and signs people taught earlier readable.
+
+## ADR-0024 — Sentences from patterns, not from a language model
+**Context:** "I doctor need" is understandable but clumsy. A language model would write fluent sentences the signer never said.
+**Decision:** Small hand-written patterns that add only grammar words, fall back to the signed order, and always show the signs.
+
+## ADR-0025 — Recordings stay on the device
+**Decision:** `/collect` stores recordings in the browser and hands them over as a file. It uploads nothing, asks for a code
+instead of a name, refuses to start without consent, and keeps video only when that box is ticked. The training script
+rejects files without consent.
+
+## ADR-0026 — Installable web app instead of a native rewrite
+**Decision:** A service worker and manifest make the web app installable and usable offline. The network always comes first,
+so data can't go stale; answers from the API and the signers' videos are never stored.

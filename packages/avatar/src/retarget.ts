@@ -8,7 +8,15 @@
  * inverse kinematics from the image position relative to the shoulders, not by copying arm angles.
  */
 import * as THREE from "three";
-import { anglesFromDir, BODY_TRACKS, HAND_ANGLES, SIDES, type Motion } from "./motion.js";
+import {
+  anglesFromDir,
+  BODY_TRACKS,
+  FACE_TRACKS,
+  HAND_ANGLES,
+  SIDES,
+  type FaceState,
+  type Motion,
+} from "./motion.js";
 import { neutralPose, PROPORTIONS, shoulderPosition, type Side } from "./rig.js";
 
 export type Point3 = readonly [number, number, number];
@@ -27,6 +35,8 @@ export interface BodyFrame {
   poseWorld: readonly Point3[];
   left?: HandLandmarks | undefined;
   right?: HandLandmarks | undefined;
+  /** The signer's expression, when the face was tracked too. */
+  face?: FaceState | undefined;
 }
 
 export interface RetargetOptions {
@@ -39,6 +49,7 @@ export interface RetargetOptions {
 
 const POSE = {
   nose: 0,
+  eyes: [2, 5],
   ears: { left: 7, right: 8 },
   shoulder: { left: 11, right: 12 },
   elbow: { left: 13, right: 14 },
@@ -47,6 +58,9 @@ const POSE = {
 
 const v3 = (p: Point3) => new THREE.Vector3(p[0], -p[1], -p[2]); // to avatar axes: y up, z to viewer
 const RAD = 180 / Math.PI;
+const UP = new THREE.Vector3(0, 1, 0);
+const median = (xs: readonly number[]) =>
+  [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0;
 
 /** Frames in which this hand is tracked and lifted out of its resting place. */
 export function raisedFrames(frames: readonly BodyFrame[], side: Side): boolean[] {
@@ -172,23 +186,34 @@ function solveArm(
   return [elbow.clone().normalize(), wrist.sub(elbow).normalize()];
 }
 
-/** Local arm rotations that put the wrist at `target` with the given world hand rotation. */
+/**
+ * Local arm rotations that put the wrist at `target` with the given world hand rotation.
+ *
+ * The upper arm is rolled so that the elbow bends forward around its own Y axis, as a real one
+ * does. Any roll of the forearm then shows up in the hand's rotation (see `forearmTwist`).
+ */
 export function armPose(
   side: Side,
   target: THREE.Vector3,
   elbowHint: THREE.Vector3,
   hand: THREE.Quaternion,
 ): Map<string, THREE.Quaternion> {
-  const [u, l] = solveArm(shoulderPosition(side), target, elbowHint);
-  const upper = new THREE.Quaternion().setFromUnitVectors(
-    new THREE.Vector3(side === "left" ? 1 : -1, 0, 0),
-    u,
+  const dir = side === "left" ? 1 : -1;
+  const shoulder = shoulderPosition(side);
+  const [u, l] = solveArm(shoulder, target, elbowHint);
+  const hinge = new THREE.Vector3().crossVectors(u, l);
+  if (hinge.lengthSq() < 1e-4) {
+    hinge.crossVectors(u, shoulder.clone().sub(elbowHint)); // straight arm: use where it would bend
+  }
+  const x = u.clone().multiplyScalar(dir);
+  const y = hinge.normalize().multiplyScalar(-dir);
+  const upper = new THREE.Quaternion().setFromRotationMatrix(
+    new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)),
   );
-  const lower = upper
-    .clone()
-    .invert()
-    .multiply(new THREE.Quaternion().setFromUnitVectors(u, l))
-    .multiply(upper);
+  const lower = new THREE.Quaternion().setFromAxisAngle(
+    new THREE.Vector3(0, 1, 0),
+    -dir * u.angleTo(l),
+  );
   return new Map([
     [`${side}UpperArm`, upper],
     [`${side}LowerArm`, lower],
@@ -260,16 +285,52 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
   if (!range) return null;
   const frames = input.slice(range[0], range[1] + 1);
   const n = frames.length;
-  const outFps = opts.outFps ?? 15;
+  const outFps = opts.outFps ?? opts.fps;
 
-  // The signer sometimes turns sideways, which shrinks the shoulders; use the frontal width.
+  // Turning of the upper body. A small constant angle is just the camera's position.
+  const heading = (f: BodyFrame, l: number, r: number) => {
+    const across = v3(f.poseWorld[l]!).sub(v3(f.poseWorld[r]!));
+    return -Math.atan2(across.z, across.x);
+  };
+  const ownTurn = input.map((f) => heading(f, 11, 12));
+  const camera = THREE.MathUtils.clamp(median(ownTurn), -0.1, 0.25);
+  const turn = smoothNumbers(
+    smoothNumbers(
+      ownTurn.slice(range[0], range[1] + 1).map((a) => {
+        const v = THREE.MathUtils.clamp(a - camera, -0.8, 0.8);
+        return Math.sign(v) * Math.max(0, Math.abs(v) - 0.06); // leave out tracking wobble
+      }),
+    ),
+  );
+
+  // Turning sideways shrinks the shoulders; use their width as seen from the front.
   const widths = input
-    .map((f) => Math.abs(f.pose[11]![0] - f.pose[12]![0]) * opts.aspect)
+    .map((f, i) => {
+      const seen = Math.abs(f.pose[11]![0] - f.pose[12]![0]) * opts.aspect;
+      return seen / Math.cos(THREE.MathUtils.clamp(ownTurn[i]! - camera, -0.8, 0.8));
+    })
     .sort((a, b) => a - b);
   const width = Math.max(0.05, widths[Math.floor(widths.length * 0.8)]!);
   const scale = PROPORTIONS.shoulderOffset * 2;
 
+  // People's faces sit at different heights above their shoulders. Stretch the space above the
+  // shoulders so that a hand at the signer's chin, mouth or eyes is at the avatar's too.
+  const eyeHeight = median(
+    input.map((f) => {
+      const [l, r, a, b] = [f.pose[11]!, f.pose[12]!, f.pose[POSE.eyes[0]]!, f.pose[POSE.eyes[1]]!];
+      return ((l[1] + r[1]) / 2 - (a[1] + b[1]) / 2) / width;
+    }),
+  );
+  const lift =
+    eyeHeight > 0.2
+      ? THREE.MathUtils.clamp(PROPORTIONS.eyesAbove / scale / eyeHeight, 0.75, 1.3)
+      : 1;
+
   const midX = smoothNumbers(frames.map((f) => (f.pose[11]![0] + f.pose[12]![0]) / 2));
+  // Close to the face, sideways distance counts from the face: signers often lean or turn.
+  const faceX = smoothNumbers(
+    frames.map((f) => (f.pose[POSE.eyes[0]]![0] + f.pose[POSE.eyes[1]]![0]) / 2),
+  );
   const midY = smoothNumbers(frames.map((f) => (f.pose[11]![1] + f.pose[12]![1]) / 2));
 
   const rest = neutralPose();
@@ -285,14 +346,24 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
           frames.map((f, i): HandSample | null => {
             const hand = f[side];
             if (!hand || !raised[i]) return null;
-            const wrist = hand.image[0]!;
             const mid = v3(f.poseWorld[11]!).add(v3(f.poseWorld[12]!)).multiplyScalar(0.5);
             const wristWorld = v3(f.poseWorld[POSE.wrist[side]]!).sub(mid);
             const elbowImg = f.pose[POSE.elbow[side]]!;
             const elbowWorld = v3(f.poseWorld[POSE.elbow[side]]!).sub(mid);
-            const place = (p: Point3) =>
-              [((p[0] - midX[i]!) * opts.aspect) / width, -(p[1] - midY[i]!) / width] as const;
-            const [x, y] = place(wrist);
+            const place = (p: Point3) => {
+              const up = -(p[1] - midY[i]!) / width;
+              const near = THREE.MathUtils.smoothstep(up / Math.max(0.2, eyeHeight), 0.1, 0.7);
+              const centre = THREE.MathUtils.lerp(midX[i]!, faceX[i]!, near);
+              return [((p[0] - centre) * opts.aspect) / width, up > 0 ? up * lift : up] as const;
+            };
+            // Match the middle of the hand, so that touching hands and faces still touch even if the
+            // signer's hands are larger than the avatar's.
+            const shape = handShape(hand.world, side);
+            const reach = new THREE.Vector3(...PROPORTIONS.knuckles);
+            if (side === "right") reach.x *= -1;
+            reach.applyQuaternion(shape.quat).divideScalar(scale);
+            const [mx, my] = place(hand.image[9]!);
+            const [x, y] = [mx - reach.x, my - reach.y];
             const [ex, ey] = place(elbowImg);
             return {
               x,
@@ -303,7 +374,7 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
                 ey,
                 THREE.MathUtils.clamp(elbowWorld.z / 0.36, -0.4, 0.8),
               ),
-              ...handShape(hand.world, side),
+              ...shape,
             };
           }),
         )
@@ -324,21 +395,32 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
     const zs = smoothNumbers(smoothNumbers(samples.map((s) => s.z)));
     const hq = smoothQuats(samples.map((s) => s.quat));
     const centre = new THREE.Vector3(0, shoulderPosition(side).y, 0);
-    const arm = samples.map((sample, i) =>
-      armPose(
-        side,
-        centre.clone().add(new THREE.Vector3(xs[i]!, ys[i]!, zs[i]!).multiplyScalar(scale)),
-        centre.clone().add(sample.elbow.clone().multiplyScalar(scale)),
-        hq[i]!,
-      ),
+    const elbow = (["x", "y", "z"] as const).map((k) =>
+      smoothNumbers(smoothNumbers(samples.map((s) => s.elbow[k]))),
     );
-    for (const name of names) tracks.set(name, smoothQuats(arm.map((a) => a.get(name)!)));
+    const arm = samples.map((_, i) => {
+      // Arms hang from the turned upper body, so work in its frame.
+      const back = new THREE.Quaternion().setFromAxisAngle(UP, -turn[i]!);
+      const inBody = (x: number, y: number, z: number) =>
+        new THREE.Vector3(x, y, z).multiplyScalar(scale).applyQuaternion(back).add(centre);
+      return armPose(
+        side,
+        inBody(xs[i]!, ys[i]!, zs[i]!),
+        inBody(elbow[0]![i]!, elbow[1]![i]!, elbow[2]![i]!),
+        back.multiply(hq[i]!),
+      );
+    });
+    for (const name of names)
+      tracks.set(
+        name,
+        arm.map((a) => a.get(name)!),
+      );
     const cols = samples[0]!.angles.map((_, j) => smoothNumbers(samples.map((s) => s.angles[j]!)));
     handAngles[side] = samples.map((_, i) => cols.map((c) => c[i]!));
   }
 
   // Head: turn, nod and tilt from ears and nose, relative to how the signer normally holds it.
-  const head = frames.map((f) => {
+  const headAt = (f: BodyFrame) => {
     const l = v3(f.poseWorld[POSE.ears.left]!);
     const r = v3(f.poseWorld[POSE.ears.right]!);
     const nose = v3(f.poseWorld[POSE.nose]!);
@@ -349,10 +431,15 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
       -Math.atan2(across.z, across.x),
       Math.asin(THREE.MathUtils.clamp(across.y, -1, 1)),
     ];
-  });
+  };
+  const head = frames.map(headAt);
+  const before = [...input.slice(0, range[0]), ...input.slice(range[1] + 1)].map(headAt);
+  const calm = before.length >= 6 ? before : head;
   const headAxes = [0, 1, 2].map((axis) => {
     const values = head.map((h) => h[axis]!);
-    const usual = [...values].sort((p, q) => p - q)[Math.floor(values.length / 2)]!;
+    const often = median(calm.map((h) => h[axis]!));
+    // Someone who looks aside for the whole recording means it; only a slight angle is habit.
+    const usual = axis === 1 ? THREE.MathUtils.clamp(often, -0.1, 0.2) : often;
     const limit = axis === 1 ? 0.6 : 0.3;
     return smoothNumbers(
       smoothNumbers(values.map((v) => THREE.MathUtils.clamp(v - usual, -limit, limit))),
@@ -362,7 +449,7 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
     "head",
     frames.map((_, i) =>
       new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(headAxes[0]![i]!, headAxes[1]![i]!, headAxes[2]![i]!, "YXZ"),
+        new THREE.Euler(headAxes[0]![i]!, headAxes[1]![i]! - turn[i]!, headAxes[2]![i]!, "YXZ"),
       ),
     ),
   );
@@ -371,6 +458,11 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
   const outN = Math.max(2, Math.round(((n - 1) * outFps) / opts.fps) + 1);
   const body = new Float32Array(outN * BODY_TRACKS.length * 4);
   const hands = new Float32Array(outN * HAND_ANGLES * 2);
+  const outTurn = new Float32Array(outN);
+  const expression = frames.some((f) => f.face)
+    ? FACE_TRACKS.map((name) => smoothNumbers(frames.map((f) => f.face?.[name] ?? 0)))
+    : null;
+  const face = expression ? new Float32Array(outN * FACE_TRACKS.length) : undefined;
   for (let o = 0; o < outN; o++) {
     const x = (o / (outN - 1)) * (n - 1);
     const f0 = Math.floor(x);
@@ -381,6 +473,10 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
         .slerp(t[f1]!, x - f0)
         .toArray(body, (o * BODY_TRACKS.length + i) * 4);
     });
+    outTurn[o] = turn[f0]! + (turn[f1]! - turn[f0]!) * (x - f0);
+    expression?.forEach((values, i) => {
+      face![o * FACE_TRACKS.length + i] = values[f0]! + (values[f1]! - values[f0]!) * (x - f0);
+    });
     SIDES.forEach((side, si) => {
       for (let j = 0; j < HAND_ANGLES; j++) {
         const a = handAngles[side][f0]![j]!;
@@ -389,5 +485,5 @@ export function retarget(input: readonly BodyFrame[], opts: RetargetOptions): Mo
       }
     });
   }
-  return { fps: outFps, frames: outN, body, hands };
+  return { fps: outFps, frames: outN, body, hands, face, turn: outTurn };
 }

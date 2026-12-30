@@ -1,7 +1,8 @@
 /**
  * Measures the PSL sign recogniser.
  *
- *   node ml/eval/evaluate.mjs <dataset-repo> <image-landmarks-dir> <world-landmarks-dir>
+ *   node ml/eval/evaluate.mjs <dataset-repo> <image-landmarks-dir> <world-landmarks-dir> \
+ *     [track-dir] [real|sim]
  *
  * 1. Held-out sentences: signs cut out of the dataset's continuous sentence recordings, which are
  *    not used as templates. Same signer as the dictionary, so this does NOT show how well it works
@@ -21,7 +22,9 @@ import {
 import { activeRange } from "../../packages/avatar/dist/index.js";
 import { loadFrames } from "../../data/signs/landmarks.mjs";
 
-const [repo, imageDir, worldDir, only] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const only = /^(real|sim)$/.test(args.at(-1)) ? args.pop() : undefined;
+const [repo, imageDir, worldDir, trackDir] = args;
 const SIGNS = join(dirname(fileURLToPath(import.meta.url)), "../../data/signs");
 const index = JSON.parse(await readFile(join(SIGNS, "psl.templates.json"), "utf8"));
 const templates = decodeTemplates(index, await readFile(join(SIGNS, "psl.templates.bin")));
@@ -115,7 +118,7 @@ if (only !== "sim") {
   let wrong = 0;
   for (const { label, components } of groups.flatMap((g) => g.mapping)) {
     if (!components || !components.every((c) => templates.some((t) => t.id === c))) continue;
-    const { frames } = await loadFrames(imageDir, worldDir, label);
+    const { frames } = await loadFrames(imageDir, worldDir, label, trackDir);
     const [a, b] = activeRange(frames);
     const signing = frames.slice(a, b + 1);
     // Cut the sentence into its signs where they fit their dictionary versions best.
@@ -177,7 +180,7 @@ for (const level of only === "real" ? [] : [0.7, 1, 1.5]) {
     let accepted = 0;
     let wrong = 0;
     for (let i = 0; i < pool.length; i += step) {
-      const { frames } = await loadFrames(imageDir, worldDir, pool[i].id);
+      const { frames } = await loadFrames(imageDir, worldDir, pool[i].id, trackDir);
       const d = describeSign(simulate(frames, level), ASPECT);
       if (!d) continue;
       const { rank, r } = rankOf(d, pool[i].id);

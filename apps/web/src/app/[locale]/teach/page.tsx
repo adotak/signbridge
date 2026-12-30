@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Disclaimer } from "@signbridge/ui";
+import { Link } from "@/i18n/navigation";
 import { TeachSign } from "@/components/TeachSign";
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -15,6 +16,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p className="mt-1 max-w-2xl text-lg text-[var(--sb-muted)]">{t("intro")}</p>
       </header>
       <TeachSign />
+      <Link
+        href="/collect"
+        className="inline-flex min-h-11 w-fit items-center font-semibold text-[var(--sb-accent-strong)] underline"
+      >
+        {t("collectLink")}
+      </Link>
       <Disclaimer>{c("disclaimer")}</Disclaimer>
     </div>
   );

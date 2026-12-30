@@ -1,7 +1,7 @@
 /**
  * Builds SignBridge's sign data from the open Pakistan Sign Language dictionary.
  *
- *   node data/signs/build.mjs <dataset-repo> <image-landmarks-dir> <world-landmarks-dir>
+ *   node data/signs/build.mjs <dataset-repo> <image-landmarks-dir> <world-landmarks-dir> [track-dir]
  *
  * Source: https://github.com/sign-language-translator/sign-language-datasets (CC BY 4.0), signed at
  * the Hamza Foundation Academy for the Deaf, Lahore. See data/signs/README.md for the downloads.
@@ -20,9 +20,10 @@ import { describeSign, encodeTemplates } from "../../packages/recognition/dist/i
 import { loadFrames } from "./landmarks.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FPS = 15;
-const [repo, imageDir, worldDir] = process.argv.slice(2);
-if (!worldDir) throw new Error("usage: build.mjs <dataset-repo> <image-dir> <world-dir>");
+const FPS = 25; // as recorded; the avatar interpolates up to the screen's own rate
+const [repo, imageDir, worldDir, trackDir] = process.argv.slice(2);
+if (!worldDir)
+  throw new Error("usage: build.mjs <dataset-repo> <image-dir> <world-dir> [track-dir]");
 
 const mapping = JSON.parse(
   await readFile(join(repo, "parallel_texts/pk-dictionary-mapping.json"), "utf8"),
@@ -62,7 +63,7 @@ for (const { label, token } of mapping) {
     console.warn("no landmarks published:", label);
     continue;
   }
-  const { frames, fps } = await loadFrames(imageDir, worldDir, label);
+  const { frames, fps } = await loadFrames(imageDir, worldDir, label, trackDir);
   const motion = retarget(frames, { fps, aspect: 4 / 3, outFps: FPS });
   if (!motion) {
     console.warn("no usable motion:", label);
@@ -103,7 +104,10 @@ for (const { label, token } of mapping) {
     ur: usable(ur),
     video: videoOf[label] === derivedVideo(label) ? undefined : videoOf[label],
   });
-  const d = describeSign(frames, 4 / 3);
+  // Matching uses the dataset's own tracks. Filling them in with the second pass was measured and
+  // did not recognise more signs (docs/EVAL.md).
+  const original = trackDir ? (await loadFrames(imageDir, worldDir, label)).frames : frames;
+  const d = describeSign(original, 4 / 3);
   if (d) templates.push({ id: label, descriptor: d });
 }
 // The alphabet has no zero; signers use the O handshape.
@@ -117,7 +121,15 @@ const meta = { version: 1, sign_language: "PSL", license: "CC BY 4.0", attributi
 await writeFile(join(HERE, "psl.motion.bin"), Buffer.concat(chunks));
 await writeFile(
   join(HERE, "psl.index.json"),
-  JSON.stringify({ ...meta, fps: FPS, clips, letters, numbers }),
+  JSON.stringify({
+    ...meta,
+    version: 2,
+    fps: FPS,
+    frameBytes: FRAME_BYTES,
+    clips,
+    letters,
+    numbers,
+  }),
 );
 const pack = encodeTemplates(templates);
 await writeFile(join(HERE, "psl.templates.bin"), pack.data);

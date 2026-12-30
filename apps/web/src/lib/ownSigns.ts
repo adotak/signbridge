@@ -1,5 +1,11 @@
 /** Signs the user recorded. They are kept in this browser and are never uploaded. */
-import { decodeMotion, encodeMotion, type Motion } from "@signbridge/avatar";
+import {
+  decodeMotion,
+  encodeMotion,
+  FRAME_BYTES,
+  FRAME_BYTES_V1,
+  type Motion,
+} from "@signbridge/avatar";
 import type { Descriptor } from "@signbridge/recognition";
 
 export interface OwnSign {
@@ -10,6 +16,8 @@ export interface OwnSign {
   urdu?: string;
   durationMs: number;
   fps: number;
+  /** Missing on signs saved before faces were recorded. */
+  frameBytes?: number;
   /** Base64: avatar motion, and one descriptor per recorded example. */
   motion: string;
   examples: string[];
@@ -74,6 +82,7 @@ export function saveOwnSign(input: {
     ...(input.urdu?.trim() ? { urdu: input.urdu.trim() } : {}),
     durationMs: Math.round(((input.motion.frames - 1) / input.motion.fps) * 1000),
     fps: input.motion.fps,
+    frameBytes: FRAME_BYTES,
     motion: toBase64(encodeMotion(input.motion)),
     examples: input.descriptors.map((d) =>
       toBase64(
@@ -91,7 +100,8 @@ export function deleteOwnSign(id: string): void {
   writeAll(readAll().filter((s) => s.id !== id));
 }
 
-export const ownMotion = (s: OwnSign): Motion => decodeMotion(fromBase64(s.motion), s.fps);
+export const ownMotion = (s: OwnSign): Motion =>
+  decodeMotion(fromBase64(s.motion), s.fps, s.frameBytes ?? FRAME_BYTES_V1);
 
 export const ownDescriptors = (s: OwnSign): Descriptor[] =>
   s.examples.map((e) => Float32Array.from(new Int8Array(fromBase64(e).buffer), (v) => v / QUANT));

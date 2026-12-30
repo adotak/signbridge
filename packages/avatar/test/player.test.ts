@@ -3,12 +3,18 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { buildTimeline, type SignScript, type SignToken } from "@signbridge/sign-core";
 import {
+  allBoneNames,
   ASL_CHARACTERS,
   createPlaceholderAvatar,
   decodeMotion,
   encodeMotion,
+  FRAME_BYTES,
+  FRAME_BYTES_V1,
+  HUMANS,
   LexiconMotionGenerator,
   MotionLibrary,
+  PROPORTIONS,
+  renderPixelRatio,
   sampleMotion,
   TimelinePlayer,
   type MotionPackIndex,
@@ -112,7 +118,56 @@ describe("TimelinePlayer", () => {
   });
 });
 
+describe("realistic signers", () => {
+  /** Skeleton of the model file, read without pictures or WebGL. */
+  const bones = (name: string) => {
+    const bytes = readFileSync(new URL(`../../../data/avatar/${name}.glb`, import.meta.url));
+    const size = bytes.readUInt32LE(12);
+    const file = JSON.parse(bytes.toString("utf8", 20, 20 + size)) as {
+      asset: { copyright: string };
+      nodes: { name: string; translation?: [number, number, number] }[];
+      meshes: { name: string; extras?: { targetNames: string[] } }[];
+    };
+    return { file, at: new Map(file.nodes.map((n) => [n.name, n.translation])) };
+  };
+
+  it.each(HUMANS)("%s has the avatar's bones, arm lengths and face shapes", (name) => {
+    const { file, at } = bones(name);
+    expect(file.asset.copyright).toContain("CC0");
+    for (const bone of allBoneNames()) expect(at.has(bone), bone).toBe(true);
+    // Signs are fitted to these lengths; a model that differs would put hands in the wrong place.
+    expect(at.get("leftLowerArm")![0]).toBeCloseTo(PROPORTIONS.upperArm, 3);
+    expect(at.get("leftHand")![0]).toBeCloseTo(PROPORTIONS.lowerArm, 3);
+    expect(file.meshes.find((m) => m.name === "skin")!.extras!.targetNames).toContain("browUp");
+  });
+
+  it("is never drawn below 720 lines", () => {
+    expect(240 * renderPixelRatio(240, 1)).toBe(720);
+    expect(400 * renderPixelRatio(400, 1)).toBe(720);
+    expect(renderPixelRatio(900, 1)).toBe(1);
+    expect(renderPixelRatio(900, 3)).toBe(2);
+  });
+});
+
 describe("motion pack", () => {
+  it("keeps the recordings' own 25 frames per second, with faces", () => {
+    expect(psl.index.fps).toBe(25);
+    const faces = Object.keys(psl.index.clips).filter((id) => psl.get(id)!.face!.some((v) => v));
+    expect(faces.length).toBeGreaterThan(700);
+  });
+
+  it("still reads signs saved before faces were recorded", () => {
+    const m = psl.get("pk-hfad-1_help")!;
+    const now = encodeMotion(m);
+    const old = new Uint8Array(m.frames * FRAME_BYTES_V1);
+    for (let f = 0; f < m.frames; f++)
+      old.set(now.subarray(f * FRAME_BYTES, f * FRAME_BYTES + FRAME_BYTES_V1), f * FRAME_BYTES_V1);
+    const again = decodeMotion(old, 15, FRAME_BYTES_V1);
+    expect(again.frames).toBe(m.frames);
+    expect(again.face).toBeUndefined();
+    expect(again.hands).toEqual(decodeMotion(now, 15).hands);
+  });
+
   it("round-trips through the binary format", () => {
     const m = psl.get("pk-hfad-1_help")!;
     const again = decodeMotion(encodeMotion(m), m.fps);

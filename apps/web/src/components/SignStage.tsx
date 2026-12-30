@@ -4,21 +4,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildTimeline, entryAt, type SignScript, type Token } from "@signbridge/sign-core";
 import type { AvatarRenderer } from "@signbridge/avatar";
+import { modelUrl, SKINS, useAvatarLook } from "@/lib/avatarLook";
 import { loadLibrary, type SignLang } from "@/lib/signData";
-
-export const SKINS = {
-  light: "#f1c9a5",
-  medium: "#c68c5c",
-  tan: "#a86b3c",
-  brown: "#7a4a26",
-  dark: "#4b2e1a",
-} as const;
-export type Skin = keyof typeof SKINS;
-
-export interface AvatarLook {
-  skin: Skin;
-  highlightHands: boolean;
-}
 
 /** The word a token stands for, as the reader wrote it. */
 export function tokenText(t: Token): string {
@@ -39,7 +26,6 @@ export function SignStage({
   script,
   playId,
   speed = 1,
-  look,
   onToken,
   children,
 }: {
@@ -47,15 +33,23 @@ export function SignStage({
   script: SignScript | null;
   playId: number;
   speed?: number;
-  look: AvatarLook;
   /** Index of the token being signed, counted over the whole script; null when finished. */
   onToken?: (index: number | null) => void;
   children?: React.ReactNode;
 }) {
   const t = useTranslations("stage");
+  const look = useAvatarLook();
+  const person = look?.person;
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<AvatarRenderer | null>(null);
+  /** The person the renderer was last asked to show. */
+  const shownRef = useRef(person);
+  const personRef = useRef(person);
+  useEffect(() => {
+    personRef.current = person;
+  }, [person]);
+  const [running, setRunning] = useState(false);
   const [state, setState] = useState<"loading" | "ready" | "noData" | "no3d">("loading");
   const [current, setCurrent] = useState<Token | null>(null);
   const onTokenRef = useRef(onToken);
@@ -63,7 +57,9 @@ export function SignStage({
     onTokenRef.current = onToken;
   });
 
+  const ready = person !== undefined;
   useEffect(() => {
+    if (!ready) return;
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
@@ -77,28 +73,42 @@ export function SignStage({
     }
     void import("@signbridge/avatar").then(({ createAvatarRenderer }) => {
       if (disposed) return;
-      const r = createAvatarRenderer(canvas, { pose: "neutral", background: "#dcebe4" });
+      const r = createAvatarRenderer(canvas, {
+        pose: "neutral",
+        background: "#dcebe4",
+        modelUrl: modelUrl(personRef.current ?? "simple"),
+        onReady: () => setState((s) => (s === "loading" ? "ready" : s)),
+      });
       rendererRef.current = r;
+      shownRef.current = personRef.current;
       const resize = () => r.resize(wrap.clientWidth, wrap.clientHeight);
       resize();
       ro = new ResizeObserver(resize);
       ro.observe(wrap);
-      setState((s) => (s === "loading" ? "ready" : s));
+      setRunning(true);
     });
     return () => {
       disposed = true;
       ro?.disconnect();
       rendererRef.current?.dispose();
       rendererRef.current = null;
+      setRunning(false);
     };
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
+    if (!running || !person || shownRef.current === person) return;
+    shownRef.current = person;
+    void rendererRef.current?.setModel(modelUrl(person));
+  }, [person, running]);
+
+  useEffect(() => {
+    if (!look) return;
     rendererRef.current?.setAppearance({
       skinTone: SKINS[look.skin],
       highlightHands: look.highlightHands,
     });
-  }, [look, state]);
+  }, [look, running]);
 
   const timeline = useMemo(
     () => (script ? buildTimeline(script, { speed, startAt: 0, fitToSource: false }) : null),

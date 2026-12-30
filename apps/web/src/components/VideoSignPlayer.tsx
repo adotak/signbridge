@@ -10,8 +10,9 @@ import {
   type TimelineEntry,
 } from "@signbridge/sign-core";
 import type { AvatarRenderer } from "@signbridge/avatar";
-import { SKIN_TONES } from "@signbridge/avatar";
 import { Button, LiveRegion, Select, Slider, Toggle } from "@signbridge/ui";
+import { DEFAULT_LOOK, modelUrl, SKINS, useAvatarLook } from "@/lib/avatarLook";
+import { AvatarOptions } from "./AvatarOptions";
 import { loadLibrary, translateLocally } from "@/lib/signData";
 import {
   parseVttClient,
@@ -73,8 +74,8 @@ export function VideoSignPlayer() {
   const [contrast, setContrast] = useState<ContrastMode>("high");
   const [avatarPos, setAvatarPos] = useState<AvatarPos>("right");
   const [avatarSize, setAvatarSize] = useState<AvatarSize>("md");
-  const [highlightHands, setHighlightHands] = useState(false);
-  const [skin, setSkin] = useState<keyof typeof SKIN_TONES>("medium");
+  const look = useAvatarLook();
+  const lookNow = useRef(look ?? DEFAULT_LOOK);
   const [activeEntry, setActiveEntry] = useState<TimelineEntry | undefined>(undefined);
   const [announcement, setAnnouncement] = useState("");
 
@@ -151,8 +152,22 @@ export function VideoSignPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signLang]);
 
-  // Mount Three.js avatar renderer.
   useEffect(() => {
+    if (!look) return;
+    if (look.person !== lookNow.current.person) {
+      void rendererRef.current?.setModel(modelUrl(look.person));
+    }
+    lookNow.current = look;
+    rendererRef.current?.setAppearance({
+      skinTone: SKINS[look.skin],
+      highlightHands: look.highlightHands,
+    });
+  }, [look]);
+
+  // Mount Three.js avatar renderer.
+  const ready = look !== null;
+  useEffect(() => {
+    if (!ready) return;
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
@@ -169,6 +184,11 @@ export function VideoSignPlayer() {
       const r = createAvatarRenderer(canvasRef.current, {
         pose: "neutral",
         background: "#f4f1e8",
+        modelUrl: modelUrl(lookNow.current.person),
+      });
+      r.setAppearance({
+        skinTone: SKINS[lookNow.current.skin],
+        highlightHands: lookNow.current.highlightHands,
       });
       rendererRef.current = r;
       loadLibrary(signLang)
@@ -185,7 +205,9 @@ export function VideoSignPlayer() {
       rendererRef.current?.dispose();
       rendererRef.current = null;
     };
-  }, []);
+    // The language is set by the next effect whenever it changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   useEffect(() => {
     let stale = false;
@@ -200,10 +222,6 @@ export function VideoSignPlayer() {
   useEffect(() => {
     rendererRef.current?.loadScripts(scripts);
   }, [scripts]);
-
-  useEffect(() => {
-    rendererRef.current?.setAppearance({ skinTone: SKIN_TONES[skin], highlightHands });
-  }, [skin, highlightHands]);
 
   // Advance clock when playing without an uploaded <video>.
   useEffect(() => {
@@ -599,16 +617,7 @@ export function VideoSignPlayer() {
             { value: "lg", label: t("sizes.lg") },
           ]}
         />
-        <Select<keyof typeof SKIN_TONES>
-          label={t("skinTone")}
-          value={skin}
-          onChange={setSkin}
-          options={(Object.keys(SKIN_TONES) as (keyof typeof SKIN_TONES)[]).map((k) => ({
-            value: k,
-            label: k,
-          }))}
-        />
-        <Toggle label={t("highlightHands")} checked={highlightHands} onChange={setHighlightHands} />
+        <AvatarOptions />
       </section>
 
       <LiveRegion message={announcement} />

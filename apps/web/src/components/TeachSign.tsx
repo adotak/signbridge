@@ -37,7 +37,6 @@ const WANTED = [
 ] as const;
 const EXAMPLES = 3;
 const PREVIEW = "own:preview";
-const LOOK = { skin: "medium", highlightHands: false } as const;
 
 interface Example {
   descriptor: Descriptor;
@@ -216,7 +215,7 @@ export function TeachSign() {
 
         <Panel>
           <h2 className="mb-3 text-xl font-bold">{t("stepCheck")}</h2>
-          <SignStage lang={lang} script={script} playId={playId} look={LOOK}>
+          <SignStage lang={lang} script={script} playId={playId}>
             <p role="status" data-testid="example-count" className="pt-2 text-lg font-semibold">
               {t("examples", { count: examples.length, total: EXAMPLES })}
             </p>

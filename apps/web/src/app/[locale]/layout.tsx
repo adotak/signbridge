@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { dirFor, routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/SiteHeader";
+import { OfflineSupport } from "@/components/OfflineSupport";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -17,10 +18,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "common" });
-  return { title: t("appName"), description: t("disclaimer") };
+  return {
+    title: t("appName"),
+    description: t("disclaimer"),
+    manifest: "/manifest.webmanifest",
+    icons: { apple: "/icons/apple-180.png" },
+    appleWebApp: { capable: true, title: t("appName") },
+  };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#156a58",
+};
 
 export default async function LocaleLayout({
   children,
@@ -44,6 +55,7 @@ export default async function LocaleLayout({
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider>
+          <OfflineSupport />
           <SiteHeader />
           <main id="main" className="mx-auto max-w-6xl px-4 py-6">
             {children}

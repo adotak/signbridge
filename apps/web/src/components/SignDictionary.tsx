@@ -24,7 +24,6 @@ const CATEGORIES = [
   "faith",
 ] as const;
 const PAGE = 60;
-const LOOK = { skin: "medium", highlightHands: false } as const;
 
 const titleOf = (s: DictionarySign) =>
   s.category === "letters" && s.letter ? s.letter : (s.en[0] ?? s.ur[0] ?? s.letter ?? "");
@@ -106,7 +105,7 @@ export function SignDictionary() {
     <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="lg:sticky lg:top-24 lg:self-start">
         <Panel>
-          <SignStage lang="PSL" script={script} playId={playId} speed={slow ? 0.5 : 1} look={LOOK}>
+          <SignStage lang="PSL" script={script} playId={playId} speed={slow ? 0.5 : 1}>
             {open ? (
               <div className="flex flex-col gap-3 pt-2">
                 <div>

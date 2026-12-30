@@ -53,7 +53,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_forgive",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "words_ur": ["معاف", "معافی", "معذرت"]
     },
     {
@@ -66,7 +66,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_forgive",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "words_ur": ["معاف", "معافی", "معذرت"]
     },
     {
@@ -79,7 +79,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_welcome(reception)",
-      "duration_ms": 867,
+      "duration_ms": 1000,
       "words_ur": ["استقبال", "اِستقبال", "استقبالیہ"]
     },
     {
@@ -132,7 +132,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_not",
-      "duration_ms": 667,
+      "duration_ms": 880,
       "words_ur": ["نہیں", "نہ", "پتا", "پتے", "پتی", "سبز", "ہرا", "ہری", "ہرے"]
     },
     {
@@ -145,7 +145,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_not",
-      "duration_ms": 667,
+      "duration_ms": 880,
       "words_ur": ["نہیں", "نہ", "پتا", "پتے", "پتی", "سبز", "ہرا", "ہری", "ہرے"]
     },
     {
@@ -184,7 +184,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_word",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "words_ur": ["لفظ", "الفاظ"]
     },
     {
@@ -207,7 +207,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_q(double-handed-letter)",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "words_ur": ["کوئٹہ", "سوال"]
     },
     {
@@ -220,7 +220,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_a(double-handed-letter)",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "words_ur": ["جواب", "جوابی"]
     },
     {
@@ -243,7 +243,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_trouble",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "words_ur": ["مصیبت", "مسئلہ", "مسئلے"]
     },
     {
@@ -276,7 +276,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_all",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "words_ur": ["سب", "تمام", "ہر", "سارا", "سارے", "ساری"]
     },
     {
@@ -289,7 +289,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_few",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "words_ur": ["چند", "کچھ"]
     },
     {
@@ -312,7 +312,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_again",
-      "duration_ms": 1133,
+      "duration_ms": 1240,
       "words_ur": ["دوبارہ", "پھر سے"]
     },
     {
@@ -335,7 +335,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_very",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "words_ur": ["بہت", "نہایت", "انتہائی", "شدید"]
     },
     {
@@ -411,7 +411,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_with",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "words_ur": ["ساتھ", "اکٹھا", "اِکٹھا", "اکٹھے", "اِکٹھے", "اکٹھی", "اِکٹھی"]
     },
     {
@@ -434,7 +434,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_liy(for)",
-      "duration_ms": 1133,
+      "duration_ms": 1240,
       "words_ur": ["لیے", "لئے"]
     },
     {
@@ -447,7 +447,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_from",
-      "duration_ms": 1067,
+      "duration_ms": 1120,
       "words_ur": ["سے"]
     },
     {
@@ -473,7 +473,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_at",
-      "duration_ms": 733,
+      "duration_ms": 800,
       "words_ur": ["پر", "پہ"]
     },
     {
@@ -486,7 +486,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_here",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "words_ur": ["یہاں", "یہیں", "ادھر", "اِدھر"]
     },
     {
@@ -499,7 +499,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_there",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "words_ur": ["وہاں", "وہیں", "ادھر", "اُدھر"]
     },
     {
@@ -512,7 +512,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_i(me)",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "words_ur": ["میں"]
     },
     {
@@ -525,7 +525,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_aap",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "words_ur": ["آپ"]
     },
     {
@@ -538,7 +538,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_that",
-      "duration_ms": 667,
+      "duration_ms": 880,
       "words_ur": ["وہ", "وہی", "اُس", "اُسے", "اُسی", "اس", "اسی", "اسے", "اُن", "ان"]
     },
     {
@@ -551,7 +551,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_we",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "words_ur": ["ہم"]
     },
     {
@@ -564,7 +564,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_it",
-      "duration_ms": 667,
+      "duration_ms": 680,
       "words_ur": [
         "یہ",
         "یہی",
@@ -591,7 +591,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_that",
-      "duration_ms": 667,
+      "duration_ms": 880,
       "words_ur": ["وہ", "وہی", "اُس", "اُسے", "اُسی", "اس", "اسی", "اسے", "اُن", "ان"]
     },
     {
@@ -604,7 +604,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_mother",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "words_ur": ["ماں", "امی", "ماما", "والدہ", "اماں"]
     },
     {
@@ -630,7 +630,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_brother",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "words_ur": ["بھائی", "برادر", "بھئی"]
     },
     {
@@ -643,7 +643,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_sister",
-      "duration_ms": 933,
+      "duration_ms": 1160,
       "words_ur": ["بہن", "ہمشیرہ", "آپا"]
     },
     {
@@ -656,7 +656,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_family",
-      "duration_ms": 933,
+      "duration_ms": 1040,
       "words_ur": ["خاندان", "خاندانی", "فیملی"]
     },
     {
@@ -669,7 +669,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_friend",
-      "duration_ms": 867,
+      "duration_ms": 1080,
       "words_ur": ["دوست", "دوستی", "سہیلی", "فرینڈ", "یار"]
     },
     {
@@ -702,7 +702,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_son",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "words_ur": ["بیٹا", "بیٹے", "فرزند"]
     },
     {
@@ -715,7 +715,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_daughter",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "words_ur": ["بیٹی", "دختر", "بنت"]
     },
     {
@@ -728,7 +728,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_husband",
-      "duration_ms": 1600,
+      "duration_ms": 1680,
       "words_ur": ["شوہر", "میاں", "خاوند"]
     },
     {
@@ -741,7 +741,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_wife",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "words_ur": ["بیوی", "زوجہ", "اہلیہ"]
     },
     {
@@ -754,7 +754,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_maternal-grandmother",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "words_ur": ["نانی"]
     },
     {
@@ -767,7 +767,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_maternal-grandfather",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "words_ur": ["نانا"]
     },
     {
@@ -780,7 +780,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_people",
-      "duration_ms": 1400,
+      "duration_ms": 1760,
       "words_ur": ["لوگ", "لوگوں", "افراد", "عوام", "عوامی", "شہریوں", "اشخاص"]
     },
     {
@@ -793,7 +793,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_male",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "words_ur": ["مرد", "مردانہ", "آدمی", "نر", "بندہ"]
     },
     {
@@ -806,7 +806,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_woman",
-      "duration_ms": 733,
+      "duration_ms": 840,
       "words_ur": ["عورت", "خاتون", "مادہ"]
     },
     {
@@ -819,7 +819,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_boy",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "words_ur": ["لڑکا", "لڑکے"]
     },
     {
@@ -832,7 +832,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_girl",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "words_ur": ["لڑکی"]
     },
     {
@@ -845,7 +845,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_teacher",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": [
         "استاد",
         "اُستاد",
@@ -869,7 +869,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_student",
-      "duration_ms": 1800,
+      "duration_ms": 1840,
       "words_ur": [
         "طالب علم",
         "طالبعلم",
@@ -897,7 +897,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_school",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "words_ur": ["اسکول", "سکول"]
     },
     {
@@ -910,7 +910,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_university",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "words_ur": ["یونیورسٹی", "جامع درس گاہ"]
     },
     {
@@ -933,7 +933,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_book",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "words_ur": ["کتاب"]
     },
     {
@@ -956,7 +956,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_pen",
-      "duration_ms": 1533,
+      "duration_ms": 1680,
       "words_ur": ["قلم", "پین"]
     },
     {
@@ -992,7 +992,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_science",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "words_ur": ["سائنس", "سائنسی"]
     },
     {
@@ -1005,7 +1005,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_accounting",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": ["حساب", "ریاضی"]
     },
     {
@@ -1068,7 +1068,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_today",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "words_ur": ["آج"]
     },
     {
@@ -1081,7 +1081,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_tomorrow",
-      "duration_ms": 467,
+      "duration_ms": 720,
       "words_ur": ["کل"]
     },
     {
@@ -1104,7 +1104,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_ab",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "words_ur": ["اب"]
     },
     {
@@ -1140,7 +1140,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_before",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "words_ur": ["پہلے", "قبل", "گزشتہ"]
     },
     {
@@ -1163,7 +1163,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_always",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": ["ہمیشہ"]
     },
     {
@@ -1186,7 +1186,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_morning",
-      "duration_ms": 533,
+      "duration_ms": 680,
       "words_ur": ["صبح", "صبح سویرے", "سویرے"]
     },
     {
@@ -1199,7 +1199,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_noon",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "words_ur": ["دوپہر"]
     },
     {
@@ -1212,7 +1212,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_evening",
-      "duration_ms": 1067,
+      "duration_ms": 1240,
       "words_ur": ["شام"]
     },
     {
@@ -1225,7 +1225,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_night",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "words_ur": ["رات", "شب"]
     },
     {
@@ -1238,7 +1238,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_time",
-      "duration_ms": 867,
+      "duration_ms": 1000,
       "words_ur": ["وقت"]
     },
     {
@@ -1251,7 +1251,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_minute(unit-of-time)",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "words_ur": ["منٹ", "منٹوں"]
     },
     {
@@ -1274,7 +1274,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_day",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "words_ur": ["دن", "دِن", "روز", "یوم", "یومِ"]
     },
     {
@@ -1287,7 +1287,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_week",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "words_ur": ["ہفتہ", "ہفتے"]
     },
     {
@@ -1300,7 +1300,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_month",
-      "duration_ms": 733,
+      "duration_ms": 880,
       "words_ur": ["مہینہ", "مہینے", "ماہانہ", "ماہ"]
     },
     {
@@ -1313,7 +1313,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_year",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "words_ur": ["سال", "سالانہ", "برس", "سن"]
     },
     {
@@ -1326,7 +1326,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_jaein",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "words_ur": ["جائیں"]
     },
     {
@@ -1339,7 +1339,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_aaein",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "words_ur": ["آئیں"]
     },
     {
@@ -1352,7 +1352,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_walk",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "words_ur": [
         "چل",
         "چلا",
@@ -1419,7 +1419,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_wait",
-      "duration_ms": 800,
+      "duration_ms": 840,
       "words_ur": ["انتظار", "اِنتظار", "منتظر"]
     },
     {
@@ -1441,7 +1441,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_start",
-      "duration_ms": 733,
+      "duration_ms": 800,
       "words_ur": ["شروع", "شروعات", "آغاز", "ابتدا", "اِبتدا", "افتتاح"]
     },
     {
@@ -1454,7 +1454,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_complete",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "words_ur": ["مکمل", "پورا", "پوری", "پورے", "بھر"]
     },
     {
@@ -1497,7 +1497,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_wake",
-      "duration_ms": 1667,
+      "duration_ms": 1720,
       "words_ur": [
         "جاگنا",
         "جاگ",
@@ -1523,7 +1523,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_desire",
-      "duration_ms": 1533,
+      "duration_ms": 1640,
       "words_ur": ["خواہش", "آرزو", "چاہتا", "چاہتی", "چاہتے"]
     },
     {
@@ -1536,7 +1536,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_necessary",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "words_ur": ["ضروری", "ضرور", "ضرورت", "لازم", "لازمی", "اہم", "اہمیت"]
     },
     {
@@ -1559,7 +1559,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_admire",
-      "duration_ms": 933,
+      "duration_ms": 1040,
       "words_ur": ["پسند", "رغبت"]
     },
     {
@@ -1632,7 +1632,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_dekhein",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "words_ur": ["دیکھیں"]
     },
     {
@@ -1655,7 +1655,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_conversation",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "words_ur": ["بات", "بات چیت", "باتیں", "گفتگو", "گپ شپ", "بول چال", "کلام", "کلامی"]
     },
     {
@@ -1698,7 +1698,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_help",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "words_ur": ["مدد", "امداد", "امدادِ"]
     },
     {
@@ -1711,7 +1711,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_work",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "words_ur": ["کام"]
     },
     {
@@ -1724,7 +1724,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_play(sports)",
-      "duration_ms": 1867,
+      "duration_ms": 2160,
       "words_ur": ["کھیل"]
     },
     {
@@ -1748,7 +1748,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_make",
-      "duration_ms": 1067,
+      "duration_ms": 1400,
       "words_ur": [
         "بن",
         "بَن",
@@ -1815,7 +1815,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_give",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "words_ur": [
         "دو",
         "دوں",
@@ -1883,7 +1883,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_shut",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "words_ur": ["بند"]
     },
     {
@@ -1926,7 +1926,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_try",
-      "duration_ms": 1067,
+      "duration_ms": 1120,
       "words_ur": ["کوشش", "جدوجہد"]
     },
     {
@@ -1959,7 +1959,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_find",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "words_ur": [
         "ڈھونڈ",
         "ڈھونڈا",
@@ -1995,7 +1995,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_ga(will)",
-      "duration_ms": 2067,
+      "duration_ms": 2080,
       "words_ur": ["گا"]
     },
     {
@@ -2008,7 +2008,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_what",
-      "duration_ms": 800,
+      "duration_ms": 840,
       "words_ur": ["کیا"]
     },
     {
@@ -2044,7 +2044,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_when",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "words_ur": ["کب"]
     },
     {
@@ -2067,7 +2067,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_kesa",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "words_ur": ["کیسا"]
     },
     {
@@ -2100,7 +2100,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_house",
-      "duration_ms": 1733,
+      "duration_ms": 1840,
       "words_ur": ["گھر", "رہائش گاہ", "مکان"]
     },
     {
@@ -2123,7 +2123,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_hospital",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "words_ur": ["ہسپتال", "اسپتال", "علاج گاہ", "شفاخانہ", "شفاخانے", "ہاسپٹل"]
     },
     {
@@ -2159,7 +2159,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_shop",
-      "duration_ms": 733,
+      "duration_ms": 760,
       "words_ur": ["دکان", "دُکان", "دوکان", "شاپ"]
     },
     {
@@ -2172,7 +2172,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_bank(institution)",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": ["بینک"]
     },
     {
@@ -2185,7 +2185,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_city",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "words_ur": ["شہر"]
     },
     {
@@ -2198,7 +2198,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_country(homeland)",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "words_ur": ["ملک", "مُلک", "وطن"]
     },
     {
@@ -2211,7 +2211,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_p(double-handed-letter)",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "words_ur": ["پاکستان", "پاکستانی"]
     },
     {
@@ -2224,7 +2224,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_road",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "words_ur": ["سڑک", "روڈ"]
     },
     {
@@ -2247,7 +2247,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_tea",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "words_ur": ["چائے"]
     },
     {
@@ -2260,7 +2260,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_bread",
-      "duration_ms": 2733,
+      "duration_ms": 2840,
       "words_ur": ["ڈبل روٹی"]
     },
     {
@@ -2273,7 +2273,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_rice",
-      "duration_ms": 1933,
+      "duration_ms": 2000,
       "words_ur": ["چاول", "چاولوں"]
     },
     {
@@ -2286,7 +2286,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_milk",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "words_ur": ["دودھ", "دُودھ"]
     },
     {
@@ -2299,7 +2299,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_fruit",
-      "duration_ms": 1933,
+      "duration_ms": 2000,
       "words_ur": ["پھل", "پھلوں"]
     },
     {
@@ -2382,7 +2382,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_camera",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": ["کیمرا", "کیمرہ", "کیمرے"]
     },
     {
@@ -2435,7 +2435,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_noise",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "words_ur": ["شور", "شور شرابہ", "شورشرابہ"]
     },
     {
@@ -2448,7 +2448,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_good",
-      "duration_ms": 800,
+      "duration_ms": 840,
       "words_ur": ["اچھا", "اچھی", "اچھے", "ٹھیک", "شاندار", "کمال", "زبردست", "عمدہ"]
     },
     {
@@ -2501,7 +2501,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_quick",
-      "duration_ms": 1267,
+      "duration_ms": 1400,
       "words_ur": ["تیز", "تیزی"]
     },
     {
@@ -2524,7 +2524,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_new",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "words_ur": ["نیا", "نئی", "نئے"]
     },
     {
@@ -2560,7 +2560,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_difficult",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "words_ur": ["مشکل", "دشواری", "دشوار", "کٹھن"]
     },
     {
@@ -2573,7 +2573,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_necessary",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "words_ur": ["ضروری", "ضرور", "ضرورت", "لازم", "لازمی", "اہم", "اہمیت"]
     },
     {
@@ -2606,7 +2606,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_free(at-liberty)",
-      "duration_ms": 1067,
+      "duration_ms": 1200,
       "words_ur": ["آزاد", "رہا", "رِہا"]
     },
     {
@@ -2619,7 +2619,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_safe",
-      "duration_ms": 1667,
+      "duration_ms": 1720,
       "words_ur": ["سلامت", "سلامتی", "محفوظ", "حفاظت"]
     },
     {
@@ -2632,7 +2632,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_happiness",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "words_ur": ["خوش", "خوشی"]
     },
     {
@@ -2655,7 +2655,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_unhappy",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": [
         "اداس",
         "اُداس",
@@ -2682,7 +2682,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_anger",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "words_ur": ["غصہ", "غصے", "غضبناک", "غضب"]
     },
     {
@@ -2725,7 +2725,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_emergency",
-      "duration_ms": 1800,
+      "duration_ms": 1920,
       "words_ur": ["ایمرجنسی", "ہنگامی حالت", "ہنگامی صورتحال"]
     },
     {
@@ -2738,7 +2738,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_doctor(physician)",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "words_ur": ["طبیب", "ڈاکٹر", "معالج", "تھراپسٹ", "فزیشن"]
     },
     {
@@ -2761,7 +2761,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_ambulance",
-      "duration_ms": 1000,
+      "duration_ms": 1080,
       "words_ur": ["ایمبولینس"]
     },
     {
@@ -2784,7 +2784,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_medication",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "words_ur": ["دوا", "دوائی"]
     },
     {
@@ -2797,7 +2797,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_ache",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "words_ur": ["تکلیف", "درد"]
     },
     {
@@ -2810,7 +2810,7 @@
       "definition": null,
       "status": "draft",
       "clip_id": "pk-hfad-1_ill",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "words_ur": ["بیمار", "بیماری"]
     },
     {
@@ -2863,7 +2863,7 @@
       "words_ur": ["ایک", "اک", "اِک", "یکم"],
       "definition": null,
       "clip_id": "pk-hfad-1_1",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -2876,7 +2876,7 @@
       "words_ur": ["10", "۱۰", "دس"],
       "definition": null,
       "clip_id": "pk-hfad-1_10",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -2889,7 +2889,7 @@
       "words_ur": ["100", "۱۰۰", "ایک سو", "ایکسو"],
       "definition": null,
       "clip_id": "pk-hfad-1_100",
-      "duration_ms": 1467,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -2902,7 +2902,7 @@
       "words_ur": ["1000", "1,000", "۱۰۰۰", "ایک ہزار"],
       "definition": null,
       "clip_id": "pk-hfad-1_1000",
-      "duration_ms": 1200,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -2915,7 +2915,7 @@
       "words_ur": ["10000", "10,000", "۱۰۰۰۰", "دس ہزار"],
       "definition": null,
       "clip_id": "pk-hfad-1_10000",
-      "duration_ms": 1667,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -2928,7 +2928,7 @@
       "words_ur": ["100000", "1,00,000", "100,000", "۱۰۰۰۰۰", "ایک لاکھ"],
       "definition": null,
       "clip_id": "pk-hfad-1_100000",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -2954,7 +2954,7 @@
       "words_ur": ["چار"],
       "definition": null,
       "clip_id": "pk-hfad-1_4",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -2967,7 +2967,7 @@
       "words_ur": ["پانچ"],
       "definition": null,
       "clip_id": "pk-hfad-1_5",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -2980,7 +2980,7 @@
       "words_ur": ["500", "۵۰۰", "پانچ سو", "پانچسو"],
       "definition": null,
       "clip_id": "pk-hfad-1_500",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -3006,7 +3006,7 @@
       "words_ur": ["سات"],
       "definition": null,
       "clip_id": "pk-hfad-1_7",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -3019,7 +3019,7 @@
       "words_ur": ["آٹھ"],
       "definition": null,
       "clip_id": "pk-hfad-1_8",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -3032,7 +3032,7 @@
       "words_ur": ["نو"],
       "definition": null,
       "clip_id": "pk-hfad-1_9",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -3045,7 +3045,7 @@
       "words_ur": ["آئی"],
       "definition": null,
       "clip_id": "pk-hfad-1_aaei(came)",
-      "duration_ms": 1400,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -3058,7 +3058,7 @@
       "words_ur": ["آئے", "آئیے"],
       "definition": null,
       "clip_id": "pk-hfad-1_aaey",
-      "duration_ms": 1133,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -3071,7 +3071,7 @@
       "words_ur": ["آیا"],
       "definition": null,
       "clip_id": "pk-hfad-1_aaia(came)",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -3084,7 +3084,7 @@
       "words_ur": ["آؤ", "آو", "آئو"],
       "definition": null,
       "clip_id": "pk-hfad-1_aao",
-      "duration_ms": 1267,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -3097,7 +3097,7 @@
       "words_ur": ["آؤں", "آوں", "آئوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_aaun",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -3110,7 +3110,7 @@
       "words_ur": ["کامیابی", "کامیاب", "فتح"],
       "definition": null,
       "clip_id": "pk-hfad-1_achievement",
-      "duration_ms": 933,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -3136,7 +3136,7 @@
       "words_ur": ["ایڈریس", "پتہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_address(noun)",
-      "duration_ms": 1800,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -3149,7 +3149,7 @@
       "words_ur": ["اشتہار", "تشہیر", "ایڈورٹائزمنٹ", "ایڈورٹائزنگ", "اشتہار بازی"],
       "definition": null,
       "clip_id": "pk-hfad-1_advertisement",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -3162,7 +3162,7 @@
       "words_ur": ["افغانستان", "افغانستانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_afghanistan",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -3175,7 +3175,7 @@
       "words_ur": ["عمر", "مدت", "مُدت", "دورانیہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_age",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -3188,7 +3188,7 @@
       "words_ur": ["ہوا", "ہوائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_air",
-      "duration_ms": 1133,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -3201,7 +3201,7 @@
       "words_ur": ["طیارہ", "طیارے", "ہوائی جہاز"],
       "definition": null,
       "clip_id": "pk-hfad-1_airplane",
-      "duration_ms": 933,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -3214,7 +3214,7 @@
       "words_ur": ["ہوائی اڈہ", "ہوائی اڈے", "ایئرپورٹ", "ایرپورٹ", "ائیرپورٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_airport",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -3227,7 +3227,7 @@
       "words_ur": ["الارم"],
       "definition": null,
       "clip_id": "pk-hfad-1_alarm(clock)",
-      "duration_ms": 1067,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -3240,7 +3240,7 @@
       "words_ur": ["علیہ السلام", "علیہ سلام"],
       "definition": null,
       "clip_id": "pk-hfad-1_alayhe-assallam",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -3253,7 +3253,7 @@
       "words_ur": ["الحمرا", "الحمراء"],
       "definition": null,
       "clip_id": "pk-hfad-1_alhamra",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -3266,7 +3266,7 @@
       "words_ur": ["اللہ", "اللہ تعالی", "خدا", "خُدا", "الہی", "الٰہی", "اِلٰہی", "رب"],
       "definition": null,
       "clip_id": "pk-hfad-1_allah",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -3297,7 +3297,7 @@
       "words_ur": ["ہوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_am",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -3319,7 +3319,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_america(country)",
-      "duration_ms": 1133,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -3332,7 +3332,7 @@
       "words_ur": ["انارکلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_anarkali",
-      "duration_ms": 1600,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -3345,7 +3345,7 @@
       "words_ur": ["فرشتہ", "فرشتے"],
       "definition": null,
       "clip_id": "pk-hfad-1_angel",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -3358,7 +3358,7 @@
       "words_ur": ["ناراض", "ناراضی", "ناراضگی", "خفا"],
       "definition": null,
       "clip_id": "pk-hfad-1_angry(displeased)",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -3371,7 +3371,7 @@
       "words_ur": ["متضاد"],
       "definition": null,
       "clip_id": "pk-hfad-1_antonym",
-      "duration_ms": 2667,
+      "duration_ms": 2760,
       "status": "draft"
     },
     {
@@ -3406,7 +3406,7 @@
       "words_ur": ["اپنا"],
       "definition": null,
       "clip_id": "pk-hfad-1_apna(zati)",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -3432,7 +3432,7 @@
       "words_ur": ["اپنے"],
       "definition": null,
       "clip_id": "pk-hfad-1_apny",
-      "duration_ms": 1600,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -3458,7 +3458,7 @@
       "words_ur": ["سیب"],
       "definition": null,
       "clip_id": "pk-hfad-1_apple",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -3471,7 +3471,7 @@
       "words_ur": ["درخواست"],
       "definition": null,
       "clip_id": "pk-hfad-1_application(request)",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -3484,7 +3484,7 @@
       "words_ur": ["اجازت", "اِجازت", "رضامندی", "منظوری", "منظور"],
       "definition": null,
       "clip_id": "pk-hfad-1_approval",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -3497,7 +3497,7 @@
       "words_ur": ["خوبانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_apricot",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -3510,7 +3510,7 @@
       "words_ur": ["اپریل"],
       "definition": null,
       "clip_id": "pk-hfad-1_april(month)",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -3523,7 +3523,7 @@
       "words_ur": ["ہیں"],
       "definition": null,
       "clip_id": "pk-hfad-1_are",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -3536,7 +3536,7 @@
       "words_ur": ["غرور", "مغرور", "متکبر", "تکبر"],
       "definition": null,
       "clip_id": "pk-hfad-1_arrogance",
-      "duration_ms": 1067,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -3575,7 +3575,7 @@
       "words_ur": ["اسمبلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_assembly(congregation)",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -3588,7 +3588,7 @@
       "words_ur": ["اگست"],
       "definition": null,
       "clip_id": "pk-hfad-1_august(month)",
-      "duration_ms": 1533,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -3601,7 +3601,7 @@
       "words_ur": ["آسٹریلیا", "اسٹریلیا", "آسٹریلوی"],
       "definition": null,
       "clip_id": "pk-hfad-1_australia",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -3614,7 +3614,7 @@
       "words_ur": ["خزاں", "پت جھڑ"],
       "definition": null,
       "clip_id": "pk-hfad-1_autumn",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -3627,7 +3627,7 @@
       "words_ur": ["چغلی", "غیبت"],
       "definition": null,
       "clip_id": "pk-hfad-1_backbiting",
-      "duration_ms": 1067,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -3640,7 +3640,7 @@
       "words_ur": ["بادشاہی مسجد"],
       "definition": null,
       "clip_id": "pk-hfad-1_badshahi-mosque",
-      "duration_ms": 2333,
+      "duration_ms": 2320,
       "status": "draft"
     },
     {
@@ -3653,7 +3653,7 @@
       "words_ur": ["بیگ", "بستہ", "بستے"],
       "definition": null,
       "clip_id": "pk-hfad-1_bag(noun)",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -3666,7 +3666,7 @@
       "words_ur": ["بال پوائنٹ", "بال پوائنٹ پین"],
       "definition": null,
       "clip_id": "pk-hfad-1_ballpoint",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -3679,7 +3679,7 @@
       "words_ur": ["بلوچستان"],
       "definition": null,
       "clip_id": "pk-hfad-1_balochistan",
-      "duration_ms": 1067,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -3705,7 +3705,7 @@
       "words_ur": ["بنگلہ دیش", "بنگلہ دیشی"],
       "definition": null,
       "clip_id": "pk-hfad-1_bangladesh",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -3718,7 +3718,7 @@
       "words_ur": ["خوبصورت", "خوبصورتی"],
       "definition": null,
       "clip_id": "pk-hfad-1_beautiful",
-      "duration_ms": 1933,
+      "duration_ms": 2000,
       "status": "draft"
     },
     {
@@ -3744,7 +3744,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_beg",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -3757,7 +3757,7 @@
       "words_ur": ["فقیر", "بھکاری", "بھیک"],
       "definition": null,
       "clip_id": "pk-hfad-1_beggar",
-      "duration_ms": 1200,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -3770,7 +3770,7 @@
       "words_ur": ["گھنٹی"],
       "definition": null,
       "clip_id": "pk-hfad-1_bell",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -3806,7 +3806,7 @@
       "words_ur": ["شربت", "مشروب"],
       "definition": null,
       "clip_id": "pk-hfad-1_beverage",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -3819,7 +3819,7 @@
       "words_ur": ["سالگرہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_birthday",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -3832,7 +3832,7 @@
       "words_ur": ["بسکٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_biscuit",
-      "duration_ms": 1000,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -3845,7 +3845,7 @@
       "words_ur": ["کالا", "کالے", "کالی", "سیاہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_black",
-      "duration_ms": 1067,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -3858,7 +3858,7 @@
       "words_ur": ["نعمت"],
       "definition": null,
       "clip_id": "pk-hfad-1_blessing",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -3871,7 +3871,7 @@
       "words_ur": ["نیلا", "نیلی", "نیلے"],
       "definition": null,
       "clip_id": "pk-hfad-1_blue",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -3884,7 +3884,7 @@
       "words_ur": ["بک شاپ", "کتاب کی دکان", "کتابوں کی دکان", "کتب شاپ"],
       "definition": null,
       "clip_id": "pk-hfad-1_bookshop",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -3897,7 +3897,7 @@
       "words_ur": ["بوتل", "بوٹل"],
       "definition": null,
       "clip_id": "pk-hfad-1_bottle(noun)",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -3910,7 +3910,7 @@
       "words_ur": ["بریک", "وقفہ", "وقفے"],
       "definition": null,
       "clip_id": "pk-hfad-1_break(pause)",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -3923,7 +3923,7 @@
       "words_ur": ["رشوت"],
       "definition": null,
       "clip_id": "pk-hfad-1_bribery",
-      "duration_ms": 2133,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -3936,7 +3936,7 @@
       "words_ur": ["بھتیجی"],
       "definition": null,
       "clip_id": "pk-hfad-1_brothers-daughter",
-      "duration_ms": 2467,
+      "duration_ms": 2440,
       "status": "draft"
     },
     {
@@ -3949,7 +3949,7 @@
       "words_ur": ["بھتیجا", "بھتیجے"],
       "definition": null,
       "clip_id": "pk-hfad-1_brothers-son",
-      "duration_ms": 2467,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -3962,7 +3962,7 @@
       "words_ur": ["بھابھی"],
       "definition": null,
       "clip_id": "pk-hfad-1_brothers-wife",
-      "duration_ms": 1733,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -3975,7 +3975,7 @@
       "words_ur": ["براؤن", "بھورا"],
       "definition": null,
       "clip_id": "pk-hfad-1_brown",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -3988,7 +3988,7 @@
       "words_ur": ["خرگوش"],
       "definition": null,
       "clip_id": "pk-hfad-1_bunny",
-      "duration_ms": 2533,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -4001,7 +4001,7 @@
       "words_ur": ["برگر"],
       "definition": null,
       "clip_id": "pk-hfad-1_burger",
-      "duration_ms": 2067,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -4014,7 +4014,7 @@
       "words_ur": ["بس"],
       "definition": null,
       "clip_id": "pk-hfad-1_bus",
-      "duration_ms": 1600,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -4036,7 +4036,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_bus-stop",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -4049,7 +4049,7 @@
       "words_ur": ["مصروف", "مصروفیت"],
       "definition": null,
       "clip_id": "pk-hfad-1_busy",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -4062,7 +4062,7 @@
       "words_ur": ["مکھن", "مکھنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_butter",
-      "duration_ms": 2133,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -4075,7 +4075,7 @@
       "words_ur": ["کیک"],
       "definition": null,
       "clip_id": "pk-hfad-1_cake",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -4088,7 +4088,7 @@
       "words_ur": ["کیلکولیٹر"],
       "definition": null,
       "clip_id": "pk-hfad-1_calculator",
-      "duration_ms": 2933,
+      "duration_ms": 2960,
       "status": "draft"
     },
     {
@@ -4101,7 +4101,7 @@
       "words_ur": ["کیلنڈر"],
       "definition": null,
       "clip_id": "pk-hfad-1_calendar",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -4114,7 +4114,7 @@
       "words_ur": ["سکون", "سکوں", "پرسکون", "پُرسکون", "چین"],
       "definition": null,
       "clip_id": "pk-hfad-1_calm",
-      "duration_ms": 1133,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -4136,7 +4136,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_came-and-went",
-      "duration_ms": 800,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -4149,7 +4149,7 @@
       "words_ur": ["اونٹ", "اُونٹ", "اونٹنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_camel",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -4162,7 +4162,7 @@
       "words_ur": ["نہر"],
       "definition": null,
       "clip_id": "pk-hfad-1_canal",
-      "duration_ms": 1667,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -4175,7 +4175,7 @@
       "words_ur": ["کار"],
       "definition": null,
       "clip_id": "pk-hfad-1_car",
-      "duration_ms": 1667,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -4188,7 +4188,7 @@
       "words_ur": ["گاجر"],
       "definition": null,
       "clip_id": "pk-hfad-1_carrot",
-      "duration_ms": 1867,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -4201,7 +4201,7 @@
       "words_ur": ["کارٹون"],
       "definition": null,
       "clip_id": "pk-hfad-1_cartoon",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -4214,7 +4214,7 @@
       "words_ur": ["قلعہ", "قلعے"],
       "definition": null,
       "clip_id": "pk-hfad-1_castle",
-      "duration_ms": 2333,
+      "duration_ms": 2480,
       "status": "draft"
     },
     {
@@ -4227,7 +4227,7 @@
       "words_ur": ["بلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_cat",
-      "duration_ms": 933,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -4240,7 +4240,7 @@
       "words_ur": ["گوبھی", "پھول گوبھی"],
       "definition": null,
       "clip_id": "pk-hfad-1_cauliflower",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -4253,7 +4253,7 @@
       "words_ur": ["جشن"],
       "definition": null,
       "clip_id": "pk-hfad-1_celebration",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -4266,7 +4266,7 @@
       "words_ur": ["کرسی"],
       "definition": null,
       "clip_id": "pk-hfad-1_chair",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -4292,7 +4292,7 @@
       "words_ur": ["چکوال"],
       "definition": null,
       "clip_id": "pk-hfad-1_chakwal",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -4305,7 +4305,7 @@
       "words_ur": ["چنا چاٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_chana-chaat",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -4318,7 +4318,7 @@
       "words_ur": ["چوبرجی"],
       "definition": null,
       "clip_id": "pk-hfad-1_chauburji",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -4331,7 +4331,7 @@
       "words_ur": ["چوہدری", "چودھری"],
       "definition": null,
       "clip_id": "pk-hfad-1_chaudhary",
-      "duration_ms": 3933,
+      "duration_ms": 3920,
       "status": "draft"
     },
     {
@@ -4344,7 +4344,7 @@
       "words_ur": ["چچا"],
       "definition": null,
       "clip_id": "pk-hfad-1_chcha",
-      "duration_ms": 2133,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -4357,7 +4357,7 @@
       "words_ur": ["چچی"],
       "definition": null,
       "clip_id": "pk-hfad-1_chchi",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -4370,7 +4370,7 @@
       "words_ur": ["سربراہ", "سردار"],
       "definition": null,
       "clip_id": "pk-hfad-1_cheif",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -4383,7 +4383,7 @@
       "words_ur": ["مرغی", "مرغا", "مرغ", "مرغے"],
       "definition": null,
       "clip_id": "pk-hfad-1_chicken",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -4396,7 +4396,7 @@
       "words_ur": ["مرغی کا گوشت", "مرغی کے گوشت", "چکن"],
       "definition": null,
       "clip_id": "pk-hfad-1_chicken-meat",
-      "duration_ms": 2267,
+      "duration_ms": 2320,
       "status": "draft"
     },
     {
@@ -4409,7 +4409,7 @@
       "words_ur": ["چین", "چینی", "چائنیز", "چائنا", "چائنہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_china",
-      "duration_ms": 2533,
+      "duration_ms": 2560,
       "status": "draft"
     },
     {
@@ -4430,7 +4430,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_china-clay",
-      "duration_ms": 1600,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -4443,7 +4443,7 @@
       "words_ur": ["چپس", "فرائز", "فرنچ فرائز"],
       "definition": null,
       "clip_id": "pk-hfad-1_chips(fries)",
-      "duration_ms": 1600,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -4456,7 +4456,7 @@
       "words_ur": ["عیسائی", "عیسائیت"],
       "definition": null,
       "clip_id": "pk-hfad-1_christian",
-      "duration_ms": 2667,
+      "duration_ms": 2680,
       "status": "draft"
     },
     {
@@ -4469,7 +4469,7 @@
       "words_ur": ["چکے", "چُکے"],
       "definition": null,
       "clip_id": "pk-hfad-1_chuky(have)",
-      "duration_ms": 1933,
+      "duration_ms": 2000,
       "status": "draft"
     },
     {
@@ -4495,7 +4495,7 @@
       "words_ur": ["چکنی مٹی"],
       "definition": null,
       "clip_id": "pk-hfad-1_clay",
-      "duration_ms": 1867,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -4508,7 +4508,7 @@
       "words_ur": ["الماری"],
       "definition": null,
       "clip_id": "pk-hfad-1_closet",
-      "duration_ms": 3667,
+      "duration_ms": 3680,
       "status": "draft"
     },
     {
@@ -4521,7 +4521,7 @@
       "words_ur": ["کوئلہ", "کوئلے"],
       "definition": null,
       "clip_id": "pk-hfad-1_coal",
-      "duration_ms": 1467,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -4534,7 +4534,7 @@
       "words_ur": ["ناریل"],
       "definition": null,
       "clip_id": "pk-hfad-1_coconut",
-      "duration_ms": 3333,
+      "duration_ms": 3360,
       "status": "draft"
     },
     {
@@ -4547,7 +4547,7 @@
       "words_ur": ["کافی"],
       "definition": null,
       "clip_id": "pk-hfad-1_coffee",
-      "duration_ms": 733,
+      "duration_ms": 800,
       "status": "draft"
     },
     {
@@ -4560,7 +4560,7 @@
       "words_ur": ["سردی", "سرد", "سرما", "ٹھنڈ", "ٹھنڈا", "ٹھنڈے", "ٹھنڈی", "ٹھنڈک"],
       "definition": null,
       "clip_id": "pk-hfad-1_cold",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -4573,7 +4573,7 @@
       "words_ur": ["مجموعہ", "مجموعے"],
       "definition": null,
       "clip_id": "pk-hfad-1_collection",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -4586,7 +4586,7 @@
       "words_ur": ["کالج"],
       "definition": null,
       "clip_id": "pk-hfad-1_college",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -4612,7 +4612,7 @@
       "words_ur": ["کمپنی", "کارپوریشن", "کارپوریٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_company(corporation)",
-      "duration_ms": 933,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -4625,7 +4625,7 @@
       "words_ur": ["مقابلہ", "مقابلے"],
       "definition": null,
       "clip_id": "pk-hfad-1_competition",
-      "duration_ms": 1267,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -4638,7 +4638,7 @@
       "words_ur": ["شکایت", "شکوہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_complaint",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -4651,7 +4651,7 @@
       "words_ur": ["براعظم", "براعظمی"],
       "definition": null,
       "clip_id": "pk-hfad-1_continent",
-      "duration_ms": 1533,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -4664,7 +4664,7 @@
       "words_ur": ["دھنیا", "دھنیے"],
       "definition": null,
       "clip_id": "pk-hfad-1_coriander",
-      "duration_ms": 2667,
+      "duration_ms": 2680,
       "status": "draft"
     },
     {
@@ -4677,7 +4677,7 @@
       "words_ur": ["گائے"],
       "definition": null,
       "clip_id": "pk-hfad-1_cow",
-      "duration_ms": 2067,
+      "duration_ms": 2080,
       "status": "draft"
     },
     {
@@ -4716,7 +4716,7 @@
       "words_ur": ["کوا", "کوے"],
       "definition": null,
       "clip_id": "pk-hfad-1_crow",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -4729,7 +4729,7 @@
       "words_ur": ["رش", "ہجوم"],
       "definition": null,
       "clip_id": "pk-hfad-1_crowd",
-      "duration_ms": 1333,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -4752,7 +4752,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_cruelty",
-      "duration_ms": 867,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -4765,7 +4765,7 @@
       "words_ur": ["کھیرا", "کھیرے"],
       "definition": null,
       "clip_id": "pk-hfad-1_cucumber",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -4778,7 +4778,7 @@
       "words_ur": ["چالاک", "چالاکی"],
       "definition": null,
       "clip_id": "pk-hfad-1_cunning",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -4791,7 +4791,7 @@
       "words_ur": ["ڈاکو", "ڈکیت", "ڈکیتی", "ڈاکہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_dacoit",
-      "duration_ms": 1667,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -4804,7 +4804,7 @@
       "words_ur": ["دہی بھلے"],
       "definition": null,
       "clip_id": "pk-hfad-1_dahi-bhally",
-      "duration_ms": 2267,
+      "duration_ms": 2360,
       "status": "draft"
     },
     {
@@ -4817,7 +4817,7 @@
       "words_ur": ["نقصان"],
       "definition": null,
       "clip_id": "pk-hfad-1_damage",
-      "duration_ms": 1267,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -4830,7 +4830,7 @@
       "words_ur": ["تاریخ"],
       "definition": null,
       "clip_id": "pk-hfad-1_date(calendar)",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -4843,7 +4843,7 @@
       "words_ur": ["پرسوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_day-after-tomorrow",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -4856,7 +4856,7 @@
       "words_ur": ["دسمبر"],
       "definition": null,
       "clip_id": "pk-hfad-1_december",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -4869,7 +4869,7 @@
       "words_ur": ["شریف", "شرافت", "مہذب"],
       "definition": null,
       "clip_id": "pk-hfad-1_decent",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -4882,7 +4882,7 @@
       "words_ur": ["سجاوٹ", "سجا", "سجایا", "سجائے", "ڈیکوریشن", "آرائش", "آراستہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_decorated",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -4917,7 +4917,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_defamation",
-      "duration_ms": 1067,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -4930,7 +4930,7 @@
       "words_ur": ["دیکھی"],
       "definition": null,
       "clip_id": "pk-hfad-1_dekhi",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -4943,7 +4943,7 @@
       "words_ur": ["دیکھو"],
       "definition": null,
       "clip_id": "pk-hfad-1_dekho",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -4956,7 +4956,7 @@
       "words_ur": ["دیکھوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_dekhun",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -4969,7 +4969,7 @@
       "words_ur": ["دیکھے", "دیکھیے"],
       "definition": null,
       "clip_id": "pk-hfad-1_dekhy",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -4982,7 +4982,7 @@
       "words_ur": ["سنسان", "ویران", "غیر آباد"],
       "definition": null,
       "clip_id": "pk-hfad-1_deserted",
-      "duration_ms": 1467,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -4995,7 +4995,7 @@
       "words_ur": ["میز", "ٹیبل", "ڈیسک"],
       "definition": null,
       "clip_id": "pk-hfad-1_desk",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -5008,7 +5008,7 @@
       "words_ur": ["ڈائری"],
       "definition": null,
       "clip_id": "pk-hfad-1_diary",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -5021,7 +5021,7 @@
       "words_ur": ["دیکھا"],
       "definition": null,
       "clip_id": "pk-hfad-1_dikha",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -5034,7 +5034,7 @@
       "words_ur": ["نظم و ضبط"],
       "definition": null,
       "clip_id": "pk-hfad-1_discipline",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -5047,7 +5047,7 @@
       "words_ur": ["کرتا"],
       "definition": null,
       "clip_id": "pk-hfad-1_does(krta)",
-      "duration_ms": 2133,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -5073,7 +5073,7 @@
       "words_ur": ["کتا", "کُتّا", "کتی", "کتے", "کتیا"],
       "definition": null,
       "clip_id": "pk-hfad-1_dog",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -5086,7 +5086,7 @@
       "words_ur": ["گدھا", "گدھی", "گدھے"],
       "definition": null,
       "clip_id": "pk-hfad-1_donkey",
-      "duration_ms": 1867,
+      "duration_ms": 2000,
       "status": "draft"
     },
     {
@@ -5099,7 +5099,7 @@
       "words_ur": ["گدھا گاڑی"],
       "definition": null,
       "clip_id": "pk-hfad-1_donkey-cart",
-      "duration_ms": 1867,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -5112,7 +5112,7 @@
       "words_ur": ["ڈرامہ", "ڈرامے", "ڈرامہ سیریل", "ڈرامہ سیریز", "ناٹک"],
       "definition": null,
       "clip_id": "pk-hfad-1_drama",
-      "duration_ms": 1133,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -5125,7 +5125,7 @@
       "words_ur": ["خواب"],
       "definition": null,
       "clip_id": "pk-hfad-1_dream",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -5138,7 +5138,7 @@
       "words_ur": ["دبئی", "دوبئی"],
       "definition": null,
       "clip_id": "pk-hfad-1_dubai",
-      "duration_ms": 1600,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -5151,7 +5151,7 @@
       "words_ur": ["بطخ"],
       "definition": null,
       "clip_id": "pk-hfad-1_duck",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -5190,7 +5190,7 @@
       "words_ur": ["انڈا", "انڈے", "انڈہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_egg",
-      "duration_ms": 867,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -5203,7 +5203,7 @@
       "words_ur": ["بینگن"],
       "definition": null,
       "clip_id": "pk-hfad-1_eggplant",
-      "duration_ms": 2000,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -5216,7 +5216,7 @@
       "words_ur": ["انتخابات", "الیکشن", "ووٹنگ", "ووٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_election",
-      "duration_ms": 1000,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -5229,7 +5229,7 @@
       "words_ur": ["ہاتھی", "ہتھنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_elephant",
-      "duration_ms": 1667,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -5242,7 +5242,7 @@
       "words_ur": ["شرمندگی", "شرمناک", "شرمندہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_embarrassed",
-      "duration_ms": 2133,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -5255,7 +5255,7 @@
       "words_ur": ["دشمنی", "دُشمنی", "دشمن", "دُشمن", "عداوت"],
       "definition": null,
       "clip_id": "pk-hfad-1_enemy",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -5268,7 +5268,7 @@
       "words_ur": ["انگلینڈ", "اِنگلینڈ", "انگلستان", "انگلستانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_england",
-      "duration_ms": 533,
+      "duration_ms": 560,
       "status": "draft"
     },
     {
@@ -5281,7 +5281,7 @@
       "words_ur": ["انگریزی", "انگلش"],
       "definition": null,
       "clip_id": "pk-hfad-1_english(language)",
-      "duration_ms": 867,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -5294,7 +5294,7 @@
       "words_ur": ["ربڑ", "ربر", "رَبڑ"],
       "definition": null,
       "clip_id": "pk-hfad-1_eraser",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -5307,7 +5307,7 @@
       "words_ur": ["نسل", "نسلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_ethnicity",
-      "duration_ms": 2533,
+      "duration_ms": 2560,
       "status": "draft"
     },
     {
@@ -5320,7 +5320,7 @@
       "words_ur": ["حضرت حوا", "حوا"],
       "definition": null,
       "clip_id": "pk-hfad-1_eve(first-woman)",
-      "duration_ms": 2467,
+      "duration_ms": 2560,
       "status": "draft"
     },
     {
@@ -5333,7 +5333,7 @@
       "words_ur": ["بہانہ", "بہانے"],
       "definition": null,
       "clip_id": "pk-hfad-1_excuse(justification)",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -5346,7 +5346,7 @@
       "words_ur": ["نمائش"],
       "definition": null,
       "clip_id": "pk-hfad-1_exhibition",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -5372,7 +5372,7 @@
       "words_ur": ["فیکٹری", "کارخانہ", "کارخانے"],
       "definition": null,
       "clip_id": "pk-hfad-1_factory",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -5385,7 +5385,7 @@
       "words_ur": ["فیل", "ناکام", "ناکامی"],
       "definition": null,
       "clip_id": "pk-hfad-1_fail",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -5398,7 +5398,7 @@
       "words_ur": ["فیصل مسجد"],
       "definition": null,
       "clip_id": "pk-hfad-1_faisal-mosque",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -5411,7 +5411,7 @@
       "words_ur": ["فیصل آباد"],
       "definition": null,
       "clip_id": "pk-hfad-1_faisalabad",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -5424,7 +5424,7 @@
       "words_ur": ["ایمان", "اِیمان"],
       "definition": null,
       "clip_id": "pk-hfad-1_faith",
-      "duration_ms": 2267,
+      "duration_ms": 2240,
       "status": "draft"
     },
     {
@@ -5437,7 +5437,7 @@
       "words_ur": ["فجر"],
       "definition": null,
       "clip_id": "pk-hfad-1_fajr",
-      "duration_ms": 1667,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -5476,7 +5476,7 @@
       "words_ur": ["کسان", "کاشتکار"],
       "definition": null,
       "clip_id": "pk-hfad-1_farmer",
-      "duration_ms": 2067,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -5489,7 +5489,7 @@
       "words_ur": ["فیشن"],
       "definition": null,
       "clip_id": "pk-hfad-1_fashion",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -5502,7 +5502,7 @@
       "words_ur": ["فیشن ایبل"],
       "definition": null,
       "clip_id": "pk-hfad-1_fashionable",
-      "duration_ms": 933,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -5515,7 +5515,7 @@
       "words_ur": ["روزہ", "روزے"],
       "definition": null,
       "clip_id": "pk-hfad-1_fasting",
-      "duration_ms": 733,
+      "duration_ms": 720,
       "status": "draft"
     },
     {
@@ -5528,7 +5528,7 @@
       "words_ur": ["قسمت", "تقدیر", "مقدر", "نصیب"],
       "definition": null,
       "clip_id": "pk-hfad-1_fate",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -5553,7 +5553,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_fearsome",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -5566,7 +5566,7 @@
       "words_ur": ["دعوت"],
       "definition": null,
       "clip_id": "pk-hfad-1_feast",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -5579,7 +5579,7 @@
       "words_ur": ["فروری"],
       "definition": null,
       "clip_id": "pk-hfad-1_february",
-      "duration_ms": 800,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -5592,7 +5592,7 @@
       "words_ur": ["مونث"],
       "definition": null,
       "clip_id": "pk-hfad-1_feminine",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -5612,7 +5612,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_fighter-jet",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -5625,7 +5625,7 @@
       "words_ur": ["آخری", "آخر", "حتمی", "فائنل"],
       "definition": null,
       "clip_id": "pk-hfad-1_final",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -5638,7 +5638,7 @@
       "words_ur": ["پہلا", "پہلی", "پہل", "اول"],
       "definition": null,
       "clip_id": "pk-hfad-1_first",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -5651,7 +5651,7 @@
       "words_ur": ["مچھلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_fish",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -5664,7 +5664,7 @@
       "words_ur": ["چست", "چستی", "پھرتیلا", "پھرتیلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_fit",
-      "duration_ms": 1667,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -5677,7 +5677,7 @@
       "words_ur": ["آٹا", "آٹے"],
       "definition": null,
       "clip_id": "pk-hfad-1_flour",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -5690,7 +5690,7 @@
       "words_ur": ["پھول"],
       "definition": null,
       "clip_id": "pk-hfad-1_flower",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -5703,7 +5703,7 @@
       "words_ur": ["غور", "توجہ", "دھیان"],
       "definition": null,
       "clip_id": "pk-hfad-1_focus",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -5716,7 +5716,7 @@
       "words_ur": ["بےوقوف", "بے وقوف", "بیوقوف", "احمق", "پاگل", "کم عقل", "جاہل"],
       "definition": null,
       "clip_id": "pk-hfad-1_fool",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -5729,7 +5729,7 @@
       "words_ur": ["بنیاد", "بِنا", "بنیادی"],
       "definition": null,
       "clip_id": "pk-hfad-1_foundation",
-      "duration_ms": 2733,
+      "duration_ms": 2960,
       "status": "draft"
     },
     {
@@ -5768,7 +5768,7 @@
       "words_ur": ["آزادی", "رہائی", "رِہائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_freedom",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -5781,7 +5781,7 @@
       "words_ur": ["جمعہ", "جمعے"],
       "definition": null,
       "clip_id": "pk-hfad-1_friday",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -5794,7 +5794,7 @@
       "words_ur": ["فراک"],
       "definition": null,
       "clip_id": "pk-hfad-1_frock",
-      "duration_ms": 1933,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -5807,7 +5807,7 @@
       "words_ur": ["مینڈک"],
       "definition": null,
       "clip_id": "pk-hfad-1_frog",
-      "duration_ms": 867,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -5820,7 +5820,7 @@
       "words_ur": ["مزہ", "مزے", "مزے دار", "مزیدار"],
       "definition": null,
       "clip_id": "pk-hfad-1_fun",
-      "duration_ms": 867,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -5833,7 +5833,7 @@
       "words_ur": ["بدمعاش", "بدمعاشی"],
       "definition": null,
       "clip_id": "pk-hfad-1_gangster",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -5846,7 +5846,7 @@
       "words_ur": ["باغ", "گارڈن", "باغیچہ", "باغیچے", "گلشن"],
       "definition": null,
       "clip_id": "pk-hfad-1_garden",
-      "duration_ms": 1467,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -5859,7 +5859,7 @@
       "words_ur": ["لہسن"],
       "definition": null,
       "clip_id": "pk-hfad-1_garlic",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -5872,7 +5872,7 @@
       "words_ur": ["گیٹ", "دروازہ", "دروازے"],
       "definition": null,
       "clip_id": "pk-hfad-1_gate(noun)",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -5885,7 +5885,7 @@
       "words_ur": ["گئی"],
       "definition": null,
       "clip_id": "pk-hfad-1_gei",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -5898,7 +5898,7 @@
       "words_ur": ["گئے"],
       "definition": null,
       "clip_id": "pk-hfad-1_gey",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -5911,7 +5911,7 @@
       "words_ur": ["گی"],
       "definition": null,
       "clip_id": "pk-hfad-1_gi",
-      "duration_ms": 1933,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -5924,7 +5924,7 @@
       "words_ur": ["گیا"],
       "definition": null,
       "clip_id": "pk-hfad-1_gia",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -5937,7 +5937,7 @@
       "words_ur": ["ادرک", "جنجر"],
       "definition": null,
       "clip_id": "pk-hfad-1_ginger",
-      "duration_ms": 1467,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -5950,7 +5950,7 @@
       "words_ur": ["زرافہ", "زرافے"],
       "definition": null,
       "clip_id": "pk-hfad-1_giraffe",
-      "duration_ms": 2333,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -5963,7 +5963,7 @@
       "words_ur": ["بکرا", "بکری", "بکرے"],
       "definition": null,
       "clip_id": "pk-hfad-1_goat",
-      "duration_ms": 2467,
+      "duration_ms": 2440,
       "status": "draft"
     },
     {
@@ -5984,7 +5984,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_goat-meat",
-      "duration_ms": 3000,
+      "duration_ms": 3160,
       "status": "draft"
     },
     {
@@ -5997,7 +5997,7 @@
       "words_ur": ["سونا", "سونے", "گولڈ", "سنہرا", "سنہری", "سنہرے"],
       "definition": null,
       "clip_id": "pk-hfad-1_gold",
-      "duration_ms": 2200,
+      "duration_ms": 2280,
       "status": "draft"
     },
     {
@@ -6010,7 +6010,7 @@
       "words_ur": ["گورنمنٹ", "حکومت", "حکومتِ", "سرکاری", "گورمنٹ", "حکومتی"],
       "definition": null,
       "clip_id": "pk-hfad-1_government",
-      "duration_ms": 1667,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -6023,7 +6023,7 @@
       "words_ur": ["انگور"],
       "definition": null,
       "clip_id": "pk-hfad-1_grape",
-      "duration_ms": 2133,
+      "duration_ms": 2200,
       "status": "draft"
     },
     {
@@ -6049,7 +6049,7 @@
       "words_ur": ["قبرستان"],
       "definition": null,
       "clip_id": "pk-hfad-1_graveyard",
-      "duration_ms": 2133,
+      "duration_ms": 2480,
       "status": "draft"
     },
     {
@@ -6062,7 +6062,7 @@
       "words_ur": ["لالچی", "لالچ", "حرص"],
       "definition": null,
       "clip_id": "pk-hfad-1_greed",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -6075,7 +6075,7 @@
       "words_ur": ["ہری مرچ", "سبز مرچ"],
       "definition": null,
       "clip_id": "pk-hfad-1_green-chilli",
-      "duration_ms": 2267,
+      "duration_ms": 2240,
       "status": "draft"
     },
     {
@@ -6088,7 +6088,7 @@
       "words_ur": ["گرے", "سرمئی", "سلیٹی"],
       "definition": null,
       "clip_id": "pk-hfad-1_grey",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -6101,7 +6101,7 @@
       "words_ur": ["میدان", "میدانی", "زمیں", "زمین", "زمینی"],
       "definition": null,
       "clip_id": "pk-hfad-1_ground(land)",
-      "duration_ms": 1533,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -6114,7 +6114,7 @@
       "words_ur": ["امانت"],
       "definition": null,
       "clip_id": "pk-hfad-1_guardianship",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -6179,7 +6179,7 @@
       "words_ur": ["عادت"],
       "definition": null,
       "clip_id": "pk-hfad-1_habit",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -6192,7 +6192,7 @@
       "words_ur": ["حدیث"],
       "definition": null,
       "clip_id": "pk-hfad-1_hadith",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -6205,7 +6205,7 @@
       "words_ur": ["ژالہ باری", "اولہ باری"],
       "definition": null,
       "clip_id": "pk-hfad-1_hailstorm",
-      "duration_ms": 2067,
+      "duration_ms": 2080,
       "status": "draft"
     },
     {
@@ -6218,7 +6218,7 @@
       "words_ur": ["حج"],
       "definition": null,
       "clip_id": "pk-hfad-1_hajj",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -6231,7 +6231,7 @@
       "words_ur": ["آدھا گھنٹہ", "آدھے گھنٹے"],
       "definition": null,
       "clip_id": "pk-hfad-1_half-an-hour",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -6244,7 +6244,7 @@
       "words_ur": ["خوش کلامی"],
       "definition": null,
       "clip_id": "pk-hfad-1_happy-talk",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -6257,7 +6257,7 @@
       "words_ur": ["محنت", "محنتی"],
       "definition": null,
       "clip_id": "pk-hfad-1_hard-work",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -6270,7 +6270,7 @@
       "words_ur": ["چکا", "چُکا"],
       "definition": null,
       "clip_id": "pk-hfad-1_has(chuka)",
-      "duration_ms": 1933,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -6283,7 +6283,7 @@
       "words_ur": ["چکی", "چُکی"],
       "definition": null,
       "clip_id": "pk-hfad-1_has(chuki)",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -6296,7 +6296,7 @@
       "words_ur": ["نفرت"],
       "definition": null,
       "clip_id": "pk-hfad-1_hate",
-      "duration_ms": 733,
+      "duration_ms": 760,
       "status": "draft"
     },
     {
@@ -6335,7 +6335,7 @@
       "words_ur": ["حضرت علی", "حضرت علی ابن ابی طالب", "علی ابن ابی طالب"],
       "definition": null,
       "clip_id": "pk-hfad-1_hazrat-ali",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -6363,7 +6363,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_hazrat-muhammad",
-      "duration_ms": 1067,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -6382,7 +6382,7 @@
       "words_ur": ["حضرت عمر", "حضرت عمر بن خطاب", "عمر بن خطاب", "حضرت عمر فاروق"],
       "definition": null,
       "clip_id": "pk-hfad-1_hazrat-omar",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -6395,7 +6395,7 @@
       "words_ur": ["حضرت عثمان", "حضرت عثمان غنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_hazrat-osman",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -6414,7 +6414,7 @@
       "words_ur": ["غمگین", "دل شکستہ", "شکستہ دل", "غمزدہ", "غم", "دل ٹوٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_heart-broken",
-      "duration_ms": 1533,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -6427,7 +6427,7 @@
       "words_ur": ["گرمی", "تپش"],
       "definition": null,
       "clip_id": "pk-hfad-1_heat(noun)",
-      "duration_ms": 933,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -6440,7 +6440,7 @@
       "words_ur": ["جنت"],
       "definition": null,
       "clip_id": "pk-hfad-1_heaven",
-      "duration_ms": 1533,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -6453,7 +6453,7 @@
       "words_ur": ["جہنم", "دوزخ"],
       "definition": null,
       "clip_id": "pk-hfad-1_hell",
-      "duration_ms": 2533,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -6466,7 +6466,7 @@
       "words_ur": ["ہندو"],
       "definition": null,
       "clip_id": "pk-hfad-1_hindu",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -6479,7 +6479,7 @@
       "words_ur": ["ہمارا"],
       "definition": null,
       "clip_id": "pk-hfad-1_hmara",
-      "duration_ms": 1600,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -6492,7 +6492,7 @@
       "words_ur": ["ہماری"],
       "definition": null,
       "clip_id": "pk-hfad-1_hmari",
-      "duration_ms": 1600,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -6505,7 +6505,7 @@
       "words_ur": ["ہمارے"],
       "definition": null,
       "clip_id": "pk-hfad-1_hmary",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -6518,7 +6518,7 @@
       "words_ur": ["چھٹی"],
       "definition": null,
       "clip_id": "pk-hfad-1_holiday",
-      "duration_ms": 667,
+      "duration_ms": 680,
       "status": "draft"
     },
     {
@@ -6531,7 +6531,7 @@
       "words_ur": ["گھوڑا", "گھوڑی", "گھوڑے"],
       "definition": null,
       "clip_id": "pk-hfad-1_horse",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -6544,7 +6544,7 @@
       "words_ur": ["ہاسٹل"],
       "definition": null,
       "clip_id": "pk-hfad-1_hostel",
-      "duration_ms": 1733,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -6557,7 +6557,7 @@
       "words_ur": ["گرم"],
       "definition": null,
       "clip_id": "pk-hfad-1_hot",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -6570,7 +6570,7 @@
       "words_ur": ["ہوٹل"],
       "definition": null,
       "clip_id": "pk-hfad-1_hotel",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -6583,7 +6583,7 @@
       "words_ur": ["آئس کریم", "آئسکریم"],
       "definition": null,
       "clip_id": "pk-hfad-1_icecream",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -6596,7 +6596,7 @@
       "words_ur": ["شناختی کارڈ"],
       "definition": null,
       "clip_id": "pk-hfad-1_identity-card",
-      "duration_ms": 1867,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -6609,7 +6609,7 @@
       "words_ur": ["نظر انداز", "نظرانداز"],
       "definition": null,
       "clip_id": "pk-hfad-1_ignore",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -6622,7 +6622,7 @@
       "words_ur": ["ان پڑھ", "اَن پڑھ", "ناخواندہ", "ناخواندگی", "انپڑھ", "اَنپڑھ"],
       "definition": null,
       "clip_id": "pk-hfad-1_illiterate",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -6635,7 +6635,7 @@
       "words_ur": ["امام"],
       "definition": null,
       "clip_id": "pk-hfad-1_imam",
-      "duration_ms": 2067,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -6669,7 +6669,7 @@
       "words_ur": ["یقینا", "یقیناً", "بے شک", "بِلاشُبہ", "بلاشُبہ", "بلاشبہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_indeed",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -6682,7 +6682,7 @@
       "words_ur": ["انڈیا", "بھارت", "ہندوستان", "ہندوستاں", "انڈین", "بھارتی", "ہندوستانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_india",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -6695,7 +6695,7 @@
       "words_ur": ["کافر", "کفر"],
       "definition": null,
       "clip_id": "pk-hfad-1_infidel",
-      "duration_ms": 733,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -6708,7 +6708,7 @@
       "words_ur": ["مہنگائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_inflation(economic)",
-      "duration_ms": 1800,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -6721,7 +6721,7 @@
       "words_ur": ["معلومات"],
       "definition": null,
       "clip_id": "pk-hfad-1_information",
-      "duration_ms": 2067,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -6734,7 +6734,7 @@
       "words_ur": ["سیاہی", "روشنائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_ink",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -6747,7 +6747,7 @@
       "words_ur": ["دلچسپی", "دلچسپ", "شوق"],
       "definition": null,
       "clip_id": "pk-hfad-1_interesting",
-      "duration_ms": 1600,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -6760,7 +6760,7 @@
       "words_ur": ["ایران", "ایرانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_iran",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -6773,7 +6773,7 @@
       "words_ur": ["عراق", "عراقی"],
       "definition": null,
       "clip_id": "pk-hfad-1_iraq",
-      "duration_ms": 933,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -6786,7 +6786,7 @@
       "words_ur": ["لوہا", "لوہے", "فولاد"],
       "definition": null,
       "clip_id": "pk-hfad-1_iron(metal)",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -6812,7 +6812,7 @@
       "words_ur": ["ہے"],
       "definition": null,
       "clip_id": "pk-hfad-1_is",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -6825,7 +6825,7 @@
       "words_ur": ["عشاء"],
       "definition": null,
       "clip_id": "pk-hfad-1_isha",
-      "duration_ms": 2133,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -6838,7 +6838,7 @@
       "words_ur": ["اسلام آباد"],
       "definition": null,
       "clip_id": "pk-hfad-1_islamabad",
-      "duration_ms": 1333,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -6851,7 +6851,7 @@
       "words_ur": ["اسلامیات"],
       "definition": null,
       "clip_id": "pk-hfad-1_islamiat",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -6864,7 +6864,7 @@
       "words_ur": ["جائے"],
       "definition": null,
       "clip_id": "pk-hfad-1_jaey",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -6877,7 +6877,7 @@
       "words_ur": ["جامن"],
       "definition": null,
       "clip_id": "pk-hfad-1_jamun",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -6890,7 +6890,7 @@
       "words_ur": ["جنوری"],
       "definition": null,
       "clip_id": "pk-hfad-1_january",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -6903,7 +6903,7 @@
       "words_ur": ["جاؤ"],
       "definition": null,
       "clip_id": "pk-hfad-1_jao",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -6916,7 +6916,7 @@
       "words_ur": ["جاپان", "جاپانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_japan",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -6929,7 +6929,7 @@
       "words_ur": ["جاؤں"],
       "definition": null,
       "clip_id": "pk-hfad-1_jaun",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -6951,7 +6951,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_jeans-pants",
-      "duration_ms": 1600,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -6964,7 +6964,7 @@
       "words_ur": ["جہلم"],
       "definition": null,
       "clip_id": "pk-hfad-1_jhelum",
-      "duration_ms": 2000,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -6977,7 +6977,7 @@
       "words_ur": ["جہاد"],
       "definition": null,
       "clip_id": "pk-hfad-1_jihad",
-      "duration_ms": 2867,
+      "duration_ms": 2880,
       "status": "draft"
     },
     {
@@ -6990,7 +6990,7 @@
       "words_ur": ["لطیفہ", "لطیفے", "مذاق"],
       "definition": null,
       "clip_id": "pk-hfad-1_joke",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -7003,7 +7003,7 @@
       "words_ur": ["جج", "قاضی", "منصف"],
       "definition": null,
       "clip_id": "pk-hfad-1_judge(noun)",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -7016,7 +7016,7 @@
       "words_ur": ["جوس", "رس"],
       "definition": null,
       "clip_id": "pk-hfad-1_juice",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -7029,7 +7029,7 @@
       "words_ur": ["جولائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_july",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -7055,7 +7055,7 @@
       "words_ur": ["جنگل", "جنگلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_jungle",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -7068,7 +7068,7 @@
       "words_ur": ["کراچی"],
       "definition": null,
       "clip_id": "pk-hfad-1_k(double-handed-letter)",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -7081,7 +7081,7 @@
       "words_ur": ["کا"],
       "definition": null,
       "clip_id": "pk-hfad-1_ka",
-      "duration_ms": 1867,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -7094,7 +7094,7 @@
       "words_ur": ["کلمہ چوک"],
       "definition": null,
       "clip_id": "pk-hfad-1_kalma-chowk",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -7107,7 +7107,7 @@
       "words_ur": ["کلمہ", "کلمۂ"],
       "definition": null,
       "clip_id": "pk-hfad-1_kalmah",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -7120,7 +7120,7 @@
       "words_ur": ["قمیض"],
       "definition": null,
       "clip_id": "pk-hfad-1_kameez",
-      "duration_ms": 1733,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -7133,7 +7133,7 @@
       "words_ur": ["کباب"],
       "definition": null,
       "clip_id": "pk-hfad-1_kebab",
-      "duration_ms": 1600,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -7146,7 +7146,7 @@
       "words_ur": ["کیسی"],
       "definition": null,
       "clip_id": "pk-hfad-1_kesi",
-      "duration_ms": 1667,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -7159,7 +7159,7 @@
       "words_ur": ["کیسے"],
       "definition": null,
       "clip_id": "pk-hfad-1_kesy",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -7172,7 +7172,7 @@
       "words_ur": ["خالہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_khalh",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -7185,7 +7185,7 @@
       "words_ur": ["خالو"],
       "definition": null,
       "clip_id": "pk-hfad-1_khalu",
-      "duration_ms": 1867,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -7198,7 +7198,7 @@
       "words_ur": ["خیبر پختونخوا", "خیبرپختونخوا", "خیبر پختونخواہ", "خیبرپختونخواہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_khyber-pakhtunkhwa",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -7211,7 +7211,7 @@
       "words_ur": ["کریں"],
       "definition": null,
       "clip_id": "pk-hfad-1_krein",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -7224,7 +7224,7 @@
       "words_ur": ["کرو"],
       "definition": null,
       "clip_id": "pk-hfad-1_kro",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -7237,7 +7237,7 @@
       "words_ur": ["کرتے"],
       "definition": null,
       "clip_id": "pk-hfad-1_krty(do)",
-      "duration_ms": 2267,
+      "duration_ms": 2560,
       "status": "draft"
     },
     {
@@ -7250,7 +7250,7 @@
       "words_ur": ["کروں"],
       "definition": null,
       "clip_id": "pk-hfad-1_krun",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -7263,7 +7263,7 @@
       "words_ur": ["کرے", "کریے", "کیجیے"],
       "definition": null,
       "clip_id": "pk-hfad-1_kry",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -7276,7 +7276,7 @@
       "words_ur": ["کویت", "کویتی"],
       "definition": null,
       "clip_id": "pk-hfad-1_kuwait",
-      "duration_ms": 1867,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -7289,7 +7289,7 @@
       "words_ur": ["مزدور", "مزدوری"],
       "definition": null,
       "clip_id": "pk-hfad-1_laborer",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -7302,7 +7302,7 @@
       "words_ur": ["لاہور"],
       "definition": null,
       "clip_id": "pk-hfad-1_lahore",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -7315,7 +7315,7 @@
       "words_ur": ["قانون", "قانونی"],
       "definition": null,
       "clip_id": "pk-hfad-1_law",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -7328,7 +7328,7 @@
       "words_ur": ["وکیل", "وکالت", "ایڈووکیٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_lawyer",
-      "duration_ms": 1267,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -7341,7 +7341,7 @@
       "words_ur": ["سست", "سُست", "سستی", "سُستی", "کاہل", "کاہلی"],
       "definition": null,
       "clip_id": "pk-hfad-1_lazy",
-      "duration_ms": 1867,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -7354,7 +7354,7 @@
       "words_ur": ["لیموں", "لیمن", "نیبو"],
       "definition": null,
       "clip_id": "pk-hfad-1_lemon",
-      "duration_ms": 1333,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -7367,7 +7367,7 @@
       "words_ur": ["دال"],
       "definition": null,
       "clip_id": "pk-hfad-1_lentil",
-      "duration_ms": 2133,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -7393,7 +7393,7 @@
       "words_ur": ["لائبریری", "کتب خانہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_library",
-      "duration_ms": 2533,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -7406,7 +7406,7 @@
       "words_ur": ["چونا پتھر", "چونے کا پتھر"],
       "definition": null,
       "clip_id": "pk-hfad-1_limestone",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -7419,7 +7419,7 @@
       "words_ur": ["شیر", "شیرنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_lion",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -7432,7 +7432,7 @@
       "words_ur": ["ادھار", "قرض", "قرضہ", "قرضے"],
       "definition": null,
       "clip_id": "pk-hfad-1_loan",
-      "duration_ms": 2000,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -7445,7 +7445,7 @@
       "words_ur": ["سوموار", "پیر"],
       "definition": null,
       "clip_id": "pk-hfad-1_m(double-handed-letter)",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -7458,7 +7458,7 @@
       "words_ur": ["مغرب"],
       "definition": null,
       "clip_id": "pk-hfad-1_maghrib",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -7471,7 +7471,7 @@
       "words_ur": ["ماموں"],
       "definition": null,
       "clip_id": "pk-hfad-1_mamon",
-      "duration_ms": 1867,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -7484,7 +7484,7 @@
       "words_ur": ["آم", "مینگو"],
       "definition": null,
       "clip_id": "pk-hfad-1_mango",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -7497,7 +7497,7 @@
       "words_ur": ["مارچ"],
       "definition": null,
       "clip_id": "pk-hfad-1_march(month)",
-      "duration_ms": 1733,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -7510,7 +7510,7 @@
       "words_ur": ["بازار", "مارکیٹ", "منڈی", "بازاری"],
       "definition": null,
       "clip_id": "pk-hfad-1_market",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -7523,7 +7523,7 @@
       "words_ur": ["مذکر"],
       "definition": null,
       "clip_id": "pk-hfad-1_masculine",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -7549,7 +7549,7 @@
       "words_ur": ["مجھے", "مجھ"],
       "definition": null,
       "clip_id": "pk-hfad-1_me",
-      "duration_ms": 800,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -7575,7 +7575,7 @@
       "words_ur": ["خربوزہ", "خربوزے"],
       "definition": null,
       "clip_id": "pk-hfad-1_melon",
-      "duration_ms": 3200,
+      "duration_ms": 3240,
       "status": "draft"
     },
     {
@@ -7588,7 +7588,7 @@
       "words_ur": ["میرا"],
       "definition": null,
       "clip_id": "pk-hfad-1_mera",
-      "duration_ms": 1667,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -7627,7 +7627,7 @@
       "words_ur": ["میرے"],
       "definition": null,
       "clip_id": "pk-hfad-1_mery",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -7640,7 +7640,7 @@
       "words_ur": ["سکیل", "اسکیل", "پیمانہ", "پیمانے", "میٹر راڈ"],
       "definition": null,
       "clip_id": "pk-hfad-1_meter-rod",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -7653,7 +7653,7 @@
       "words_ur": ["درمیان", "درمیانی", "درمیانہ", "بیچ"],
       "definition": null,
       "clip_id": "pk-hfad-1_middle",
-      "duration_ms": 2067,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -7666,7 +7666,7 @@
       "words_ur": ["مینار پاکستان", "مینارِ پاکستان"],
       "definition": null,
       "clip_id": "pk-hfad-1_minar-e-pakistan",
-      "duration_ms": 1533,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -7679,7 +7679,7 @@
       "words_ur": ["کنجوس", "کنجوسی"],
       "definition": null,
       "clip_id": "pk-hfad-1_miser",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -7692,7 +7692,7 @@
       "words_ur": ["ممانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_mmani",
-      "duration_ms": 1800,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -7718,7 +7718,7 @@
       "words_ur": ["بندر", "بندریا"],
       "definition": null,
       "clip_id": "pk-hfad-1_monkey",
-      "duration_ms": 1200,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -7731,7 +7731,7 @@
       "words_ur": ["توحید"],
       "definition": null,
       "clip_id": "pk-hfad-1_monotheism",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -7744,7 +7744,7 @@
       "words_ur": ["چاند", "قمری"],
       "definition": null,
       "clip_id": "pk-hfad-1_moon",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -7757,7 +7757,7 @@
       "words_ur": ["مسجد"],
       "definition": null,
       "clip_id": "pk-hfad-1_mosque",
-      "duration_ms": 1733,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -7770,7 +7770,7 @@
       "words_ur": ["موٹرسائیکل", "موٹر سائیکل", "موٹربائیک", "موٹر بائیک"],
       "definition": null,
       "clip_id": "pk-hfad-1_motorcycle",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -7783,7 +7783,7 @@
       "words_ur": ["پہاڑ", "پہاڑی", "پہاڑوں", "کوہ", "کوہِ"],
       "definition": null,
       "clip_id": "pk-hfad-1_mountain",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -7796,7 +7796,7 @@
       "words_ur": ["فلم", "فلمی", "مووی"],
       "definition": null,
       "clip_id": "pk-hfad-1_movie",
-      "duration_ms": 1933,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -7809,7 +7809,7 @@
       "words_ur": ["ملتان", "ملتانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_multan",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -7822,7 +7822,7 @@
       "words_ur": ["مری"],
       "definition": null,
       "clip_id": "pk-hfad-1_murree",
-      "duration_ms": 1467,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -7835,7 +7835,7 @@
       "words_ur": ["عجائب گھر", "میوزیم", "تاریخی مقامات"],
       "definition": null,
       "clip_id": "pk-hfad-1_museum",
-      "duration_ms": 2133,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -7861,7 +7861,7 @@
       "words_ur": ["نومبر"],
       "definition": null,
       "clip_id": "pk-hfad-1_n(double-handed-letter)",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -7874,7 +7874,7 @@
       "words_ur": ["نان"],
       "definition": null,
       "clip_id": "pk-hfad-1_naan",
-      "duration_ms": 2200,
+      "duration_ms": 2240,
       "status": "draft"
     },
     {
@@ -7887,7 +7887,7 @@
       "words_ur": ["نواب"],
       "definition": null,
       "clip_id": "pk-hfad-1_nawab",
-      "duration_ms": 1267,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -7900,7 +7900,7 @@
       "words_ur": ["نزدیک", "نزدیکی", "قریب", "قریبی", "پاس"],
       "definition": null,
       "clip_id": "pk-hfad-1_near",
-      "duration_ms": 1000,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -7913,7 +7913,7 @@
       "words_ur": ["ہمسایہ", "ہمسائے", "ہمسائی", "پڑوس", "پڑوسی", "پڑوسن"],
       "definition": null,
       "clip_id": "pk-hfad-1_neighbors",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -7926,7 +7926,7 @@
       "words_ur": ["اخبار"],
       "definition": null,
       "clip_id": "pk-hfad-1_newspaper",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -7939,7 +7939,7 @@
       "words_ur": ["اگلا", "اگلی", "اگلے", "آگے", "سامنے"],
       "definition": null,
       "clip_id": "pk-hfad-1_next",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -7952,7 +7952,7 @@
       "words_ur": ["بکواس"],
       "definition": null,
       "clip_id": "pk-hfad-1_nonsense",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -7965,7 +7965,7 @@
       "words_ur": ["نوڈلز"],
       "definition": null,
       "clip_id": "pk-hfad-1_noodles",
-      "duration_ms": 2267,
+      "duration_ms": 2320,
       "status": "draft"
     },
     {
@@ -7978,7 +7978,7 @@
       "words_ur": ["کاپی", "نوٹ بک"],
       "definition": null,
       "clip_id": "pk-hfad-1_notebook",
-      "duration_ms": 1667,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -7991,7 +7991,7 @@
       "words_ur": ["نے"],
       "definition": null,
       "clip_id": "pk-hfad-1_ny",
-      "duration_ms": 1467,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -8004,7 +8004,7 @@
       "words_ur": ["اکتوبر"],
       "definition": null,
       "clip_id": "pk-hfad-1_o(single-handed-letter)",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -8017,7 +8017,7 @@
       "words_ur": ["اطاعت", "فرمانبرداری"],
       "definition": null,
       "clip_id": "pk-hfad-1_obedience",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -8030,7 +8030,7 @@
       "words_ur": ["کی"],
       "definition": null,
       "clip_id": "pk-hfad-1_of(ki)",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -8043,7 +8043,7 @@
       "words_ur": ["کے"],
       "definition": null,
       "clip_id": "pk-hfad-1_of(ky)",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -8056,7 +8056,7 @@
       "words_ur": ["بھنڈی"],
       "definition": null,
       "clip_id": "pk-hfad-1_okra",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -8069,7 +8069,7 @@
       "words_ur": ["بوڑھا", "بوڑھا آدمی", "بوڑھے آدمی", "بوڑھا مرد", "بزرگ آدمی", "بزرگ مرد"],
       "definition": null,
       "clip_id": "pk-hfad-1_old-man",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -8082,7 +8082,7 @@
       "words_ur": ["بوڑھی", "بوڑھی عورت", "بزرگ عورت"],
       "definition": null,
       "clip_id": "pk-hfad-1_old-woman",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -8095,7 +8095,7 @@
       "words_ur": ["پیاز"],
       "definition": null,
       "clip_id": "pk-hfad-1_onion",
-      "duration_ms": 2267,
+      "duration_ms": 2280,
       "status": "draft"
     },
     {
@@ -8108,7 +8108,7 @@
       "words_ur": ["نارنجی", "اورینج"],
       "definition": null,
       "clip_id": "pk-hfad-1_orange(color)",
-      "duration_ms": 667,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -8121,7 +8121,7 @@
       "words_ur": ["مالٹا", "مالٹے", "کینو"],
       "definition": null,
       "clip_id": "pk-hfad-1_orange(fruit)",
-      "duration_ms": 2067,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -8134,7 +8134,7 @@
       "words_ur": ["الو", "الّو", "اُلّو", "اُلو"],
       "definition": null,
       "clip_id": "pk-hfad-1_owl",
-      "duration_ms": 1800,
+      "duration_ms": 2040,
       "status": "draft"
     },
     {
@@ -8147,7 +8147,7 @@
       "words_ur": ["مالک", "مالکن"],
       "definition": null,
       "clip_id": "pk-hfad-1_owner",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -8160,7 +8160,7 @@
       "words_ur": ["مطالعہ پاکستان", "پاکستان اسٹڈیز"],
       "definition": null,
       "clip_id": "pk-hfad-1_pakistan-studies",
-      "duration_ms": 1467,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -8173,7 +8173,7 @@
       "words_ur": ["طوطا", "طوطی", "طوطے"],
       "definition": null,
       "clip_id": "pk-hfad-1_parrot",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -8186,7 +8186,7 @@
       "words_ur": ["پاس"],
       "definition": null,
       "clip_id": "pk-hfad-1_pass(succeed)",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -8199,7 +8199,7 @@
       "words_ur": ["دادا"],
       "definition": null,
       "clip_id": "pk-hfad-1_paternal-grandfather",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -8212,7 +8212,7 @@
       "words_ur": ["دادی"],
       "definition": null,
       "clip_id": "pk-hfad-1_paternal-grandmother",
-      "duration_ms": 1933,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -8225,7 +8225,7 @@
       "words_ur": ["مریض"],
       "definition": null,
       "clip_id": "pk-hfad-1_patient(sick)",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -8238,7 +8238,7 @@
       "words_ur": ["مور", "مورنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_peacock",
-      "duration_ms": 2533,
+      "duration_ms": 2560,
       "status": "draft"
     },
     {
@@ -8264,7 +8264,7 @@
       "words_ur": ["پینسل", "پنسل"],
       "definition": null,
       "clip_id": "pk-hfad-1_pencil",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -8277,7 +8277,7 @@
       "words_ur": ["پشاور", "پشاوری"],
       "definition": null,
       "clip_id": "pk-hfad-1_peshawar",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -8290,7 +8290,7 @@
       "words_ur": ["تصویر", "فوٹو", "فوٹوگراف", "امیج"],
       "definition": null,
       "clip_id": "pk-hfad-1_photo",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -8303,7 +8303,7 @@
       "words_ur": ["پھوپھا"],
       "definition": null,
       "clip_id": "pk-hfad-1_phupha",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -8316,7 +8316,7 @@
       "words_ur": ["پھوپھی", "پھوپھو"],
       "definition": null,
       "clip_id": "pk-hfad-1_phuphi",
-      "duration_ms": 1400,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -8342,7 +8342,7 @@
       "words_ur": ["انناس", "پائن ایپل"],
       "definition": null,
       "clip_id": "pk-hfad-1_pineapple",
-      "duration_ms": 3000,
+      "duration_ms": 3040,
       "status": "draft"
     },
     {
@@ -8355,7 +8355,7 @@
       "words_ur": ["گلابی"],
       "definition": null,
       "clip_id": "pk-hfad-1_pink",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -8368,7 +8368,7 @@
       "words_ur": ["جگہ", "مقام", "علاقہ", "علاقے", "گاہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_place",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -8381,7 +8381,7 @@
       "words_ur": ["پودے", "پودوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_plants",
-      "duration_ms": 1667,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -8394,7 +8394,7 @@
       "words_ur": ["خوشگوار"],
       "definition": null,
       "clip_id": "pk-hfad-1_pleasant",
-      "duration_ms": 2467,
+      "duration_ms": 2480,
       "status": "draft"
     },
     {
@@ -8407,7 +8407,7 @@
       "words_ur": ["جمع"],
       "definition": null,
       "clip_id": "pk-hfad-1_plural",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -8433,7 +8433,7 @@
       "words_ur": ["سپاہی", "پولیس اہلکار", "پولیس افسر"],
       "definition": null,
       "clip_id": "pk-hfad-1_police-officer",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -8446,7 +8446,7 @@
       "words_ur": ["انار"],
       "definition": null,
       "clip_id": "pk-hfad-1_pomegranate",
-      "duration_ms": 2467,
+      "duration_ms": 2600,
       "status": "draft"
     },
     {
@@ -8459,7 +8459,7 @@
       "words_ur": ["آبادی"],
       "definition": null,
       "clip_id": "pk-hfad-1_population",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -8472,7 +8472,7 @@
       "words_ur": ["پوسٹ آفس", "ڈاکخانہ", "ڈاکخانے", "ڈاک خانہ", "ڈاک خانے", "ڈاک گھر"],
       "definition": null,
       "clip_id": "pk-hfad-1_post-office",
-      "duration_ms": 1333,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -8485,7 +8485,7 @@
       "words_ur": ["آلو"],
       "definition": null,
       "clip_id": "pk-hfad-1_potato",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -8498,7 +8498,7 @@
       "words_ur": ["غریب", "غربت", "غربا", "غریب غربا"],
       "definition": null,
       "clip_id": "pk-hfad-1_poverty",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -8524,7 +8524,7 @@
       "words_ur": ["وزیراعظم", "وزیرِاعظم", "وزیر اعظم"],
       "definition": null,
       "clip_id": "pk-hfad-1_prime-minister",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -8537,7 +8537,7 @@
       "words_ur": ["پرنسپل"],
       "definition": null,
       "clip_id": "pk-hfad-1_principal",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -8550,7 +8550,7 @@
       "words_ur": ["اصول", "اُصول"],
       "definition": null,
       "clip_id": "pk-hfad-1_principle",
-      "duration_ms": 1400,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -8563,7 +8563,7 @@
       "words_ur": ["جلوس", "پریڈ"],
       "definition": null,
       "clip_id": "pk-hfad-1_procession",
-      "duration_ms": 3133,
+      "duration_ms": 3160,
       "status": "draft"
     },
     {
@@ -8576,7 +8576,7 @@
       "words_ur": ["پروگرام"],
       "definition": null,
       "clip_id": "pk-hfad-1_program",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -8602,7 +8602,7 @@
       "words_ur": ["پیغمبر"],
       "definition": null,
       "clip_id": "pk-hfad-1_prophet",
-      "duration_ms": 2933,
+      "duration_ms": 2920,
       "status": "draft"
     },
     {
@@ -8615,7 +8615,7 @@
       "words_ur": ["فخر"],
       "definition": null,
       "clip_id": "pk-hfad-1_proud",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -8628,7 +8628,7 @@
       "words_ur": ["صوبہ", "صوبے", "صوبائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_province",
-      "duration_ms": 867,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -8641,7 +8641,7 @@
       "words_ur": ["وقت کی پابندی", "وقت کی پابند", "وقت کا پابند", "وقت کے پابند"],
       "definition": null,
       "clip_id": "pk-hfad-1_punctuality",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -8654,7 +8654,7 @@
       "words_ur": ["سزا", "سزائے"],
       "definition": null,
       "clip_id": "pk-hfad-1_punish",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -8667,7 +8667,7 @@
       "words_ur": ["پنجاب"],
       "definition": null,
       "clip_id": "pk-hfad-1_punjab",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -8680,7 +8680,7 @@
       "words_ur": ["جامنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_purple",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -8693,7 +8693,7 @@
       "words_ur": ["مقصد", "نیت", "ارادہ", "اِرادہ", "غرض"],
       "definition": null,
       "clip_id": "pk-hfad-1_purpose",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -8717,7 +8717,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_quaid-e-azam",
-      "duration_ms": 1667,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -8730,7 +8730,7 @@
       "words_ur": ["قرآن", "القرآن", "قرآن مجید", "قرآن پاک", "قرآن کریم", "قرآنی"],
       "definition": null,
       "clip_id": "pk-hfad-1_quran",
-      "duration_ms": 2733,
+      "duration_ms": 2840,
       "status": "draft"
     },
     {
@@ -8743,7 +8743,7 @@
       "words_ur": ["مولی"],
       "definition": null,
       "clip_id": "pk-hfad-1_radish",
-      "duration_ms": 2067,
+      "duration_ms": 2160,
       "status": "draft"
     },
     {
@@ -8789,7 +8789,7 @@
       "words_ur": ["قوس قزح", "دھنک"],
       "definition": null,
       "clip_id": "pk-hfad-1_rainbow",
-      "duration_ms": 2067,
+      "duration_ms": 2080,
       "status": "draft"
     },
     {
@@ -8802,7 +8802,7 @@
       "words_ur": ["چوہا", "چوہیا", "چوہے"],
       "definition": null,
       "clip_id": "pk-hfad-1_rat",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -8815,7 +8815,7 @@
       "words_ur": ["راولپنڈی"],
       "definition": null,
       "clip_id": "pk-hfad-1_rawalpindi",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -8828,7 +8828,7 @@
       "words_ur": ["بغاوت", "سرکشی", "باغی"],
       "definition": null,
       "clip_id": "pk-hfad-1_rebellion",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -8841,7 +8841,7 @@
       "words_ur": ["صلح"],
       "definition": null,
       "clip_id": "pk-hfad-1_reconcile",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -8854,7 +8854,7 @@
       "words_ur": ["لال", "سرخ", "سُرخ"],
       "definition": null,
       "clip_id": "pk-hfad-1_red",
-      "duration_ms": 867,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -8867,7 +8867,7 @@
       "words_ur": ["لال مرچ", "سرخ مرچ"],
       "definition": null,
       "clip_id": "pk-hfad-1_red-chilli",
-      "duration_ms": 2667,
+      "duration_ms": 2640,
       "status": "draft"
     },
     {
@@ -8880,7 +8880,7 @@
       "words_ur": ["رشتہ دار", "ناتے دار", "رشتے دار", "رشتےدار"],
       "definition": null,
       "clip_id": "pk-hfad-1_relative(family)",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -8893,7 +8893,7 @@
       "words_ur": ["آرام", "آرام دہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_relax",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -8906,7 +8906,7 @@
       "words_ur": ["عزت", "ادب", "احترام"],
       "definition": null,
       "clip_id": "pk-hfad-1_respect",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -8919,7 +8919,7 @@
       "words_ur": ["ذمہ دار", "ذمہ داری"],
       "definition": null,
       "clip_id": "pk-hfad-1_responsible",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -8945,7 +8945,7 @@
       "words_ur": ["رزلٹ", "نتیجہ", "نتیجے"],
       "definition": null,
       "clip_id": "pk-hfad-1_result",
-      "duration_ms": 2333,
+      "duration_ms": 2400,
       "status": "draft"
     },
     {
@@ -8958,7 +8958,7 @@
       "words_ur": ["ثواب"],
       "definition": null,
       "clip_id": "pk-hfad-1_reward(spiritual)",
-      "duration_ms": 1200,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -8971,7 +8971,7 @@
       "words_ur": ["رہا"],
       "definition": null,
       "clip_id": "pk-hfad-1_rha(-ing-auxiliary-verb)",
-      "duration_ms": 1733,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -8984,7 +8984,7 @@
       "words_ur": ["رہی"],
       "definition": null,
       "clip_id": "pk-hfad-1_rhi(-ing-auxiliary-verb)",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -8997,7 +8997,7 @@
       "words_ur": ["رہیں"],
       "definition": null,
       "clip_id": "pk-hfad-1_rhin(-ing-auxiliary-verb)",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -9010,7 +9010,7 @@
       "words_ur": ["رہو"],
       "definition": null,
       "clip_id": "pk-hfad-1_rho(-ing-auxiliary-verb)",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -9023,7 +9023,7 @@
       "words_ur": ["رہے"],
       "definition": null,
       "clip_id": "pk-hfad-1_rhy(-ing-auxiliary-verb)",
-      "duration_ms": 1400,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -9036,7 +9036,7 @@
       "words_ur": ["رکشہ", "رکشا", "رکشے", "چنگ چی", "چنگچی"],
       "definition": null,
       "clip_id": "pk-hfad-1_rickshaw",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -9049,7 +9049,7 @@
       "words_ur": ["حق"],
       "definition": null,
       "clip_id": "pk-hfad-1_right(entitlement)",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -9062,7 +9062,7 @@
       "words_ur": ["ابھی"],
       "definition": null,
       "clip_id": "pk-hfad-1_right-now",
-      "duration_ms": 867,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -9075,7 +9075,7 @@
       "words_ur": ["دریا", "دریائے", "دریائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_river",
-      "duration_ms": 1600,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -9088,7 +9088,7 @@
       "words_ur": ["روٹی", "چپاتی"],
       "definition": null,
       "clip_id": "pk-hfad-1_roti",
-      "duration_ms": 1267,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -9101,7 +9101,7 @@
       "words_ur": ["افواہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_rumor",
-      "duration_ms": 1267,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -9114,7 +9114,7 @@
       "words_ur": ["ستمبر"],
       "definition": null,
       "clip_id": "pk-hfad-1_s(double-handed-letter)",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -9127,7 +9127,7 @@
       "words_ur": ["ساہیوال"],
       "definition": null,
       "clip_id": "pk-hfad-1_sahiwal",
-      "duration_ms": 1667,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -9140,7 +9140,7 @@
       "words_ur": ["نماز"],
       "definition": null,
       "clip_id": "pk-hfad-1_salat",
-      "duration_ms": 1933,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -9153,7 +9153,7 @@
       "words_ur": ["نمک", "نمکین"],
       "definition": null,
       "clip_id": "pk-hfad-1_salt",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -9166,7 +9166,7 @@
       "words_ur": ["سموسہ", "سموسے"],
       "definition": null,
       "clip_id": "pk-hfad-1_samosa",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -9179,7 +9179,7 @@
       "words_ur": ["سرگودھا"],
       "definition": null,
       "clip_id": "pk-hfad-1_sargodha",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -9205,7 +9205,7 @@
       "words_ur": ["ہفتہ", "ہفتے"],
       "definition": null,
       "clip_id": "pk-hfad-1_saturday",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -9218,7 +9218,7 @@
       "words_ur": ["سعودی عرب", "سعودی"],
       "definition": null,
       "clip_id": "pk-hfad-1_saudi-arabia",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -9231,7 +9231,7 @@
       "words_ur": ["دوپٹہ", "اسکارف", "سکارف"],
       "definition": null,
       "clip_id": "pk-hfad-1_scarf",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -9244,7 +9244,7 @@
       "words_ur": ["اسکول کینٹین", "سکول کینٹین", "اسکول کیفےٹیریا", "سکول کیفےٹیریا"],
       "definition": null,
       "clip_id": "pk-hfad-1_school-canteen",
-      "duration_ms": 2267,
+      "duration_ms": 2320,
       "status": "draft"
     },
     {
@@ -9257,7 +9257,7 @@
       "words_ur": ["سمندر", "سمندری", "بحری", "بحر", "بحرِ"],
       "definition": null,
       "clip_id": "pk-hfad-1_sea",
-      "duration_ms": 1667,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -9283,7 +9283,7 @@
       "words_ur": ["سیکنڈ", "سیکنڈوں", "لمحہ", "لمحے"],
       "definition": null,
       "clip_id": "pk-hfad-1_second(unit-of-time)",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -9296,7 +9296,7 @@
       "words_ur": ["چوکیدار", "سیکورٹی گارڈ"],
       "definition": null,
       "clip_id": "pk-hfad-1_security-guard",
-      "duration_ms": 1800,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -9309,7 +9309,7 @@
       "words_ur": ["خودغرض", "خود غرض", "خودغرضی", "خود غرضی"],
       "definition": null,
       "clip_id": "pk-hfad-1_selfishness",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -9322,7 +9322,7 @@
       "words_ur": ["نوکر", "نوکرانی", "خادم", "خادمہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_servant",
-      "duration_ms": 1267,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -9335,7 +9335,7 @@
       "words_ur": ["سایہ", "سائے", "چھاؤں"],
       "definition": null,
       "clip_id": "pk-hfad-1_shadow",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -9348,7 +9348,7 @@
       "words_ur": ["شرم", "شرمیلا", "شرمیلی", "شرمیلے"],
       "definition": null,
       "clip_id": "pk-hfad-1_shame",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -9374,7 +9374,7 @@
       "words_ur": ["شیخوپورہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_sheikhupura",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -9387,7 +9387,7 @@
       "words_ur": ["بحری جہاز", "سمندری جہاز"],
       "definition": null,
       "clip_id": "pk-hfad-1_ship(boat)",
-      "duration_ms": 1733,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {
@@ -9400,7 +9400,7 @@
       "words_ur": ["شرٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_shirt",
-      "duration_ms": 1800,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -9439,7 +9439,7 @@
       "words_ur": ["گناہ", "گُناہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_sin",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -9452,7 +9452,7 @@
       "words_ur": ["سندھ"],
       "definition": null,
       "clip_id": "pk-hfad-1_sindh",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -9465,7 +9465,7 @@
       "words_ur": ["واحد"],
       "definition": null,
       "clip_id": "pk-hfad-1_singular",
-      "duration_ms": 1867,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -9478,7 +9478,7 @@
       "words_ur": ["بھانجی"],
       "definition": null,
       "clip_id": "pk-hfad-1_sisters-daughter",
-      "duration_ms": 2267,
+      "duration_ms": 2240,
       "status": "draft"
     },
     {
@@ -9504,7 +9504,7 @@
       "words_ur": ["آسمان", "آسماں", "آسمانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_sky",
-      "duration_ms": 1933,
+      "duration_ms": 2200,
       "status": "draft"
     },
     {
@@ -9517,7 +9517,7 @@
       "words_ur": ["جوتا", "جوتی", "جوتے", "چپل", "سینڈل"],
       "definition": null,
       "clip_id": "pk-hfad-1_slippers",
-      "duration_ms": 933,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -9543,7 +9543,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_snatch",
-      "duration_ms": 1067,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -9556,7 +9556,7 @@
       "words_ur": ["معاشرہ", "سماج", "سماجی", "معاشرے", "معاشرتی"],
       "definition": null,
       "clip_id": "pk-hfad-1_society",
-      "duration_ms": 3733,
+      "duration_ms": 3760,
       "status": "draft"
     },
     {
@@ -9569,7 +9569,7 @@
       "words_ur": ["فوجی"],
       "definition": null,
       "clip_id": "pk-hfad-1_solider",
-      "duration_ms": 933,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -9582,7 +9582,7 @@
       "words_ur": ["سوپ"],
       "definition": null,
       "clip_id": "pk-hfad-1_soup",
-      "duration_ms": 1267,
+      "duration_ms": 1480,
       "status": "draft"
     },
     {
@@ -9608,7 +9608,7 @@
       "words_ur": ["تماشا", "تماشہ", "تماشے"],
       "definition": null,
       "clip_id": "pk-hfad-1_spectacle",
-      "duration_ms": 2133,
+      "duration_ms": 2200,
       "status": "draft"
     },
     {
@@ -9621,7 +9621,7 @@
       "words_ur": ["پالک"],
       "definition": null,
       "clip_id": "pk-hfad-1_spinach",
-      "duration_ms": 2333,
+      "duration_ms": 2480,
       "status": "draft"
     },
     {
@@ -9660,7 +9660,7 @@
       "words_ur": ["بہار"],
       "definition": null,
       "clip_id": "pk-hfad-1_spring(season)",
-      "duration_ms": 933,
+      "duration_ms": 960,
       "status": "draft"
     },
     {
@@ -9673,7 +9673,7 @@
       "words_ur": ["چشمہ", "چشمے"],
       "definition": null,
       "clip_id": "pk-hfad-1_spring(water-basin)",
-      "duration_ms": 3267,
+      "duration_ms": 3280,
       "status": "draft"
     },
     {
@@ -9686,7 +9686,7 @@
       "words_ur": ["جاسوس", "جاسوسی"],
       "definition": null,
       "clip_id": "pk-hfad-1_spy",
-      "duration_ms": 1667,
+      "duration_ms": 1640,
       "status": "draft"
     },
     {
@@ -9699,7 +9699,7 @@
       "words_ur": ["اسٹیڈیم", "سٹیڈیم"],
       "definition": null,
       "clip_id": "pk-hfad-1_stadium",
-      "duration_ms": 867,
+      "duration_ms": 1000,
       "status": "draft"
     },
     {
@@ -9712,7 +9712,7 @@
       "words_ur": ["سٹاف روم", "اسٹاف روم"],
       "definition": null,
       "clip_id": "pk-hfad-1_staffroom",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -9725,7 +9725,7 @@
       "words_ur": ["اسٹیپلر", "سٹیپلر", "سٹپلر"],
       "definition": null,
       "clip_id": "pk-hfad-1_stapler",
-      "duration_ms": 800,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -9738,7 +9738,7 @@
       "words_ur": ["ستارے", "تارے"],
       "definition": null,
       "clip_id": "pk-hfad-1_stars",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -9751,7 +9751,7 @@
       "words_ur": ["آندھی", "طوفان", "طوفانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_storm",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -9790,7 +9790,7 @@
       "words_ur": ["گلیاں", "گلی", "گلیوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_streets",
-      "duration_ms": 1133,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -9803,7 +9803,7 @@
       "words_ur": ["سیر", "چہل قدمی", "ٹہلنے"],
       "definition": null,
       "clip_id": "pk-hfad-1_stroll",
-      "duration_ms": 1800,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -9816,7 +9816,7 @@
       "words_ur": ["ضد", "ضِد", "ضدی"],
       "definition": null,
       "clip_id": "pk-hfad-1_stubbornness",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -9829,7 +9829,7 @@
       "words_ur": ["اچانک"],
       "definition": null,
       "clip_id": "pk-hfad-1_sudden",
-      "duration_ms": 1133,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -9855,7 +9855,7 @@
       "words_ur": ["گنا", "گنے"],
       "definition": null,
       "clip_id": "pk-hfad-1_sugarcane",
-      "duration_ms": 1333,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -9868,7 +9868,7 @@
       "words_ur": ["مشورہ", "مشورے", "تجویز", "نصیحت"],
       "definition": null,
       "clip_id": "pk-hfad-1_suggestion",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -9881,7 +9881,7 @@
       "words_ur": ["سورج", "شمسی"],
       "definition": null,
       "clip_id": "pk-hfad-1_sun",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -9894,7 +9894,7 @@
       "words_ur": ["اتوار", "اِتوار"],
       "definition": null,
       "clip_id": "pk-hfad-1_sunday",
-      "duration_ms": 1600,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -9907,7 +9907,7 @@
       "words_ur": ["مٹھائی"],
       "definition": null,
       "clip_id": "pk-hfad-1_sweets",
-      "duration_ms": 2533,
+      "duration_ms": 2600,
       "status": "draft"
     },
     {
@@ -9920,7 +9920,7 @@
       "words_ur": ["نظام", "نظامِ"],
       "definition": null,
       "clip_id": "pk-hfad-1_system",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -9933,7 +9933,7 @@
       "words_ur": ["منگل"],
       "definition": null,
       "clip_id": "pk-hfad-1_t(double-handed-letter)",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -9946,7 +9946,7 @@
       "words_ur": ["ٹیکس"],
       "definition": null,
       "clip_id": "pk-hfad-1_tax",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -9959,7 +9959,7 @@
       "words_ur": ["تھا"],
       "definition": null,
       "clip_id": "pk-hfad-1_tha",
-      "duration_ms": 1400,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -9972,7 +9972,7 @@
       "words_ur": ["تھی"],
       "definition": null,
       "clip_id": "pk-hfad-1_thi",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -9985,7 +9985,7 @@
       "words_ur": ["چور", "چوری"],
       "definition": null,
       "clip_id": "pk-hfad-1_thief",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -9998,7 +9998,7 @@
       "words_ur": ["پیاس", "پیاسا", "پیاسی", "پیاسے"],
       "definition": null,
       "clip_id": "pk-hfad-1_thirst",
-      "duration_ms": 1667,
+      "duration_ms": 1680,
       "status": "draft"
     },
     {
@@ -10011,7 +10011,7 @@
       "words_ur": ["جمعرات"],
       "definition": null,
       "clip_id": "pk-hfad-1_thursday",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -10024,7 +10024,7 @@
       "words_ur": ["تھے"],
       "definition": null,
       "clip_id": "pk-hfad-1_thy",
-      "duration_ms": 1267,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -10037,7 +10037,7 @@
       "words_ur": ["شیڈول", "ٹائم ٹیبل"],
       "definition": null,
       "clip_id": "pk-hfad-1_timetable",
-      "duration_ms": 1933,
+      "duration_ms": 2000,
       "status": "draft"
     },
     {
@@ -10050,7 +10050,7 @@
       "words_ur": ["تم", "تجھ", "تُم", "تو", "تُو"],
       "definition": null,
       "clip_id": "pk-hfad-1_tm",
-      "duration_ms": 667,
+      "duration_ms": 680,
       "status": "draft"
     },
     {
@@ -10063,7 +10063,7 @@
       "words_ur": ["تمہارا", "تیرا"],
       "definition": null,
       "clip_id": "pk-hfad-1_tmhara",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -10076,7 +10076,7 @@
       "words_ur": ["تمہاری", "تیری"],
       "definition": null,
       "clip_id": "pk-hfad-1_tmhari",
-      "duration_ms": 1333,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -10089,7 +10089,7 @@
       "words_ur": ["تمہارے", "تیرے"],
       "definition": null,
       "clip_id": "pk-hfad-1_tmhary",
-      "duration_ms": 1267,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -10102,7 +10102,7 @@
       "words_ur": ["تمہیں"],
       "definition": null,
       "clip_id": "pk-hfad-1_tmhein",
-      "duration_ms": 1333,
+      "duration_ms": 1360,
       "status": "draft"
     },
     {
@@ -10115,7 +10115,7 @@
       "words_ur": ["کو"],
       "definition": null,
       "clip_id": "pk-hfad-1_to",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -10128,7 +10128,7 @@
       "words_ur": ["ٹافی"],
       "definition": null,
       "clip_id": "pk-hfad-1_toffee",
-      "duration_ms": 1067,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -10154,7 +10154,7 @@
       "words_ur": ["مزار", "مقبرہ", "مقبرے"],
       "definition": null,
       "clip_id": "pk-hfad-1_tomb",
-      "duration_ms": 2133,
+      "duration_ms": 2240,
       "status": "draft"
     },
     {
@@ -10167,7 +10167,7 @@
       "words_ur": ["آلات", "اوزار", "اوزاروں"],
       "definition": null,
       "clip_id": "pk-hfad-1_tools",
-      "duration_ms": 1867,
+      "duration_ms": 1840,
       "status": "draft"
     },
     {
@@ -10180,7 +10180,7 @@
       "words_ur": ["کچھوا", "کچھوے"],
       "definition": null,
       "clip_id": "pk-hfad-1_tortoise",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -10193,7 +10193,7 @@
       "words_ur": ["ٹریکٹر"],
       "definition": null,
       "clip_id": "pk-hfad-1_tractor",
-      "duration_ms": 1867,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -10206,7 +10206,7 @@
       "words_ur": ["ٹرین", "ریل گاری"],
       "definition": null,
       "clip_id": "pk-hfad-1_train(vehicle)",
-      "duration_ms": 1533,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -10247,7 +10247,7 @@
       ],
       "definition": null,
       "clip_id": "pk-hfad-1_transform",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -10260,7 +10260,7 @@
       "words_ur": ["درخت", "پیڑ", "شجر"],
       "definition": null,
       "clip_id": "pk-hfad-1_tree",
-      "duration_ms": 1467,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -10286,7 +10286,7 @@
       "words_ur": ["سچ", "سچا", "سچی", "سچے", "سچائی", "صداقت"],
       "definition": null,
       "clip_id": "pk-hfad-1_true",
-      "duration_ms": 867,
+      "duration_ms": 880,
       "status": "draft"
     },
     {
@@ -10299,7 +10299,7 @@
       "words_ur": ["ترکی", "تُرکی"],
       "definition": null,
       "clip_id": "pk-hfad-1_turkey(country)",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -10312,7 +10312,7 @@
       "words_ur": ["ٹی وی", "ٹیلی ویژن", "ٹیلیویژن"],
       "definition": null,
       "clip_id": "pk-hfad-1_tv",
-      "duration_ms": 1733,
+      "duration_ms": 1760,
       "status": "draft"
     },
     {
@@ -10325,7 +10325,7 @@
       "words_ur": ["یونیفارم", "وردی"],
       "definition": null,
       "clip_id": "pk-hfad-1_uniform(costume)",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -10351,7 +10351,7 @@
       "words_ur": ["فارغ"],
       "definition": null,
       "clip_id": "pk-hfad-1_unoccupied",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -10364,7 +10364,7 @@
       "words_ur": ["تک"],
       "definition": null,
       "clip_id": "pk-hfad-1_until",
-      "duration_ms": 1267,
+      "duration_ms": 1400,
       "status": "draft"
     },
     {
@@ -10377,7 +10377,7 @@
       "words_ur": ["جھوٹ", "جھوٹا", "جھوٹی", "جھوٹے"],
       "definition": null,
       "clip_id": "pk-hfad-1_untruth",
-      "duration_ms": 1133,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -10390,7 +10390,7 @@
       "words_ur": ["بے حال", "بےحال", "بدحال", "خستہ حال"],
       "definition": null,
       "clip_id": "pk-hfad-1_unwell",
-      "duration_ms": 867,
+      "duration_ms": 840,
       "status": "draft"
     },
     {
@@ -10403,7 +10403,7 @@
       "words_ur": ["پریشان", "پریشانی"],
       "definition": null,
       "clip_id": "pk-hfad-1_upset",
-      "duration_ms": 1200,
+      "duration_ms": 1240,
       "status": "draft"
     },
     {
@@ -10416,7 +10416,7 @@
       "words_ur": ["اردو", "اُردو"],
       "definition": null,
       "clip_id": "pk-hfad-1_urdu",
-      "duration_ms": 1133,
+      "duration_ms": 1120,
       "status": "draft"
     },
     {
@@ -10429,7 +10429,7 @@
       "words_ur": ["ہمیں"],
       "definition": null,
       "clip_id": "pk-hfad-1_us(we)",
-      "duration_ms": 1533,
+      "duration_ms": 1520,
       "status": "draft"
     },
     {
@@ -10442,7 +10442,7 @@
       "words_ur": ["دو"],
       "definition": null,
       "clip_id": "pk-hfad-1_v(single-handed-letter)",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -10455,7 +10455,7 @@
       "words_ur": ["وین"],
       "definition": null,
       "clip_id": "pk-hfad-1_van",
-      "duration_ms": 1467,
+      "duration_ms": 1560,
       "status": "draft"
     },
     {
@@ -10468,7 +10468,7 @@
       "words_ur": ["مختلف", "مختلف اقسام", "مختلف قسم"],
       "definition": null,
       "clip_id": "pk-hfad-1_various",
-      "duration_ms": 1000,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -10481,7 +10481,7 @@
       "words_ur": ["سبزی", "سبزیاں", "سبزیوں"],
       "definition": null,
       "clip_id": "pk-hfad-1_vegetables",
-      "duration_ms": 2133,
+      "duration_ms": 2120,
       "status": "draft"
     },
     {
@@ -10494,7 +10494,7 @@
       "words_ur": ["آیت"],
       "definition": null,
       "clip_id": "pk-hfad-1_verse(quran)",
-      "duration_ms": 2333,
+      "duration_ms": 2400,
       "status": "draft"
     },
     {
@@ -10507,7 +10507,7 @@
       "words_ur": ["گاؤں", "دیہات", "دیہاتی", "دیہی"],
       "definition": null,
       "clip_id": "pk-hfad-1_village",
-      "duration_ms": 933,
+      "duration_ms": 1040,
       "status": "draft"
     },
     {
@@ -10520,7 +10520,7 @@
       "words_ur": ["آتش فشاں"],
       "definition": null,
       "clip_id": "pk-hfad-1_volcano",
-      "duration_ms": 1667,
+      "duration_ms": 1720,
       "status": "draft"
     },
     {
@@ -10533,7 +10533,7 @@
       "words_ur": ["بدھ"],
       "definition": null,
       "clip_id": "pk-hfad-1_w(double-handed-letter)",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -10546,7 +10546,7 @@
       "words_ur": ["تین"],
       "definition": null,
       "clip_id": "pk-hfad-1_w(single-handed-letter)",
-      "duration_ms": 1533,
+      "duration_ms": 1600,
       "status": "draft"
     },
     {
@@ -10559,7 +10559,7 @@
       "words_ur": ["واش روم", "غسل خانہ", "باتھ روم", "بیت الخلاء", "ٹوائلٹ"],
       "definition": null,
       "clip_id": "pk-hfad-1_washroom",
-      "duration_ms": 1933,
+      "duration_ms": 1960,
       "status": "draft"
     },
     {
@@ -10572,7 +10572,7 @@
       "words_ur": ["تربوز"],
       "definition": null,
       "clip_id": "pk-hfad-1_watermelon",
-      "duration_ms": 1733,
+      "duration_ms": 1800,
       "status": "draft"
     },
     {
@@ -10585,7 +10585,7 @@
       "words_ur": ["کمزور", "کمزوری"],
       "definition": null,
       "clip_id": "pk-hfad-1_weak",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -10598,7 +10598,7 @@
       "words_ur": ["دولت", "امیر", "مالدار", "مال دار", "دولت مند", "دولتمند"],
       "definition": null,
       "clip_id": "pk-hfad-1_wealth",
-      "duration_ms": 1133,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -10611,7 +10611,7 @@
       "words_ur": ["موسم", "موسمی"],
       "definition": null,
       "clip_id": "pk-hfad-1_weather",
-      "duration_ms": 1067,
+      "duration_ms": 1160,
       "status": "draft"
     },
     {
@@ -10624,7 +10624,7 @@
       "words_ur": ["شادی", "بیاہ"],
       "definition": null,
       "clip_id": "pk-hfad-1_wedding",
-      "duration_ms": 1467,
+      "duration_ms": 1440,
       "status": "draft"
     },
     {
@@ -10637,7 +10637,7 @@
       "words_ur": ["سفید", "گورا", "گوری", "گورے"],
       "definition": null,
       "clip_id": "pk-hfad-1_white",
-      "duration_ms": 933,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -10650,7 +10650,7 @@
       "words_ur": ["کس", "کسی", "کسے", "کِس", "کِسی", "کِسے"],
       "definition": null,
       "clip_id": "pk-hfad-1_whom",
-      "duration_ms": 1800,
+      "duration_ms": 1880,
       "status": "draft"
     },
     {
@@ -10676,7 +10676,7 @@
       "words_ur": ["ورزش"],
       "definition": null,
       "clip_id": "pk-hfad-1_workout",
-      "duration_ms": 2067,
+      "duration_ms": 2080,
       "status": "draft"
     },
     {
@@ -10689,7 +10689,7 @@
       "words_ur": ["کام چور", "کام چوری"],
       "definition": null,
       "clip_id": "pk-hfad-1_workshy",
-      "duration_ms": 1267,
+      "duration_ms": 1280,
       "status": "draft"
     },
     {
@@ -10715,7 +10715,7 @@
       "words_ur": ["فکر", "فکر مند", "فکرمند"],
       "definition": null,
       "clip_id": "pk-hfad-1_worry",
-      "duration_ms": 1133,
+      "duration_ms": 1200,
       "status": "draft"
     },
     {
@@ -10728,7 +10728,7 @@
       "words_ur": ["غلط", "غلطی"],
       "definition": null,
       "clip_id": "pk-hfad-1_wrong",
-      "duration_ms": 1333,
+      "duration_ms": 1320,
       "status": "draft"
     },
     {
@@ -10741,7 +10741,7 @@
       "words_ur": ["پیلا", "پیلی", "پیلے", "زرد"],
       "definition": null,
       "clip_id": "pk-hfad-1_yellow",
-      "duration_ms": 1000,
+      "duration_ms": 1080,
       "status": "draft"
     },
     {
@@ -10754,7 +10754,7 @@
       "words_ur": ["دہی"],
       "definition": null,
       "clip_id": "pk-hfad-1_yogurt",
-      "duration_ms": 867,
+      "duration_ms": 920,
       "status": "draft"
     },
     {
@@ -10780,7 +10780,7 @@
       "words_ur": ["چڑیا گھر"],
       "definition": null,
       "clip_id": "pk-hfad-1_zoo",
-      "duration_ms": 2467,
+      "duration_ms": 2520,
       "status": "draft"
     },
     {
@@ -10793,7 +10793,7 @@
       "words_ur": ["ظہر"],
       "definition": null,
       "clip_id": "pk-hfad-1_zuhr",
-      "duration_ms": 1800,
+      "duration_ms": 1920,
       "status": "draft"
     },
     {

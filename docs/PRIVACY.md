@@ -12,6 +12,9 @@
 Face/hand landmarks and voice are treated as biometric data: never used for identification, no face-recognition features, sign recognition runs in the browser and sends neither video nor landmarks.
 
 - Signs a user teaches are stored in that browser only, until the user exports them.
+- Recordings made on "Record signs" stay in that browser until the person recording downloads them. They hold body and hand
+  positions, a code, age group, region and signing hand; never a name, and video only with separate consent. "Finish and
+  clear this device" deletes them. People can later ask for deletion by their code.
 - Corrections are sent only when the user turns on "Send my corrections", and contain the two words, nothing else.
 - MediaPipe's usage metrics are blocked by the Content-Security-Policy (ADR-0021).
 - Speech input uses the browser's own speech recognition, which may send audio to the browser's maker. The home page says so.

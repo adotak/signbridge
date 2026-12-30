@@ -3,11 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SignScript, Token } from "@signbridge/sign-core";
-import { LiveRegion, Toggle } from "@signbridge/ui";
+import { LiveRegion } from "@signbridge/ui";
 import { applyOwnSigns, translateLocally, type SignLang } from "@/lib/signData";
 import { readOwnSigns } from "@/lib/ownSigns";
 import { canListen, listen, type TextLang } from "@/lib/speech";
-import { isSpelled, SignStage, SKINS, tokenText, type AvatarLook, type Skin } from "./SignStage";
+import { AvatarOptions } from "./AvatarOptions";
+import { isSpelled, SignStage, tokenText } from "./SignStage";
 import { Chip, Icon, Panel, PillButton, Segmented } from "./controls";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -51,7 +52,6 @@ export function TextToSign({ lang, compact = false }: { lang: SignLang; compact?
   const [playId, setPlayId] = useState(0);
   const [active, setActive] = useState<number | null>(null);
   const [slow, setSlow] = useState(false);
-  const [look, setLook] = useState<AvatarLook>({ skin: "medium", highlightHands: false });
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const stopRef = useRef<(() => void) | null>(null);
@@ -218,7 +218,6 @@ export function TextToSign({ lang, compact = false }: { lang: SignLang; compact?
             script={playing}
             playId={playId}
             speed={slow ? 0.6 : 1}
-            look={look}
             onToken={setActive}
           >
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -240,27 +239,7 @@ export function TextToSign({ lang, compact = false }: { lang: SignLang; compact?
                   {t("avatarOptions")}
                 </summary>
                 <div className="absolute end-0 z-10 mt-1 flex w-72 flex-col gap-4 rounded-2xl border border-[var(--sb-border)] bg-[var(--sb-surface)] p-4 shadow-xl">
-                  <Toggle
-                    label={t("highlightHands")}
-                    checked={look.highlightHands}
-                    onChange={(v) => setLook((l) => ({ ...l, highlightHands: v }))}
-                  />
-                  <fieldset>
-                    <legend className="mb-2 font-semibold">{t("skinTone")}</legend>
-                    <div className="flex gap-2">
-                      {(Object.keys(SKINS) as Skin[]).map((k) => (
-                        <button
-                          key={k}
-                          type="button"
-                          aria-label={s(`skins.${k}`)}
-                          aria-pressed={look.skin === k}
-                          onClick={() => setLook((l) => ({ ...l, skin: k }))}
-                          style={{ backgroundColor: SKINS[k] }}
-                          className={`h-11 w-11 rounded-full border-4 ${look.skin === k ? "border-[var(--sb-accent)]" : "border-[var(--sb-surface)]"}`}
-                        />
-                      ))}
-                    </div>
-                  </fieldset>
+                  <AvatarOptions />
                 </div>
               </details>
             </div>

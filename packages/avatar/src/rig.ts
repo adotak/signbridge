@@ -51,9 +51,14 @@ export const PROPORTIONS = {
   upperChest: 0.12,
   neck: 0.13,
   head: 0.12,
-  shoulderOffset: 0.17,
-  upperArm: 0.28,
-  lowerArm: 0.25,
+  // Shared by every avatar: recorded signs are fitted to these (see data/avatar/build_human.py).
+  shoulderOffset: 0.1872,
+  upperArm: 0.2529,
+  lowerArm: 0.2655,
+  /** Eyes above the line between the shoulder joints. */
+  eyesAbove: 0.242,
+  /** Middle knuckle from the wrist of a flat left hand, plus some finger: the hand's middle. */
+  knuckles: [0.1125, 0, 0.009] as const,
   palm: 0.088,
   /** Knuckle position relative to the wrist (forward, thumb side) and the three segment lengths. */
   fingers: {

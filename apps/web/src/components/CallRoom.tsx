@@ -11,7 +11,10 @@ import {
 } from "@signbridge/sign-core";
 import type { AvatarRenderer } from "@signbridge/avatar";
 import { Button, LiveRegion, Select, Slider, Toggle } from "@signbridge/ui";
+import { modelUrl, SKINS, useAvatarLook } from "@/lib/avatarLook";
 import { loadLibrary } from "@/lib/signData";
+import { speak } from "@/lib/speech";
+import { SignToText } from "./SignToText";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -72,6 +75,7 @@ export function CallRoom() {
   >([]);
   const [utteranceText, setUtteranceText] = useState("");
   const [deafReplyText, setDeafReplyText] = useState("");
+  const [cameraOpen, setCameraOpen] = useState(false);
   const [micListening, setMicListening] = useState(false);
   const [audioVolume, setAudioVolume] = useState(70);
   const [speed, setSpeed] = useState(1.0);
@@ -80,6 +84,8 @@ export function CallRoom() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Avatar & live timeline
+  const look = useAvatarLook();
+  const person = look?.person;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<AvatarRenderer | null>(null);
@@ -106,9 +112,10 @@ export function CallRoom() {
     }
   }, []);
 
+  const inCall = connState !== "idle";
   // Mount avatar renderer when in call
   useEffect(() => {
-    if (connState === "idle") return;
+    if (!inCall) return;
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
@@ -125,7 +132,11 @@ export function CallRoom() {
       const r = createAvatarRenderer(canvasRef.current, {
         pose: "neutral",
         background: "#f4f1e8",
+        modelUrl: modelUrl(person ?? "simple"),
       });
+      if (look) {
+        r.setAppearance({ skinTone: SKINS[look.skin], highlightHands: look.highlightHands });
+      }
       rendererRef.current = r;
       loadLibrary(signLang)
         .then((library) => !disposed && r.setLibrary(library))
@@ -141,7 +152,9 @@ export function CallRoom() {
       rendererRef.current?.dispose();
       rendererRef.current = null;
     };
-  }, [connState]);
+    // The avatar is set up once per call; choices made elsewhere apply to the next one.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inCall]);
 
   // Animate avatar along the live timeline using performance.now()/1000
   useEffect(() => {
@@ -281,14 +294,8 @@ export function CallRoom() {
                 text: u.text,
               },
             ]);
-            if (
-              u.speak_tts &&
-              role === "hearing" &&
-              typeof window !== "undefined" &&
-              "speechSynthesis" in window
-            ) {
-              const utter = new SpeechSynthesisUtterance(u.text);
-              window.speechSynthesis.speak(utter);
+            if (u.speak_tts && role === "hearing") {
+              speak(u.text, /[\u0600-\u06ff]/.test(u.text) ? "ur" : "en");
             }
           } else if (msg.type === "error") {
             setErrorMsg(String(msg.detail ?? "Call error"));
@@ -406,17 +413,21 @@ export function CallRoom() {
     if (isFinal) setUtteranceText("");
   };
 
-  const sendDeafReply = () => {
-    const clean = deafReplyText.trim();
+  const sendSigned = (text: string, gloss: string) => {
+    const clean = text.trim();
     if (!clean || !wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) return;
     wsRef.current.send(
       JSON.stringify({
         type: "sign_message",
         text: clean,
-        gloss: clean.toUpperCase(),
+        gloss,
         speak_tts: true,
       }),
     );
+  };
+
+  const sendDeafReply = () => {
+    sendSigned(deafReplyText, deafReplyText.trim().toUpperCase());
     setDeafReplyText("");
   };
 
@@ -708,8 +719,23 @@ export function CallRoom() {
             />
             <Button type="submit">{t("sendDeafReply")}</Button>
           </div>
+          <div>
+            <Button
+              variant="secondary"
+              pressed={cameraOpen}
+              onClick={() => setCameraOpen((v) => !v)}
+            >
+              {cameraOpen ? t("closeCamera") : t("openCamera")}
+            </Button>
+          </div>
         </form>
       </div>
+
+      {cameraOpen ? (
+        <section aria-label={t("openCamera")} data-testid="call-camera">
+          <SignToText lang={signLang} compact onSend={sendSigned} />
+        </section>
+      ) : null}
 
       {/* Transcript History */}
       <section

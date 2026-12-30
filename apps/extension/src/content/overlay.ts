@@ -66,6 +66,9 @@ export function createShadowOverlay(
         pose: "neutral",
         background: "#f4f1e8",
         appearance: { highlightHands: settings.highlightHands },
+        ...(typeof chrome !== "undefined" && chrome.runtime?.getURL
+          ? { modelUrl: chrome.runtime.getURL("avatars/bilal.glb") }
+          : {}),
       });
       renderer = r;
       r.resize(260, 210);

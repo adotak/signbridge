@@ -113,9 +113,7 @@
       "sm": "Small",
       "md": "Medium",
       "lg": "Large"
-    },
-    "skinTone": "Skin tone",
-    "highlightHands": "Highlight hands"
+    }
   },
   "call": {
     "title": "Live call with sign avatar & captions",
@@ -167,7 +165,9 @@
     "sendDeafReply": "Reply",
     "transcriptTitle": "Live call transcript",
     "noTurnsYet": "No utterances yet.",
-    "joinedAnnouncement": "Joined the call room."
+    "joinedAnnouncement": "Joined the call room.",
+    "openCamera": "Sign to the camera",
+    "closeCamera": "Close the camera"
   },
   "counter": {
     "title": "Face to face",
@@ -209,8 +209,6 @@
     "replay": "Replay",
     "slow": "Slow",
     "avatarOptions": "Avatar",
-    "highlightHands": "Outline the hands",
-    "skinTone": "Skin tone",
     "signOrder": "Signs in order",
     "playWord": "Play this word",
     "spelledNote": "{count, plural, one {# word has} other {# words have}} no recorded sign yet. The avatar spells it out (dashed outline).",
@@ -232,7 +230,15 @@
       "tan": "Tan",
       "brown": "Brown",
       "dark": "Dark"
-    }
+    },
+    "signer": "Who signs",
+    "people": {
+      "bilal": "Bilal",
+      "ayesha": "Ayesha",
+      "simple": "Simple figure"
+    },
+    "skinTone": "Skin tone",
+    "highlightHands": "Outline the hands"
   },
   "camera": {
     "picture": "Your camera",
@@ -267,7 +273,9 @@
     "shareNote": "Only the wrong word and the right word are sent.",
     "noVoice": "This device has no voice for that language, so show the text instead.",
     "noSigns": "There are no recorded signs for this sign language yet. Add your own under Teach a sign.",
-    "dataFailed": "The sign data didn't load. Check your connection and reload the page."
+    "dataFailed": "The sign data didn't load. Check your connection and reload the page.",
+    "asSigned": "As signed:",
+    "send": "Send to the call"
   },
   "dictionary": {
     "title": "Sign dictionary",
@@ -325,6 +333,68 @@
     "export": "Export",
     "import": "Import",
     "imported": "{count, plural, one {# sign} other {# signs}} added.",
-    "importFailed": "That file isn't a SignBridge export."
+    "importFailed": "That file isn't a SignBridge export.",
+    "collectLink": "Help SignBridge learn: record signs"
+  },
+  "collect": {
+    "title": "Record signs",
+    "intro": "For signers who want to help SignBridge learn from more people. Everything stays on this device until you download it.",
+    "loading": "Loading…",
+    "noStorage": "This browser can't store recordings. Leave private mode or use another browser.",
+    "aboutTitle": "Before you start",
+    "about": {
+      "task": "You sign about {words} words, {takes} times each. It takes about an hour. Take breaks whenever you want.",
+      "saved": "The positions of your hands, arms, shoulders and head are saved as numbers. Video is saved only if you tick it.",
+      "device": "Nothing is uploaded. The recordings stay in this browser until the person recording downloads them.",
+      "use": "They are used to train and test SignBridge and to show your signs on its avatar. The avatar does not have your face.",
+      "rights": "You can stop at any time, and ask for your recordings to be deleted later by giving your code."
+    },
+    "paperForm": "Sign the paper consent form as well. It has your name and the contact for questions; this page never asks for your name.",
+    "agreeTitle": "Tick what you agree to",
+    "agree": {
+      "adult": "I am 18 or older, and this was explained to me in a language I understand, including sign language if I wanted it.",
+      "positions": "You may record and store the positions of my hands and body.",
+      "video": "You may also record and store video of me.",
+      "sharePositions": "You may share the positions, without my name, as open data for other researchers.",
+      "shareVideo": "You may share the video as open data. People may recognise me."
+    },
+    "code": "Code from the form",
+    "badCode": "Use a code like P01, not a name.",
+    "needConsent": "The first two boxes are needed to record. If you don't agree, that's fine: nothing has been saved.",
+    "age": "Age group",
+    "region": "Region",
+    "regions": {
+      "kp": "Khyber Pakhtunkhwa",
+      "punjab": "Punjab",
+      "sindh": "Sindh",
+      "balochistan": "Balochistan",
+      "islamabad": "Islamabad",
+      "gb": "Gilgit-Baltistan",
+      "ajk": "Azad Kashmir",
+      "other": "Somewhere else"
+    },
+    "hand": "Signing hand",
+    "right": "Right",
+    "left": "Left",
+    "begin": "Start recording",
+    "wordOf": "Word {at} of {total}",
+    "takes": "{count} of {total} recorded",
+    "recording": "Sign now",
+    "record": "Record this word",
+    "stop": "Stop",
+    "pause": "Pause",
+    "redo": "Delete last one",
+    "skip": "Skip word",
+    "noHands": "Your hands weren't seen clearly, so that one wasn't kept. Check the light and that your hands are in the picture.",
+    "tip": "Start with your hands down. After the countdown, make the sign your usual way and lower your hands. The next one starts by itself.",
+    "words": "Words",
+    "progress": "{done} of {total} words finished, {takes} recordings",
+    "done": "finished",
+    "download": "Download recordings",
+    "finish": "Finish and clear this device",
+    "finishAsk": "Delete all {count} recordings of {code} from this browser? Download them first if you need them. This can't be undone.",
+    "finishYes": "Delete them",
+    "finishNo": "Keep them",
+    "storedHere": "The recordings are only in this browser. Clearing its data deletes them."
   }
 }

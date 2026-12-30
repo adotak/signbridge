@@ -16,8 +16,9 @@ out/
 *.tsbuildinfo
 coverage/
 
-# copied from data/signs and node_modules by apps/web/scripts/sync-assets.mjs
+# copied from data/ and node_modules by apps/web/scripts/sync-assets.mjs
 apps/web/public/signs/
+apps/web/public/avatars/
 apps/web/public/mediapipe/
 apps/web/public/models/
 
@@ -28,6 +29,9 @@ apps/web/public/models/
 
 # data / models (DVC-managed, never commit raw media)
 ml/datasets/raw/
+# recordings of people, made on /collect
+signbridge-*.zip
+P[0-9]*.zip
 *.onnx
 *.tflite
 *.mp4

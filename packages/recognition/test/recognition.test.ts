@@ -110,8 +110,8 @@ describe("signsToText", () => {
   const l = (letter: string) => ({ en: letter, ur: letter, letter });
 
   it("joins words, spelled letters and questions", () => {
-    expect(signsToText([w("me"), w("doctor"), w("need")], "en")).toBe("I doctor need.");
-    expect(signsToText([l("A"), l("L"), l("I"), w("where")], "en")).toBe("Where Ali?");
+    expect(signsToText([w("me"), w("doctor"), w("need")], "en")).toBe("I need a doctor.");
+    expect(signsToText([l("A"), l("L"), l("I"), w("where")], "en")).toBe("Where is Ali?");
     expect(signsToText([w("you"), w("name"), w("what")], "en")).toBe("What is your name?");
     expect(signsToText([l("A"), l("L"), l("I"), WORD_BREAK, l("K")], "en")).toBe("Ali K.");
     expect(signsToText([], "en")).toBe("");
@@ -119,6 +119,53 @@ describe("signsToText", () => {
 
   it("writes Urdu in Urdu order", () => {
     const signs = [w("you", "آپ"), w("of", "کا"), w("name", "نام"), w("what", "کیا")];
-    expect(signsToText(signs, "ur")).toBe("آپ کا نام کیا؟");
+    expect(signsToText(signs, "ur")).toBe("آپ کا نام کیا ہے؟");
   });
+
+  const en = (signs: string) =>
+    signsToText(
+      signs.split(", ").map((x) => w(x)),
+      "en",
+    );
+  it.each([
+    ["i, need, medicine", "I need medicine."],
+    ["i, hospital, go, will", "I will go to the hospital."],
+    ["i, house, go, ing", "I am going home."],
+    ["mine, mother, ill", "My mother is ill."],
+    ["i, mother, ill", "My mother is ill."],
+    ["i, mother, help", "I help mother."],
+    ["i, ill, no", "I am not ill."],
+    ["i, happiness", "I am happy."],
+    ["i, student", "I am a student."],
+    ["you, how", "How are you?"],
+    ["hospital, where", "Where is the hospital?"],
+    ["you, why, angry", "Why are you angry?"],
+    ["you, where, go, ing", "Where are you going?"],
+    ["you, what, want", "What do you want?"],
+    ["help, me", "Help me."],
+    ["you, me, help", "You help me."],
+    ["i, you, book, give, will, tomorrow", "I will give you a book tomorrow."],
+    ["i, today, busy", "I am busy today."],
+    ["house, where, is", "Where is the house?"],
+  ])("makes a sentence of %s", (signs, text) => expect(en(signs)).toBe(text));
+
+  it("keeps the signed order when the pattern is unclear", () => {
+    expect(en("mango, camel, thief, moon, tax, law")).toBe("Mango camel thief moon tax law.");
+    expect(en("constructor, toString")).toBe("Constructor toString.");
+    expect(en("i, doctor, was, help")).toBe("I doctor was help.");
+  });
+
+  const ur = (signs: string) =>
+    signsToText(
+      signs.split(" ").map((x) => w("", x)),
+      "ur",
+    );
+  it.each([
+    ["میں ڈاکٹر ضرورت", "مجھے ڈاکٹر کی ضرورت ہے۔"],
+    ["میں بیمار", "میں بیمار ہوں۔"],
+    ["میں ماں بیمار", "میری ماں بیمار ہے۔"],
+    ["میں بیمار نہیں", "میں بیمار نہیں ہوں۔"],
+    ["ہسپتال کہاں", "ہسپتال کہاں ہے؟"],
+    ["آپ نام کیا", "آپ کا نام کیا ہے؟"],
+  ])("closes the Urdu sentence %s", (signs, text) => expect(ur(signs)).toBe(text));
 });

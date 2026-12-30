@@ -79,3 +79,15 @@
 4. Test **Counter** tab: two-way split screen with `expo-speech` TTS.
 5. Test **Emergency** tab: switch between `EN` / `UR` / `PS`, tap **Call an ambulance**, test **Speak** and **Share (WhatsApp)**.
 6. In the web app, open http://localhost:3000/en/ar to test the WebXR `immersive-ar` check and HUD fallback.
+
+---
+
+# Demo script — realistic signers and recording
+
+1. http://localhost:3000/en → type "I need a doctor. My mother is ill" → **Sign it**. Open **Avatar** to switch between Bilal,
+   Ayesha and the simple figure, and to change skin tone.
+2. **Sign to text and speech** → sign two or three known words with a pause after each → a sentence appears, with the signs
+   below it.
+3. **Live call** → join → **Sign to the camera** → **Send to the call**: the other side reads and hears the sentence.
+4. **Teach a sign → Help SignBridge learn: record signs** → go through consent → record one word → **Download recordings** →
+   `node ml/train/train.mjs signbridge-P01.zip`.

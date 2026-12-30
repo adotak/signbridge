@@ -4,6 +4,13 @@ import { NextIntlClientProvider } from "next-intl";
 import en from "../messages/en.json";
 import { CallRoom } from "../src/components/CallRoom";
 
+// The camera translator has its own tests; here only what it hands to the call matters.
+vi.mock("../src/components/SignToText", () => ({
+  SignToText: ({ onSend }: { onSend: (text: string, signs: string) => void }) => (
+    <button onClick={() => onSend("I need a doctor.", "i need doctor")}>signed</button>
+  ),
+}));
+
 class MockWebSocket {
   static OPEN = 1;
   static instances: MockWebSocket[] = [];
@@ -146,6 +153,24 @@ describe("CallRoom (Phase 3)", () => {
     });
 
     expect(screen.getByTestId("speaker-caption").textContent).toBe("Are you ready?");
+  });
+
+  it("sends what was signed to the camera, as a sentence and as signs", async () => {
+    setup();
+    fireEvent.click(screen.getByRole("switch", { name: /I consent/ }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Join call" }));
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    expect(screen.queryByTestId("call-camera")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Sign to the camera" }));
+    fireEvent.click(screen.getByRole("button", { name: "signed" }));
+    expect(MockWebSocket.instances[0]!.sent.map((m) => JSON.parse(m))).toContainEqual({
+      type: "sign_message",
+      text: "I need a doctor.",
+      gloss: "i need doctor",
+      speak_tts: true,
+    });
   });
 
   it("really stops the microphone, on Stop and on leaving", async () => {

@@ -6,17 +6,23 @@ Two-way accessibility platform bridging **spoken/written language ⇄ sign langu
 
 ## What it does
 
-- **Text or speech → sign.** English, Urdu or Roman Urdu in; an avatar performs 775 signs recorded from a real Pakistan
-  Sign Language signer. Words without a recording are spelled, never made up.
+- **Text or speech → sign.** English, Urdu or Roman Urdu in; a realistic 3D signer (man or woman, drawn with at least 720
+  lines) performs 775 signs recorded from real Pakistan Sign Language signers, at the recordings' own 25 frames per second,
+  with their head turns, body turns and facial movement. Words without a recording are spelled, never made up.
 - **Sign → text and speech.** The camera compares your signing with those recordings, on your device. It asks when it
-  isn't sure, and learns from your corrections.
+  isn't sure, learns from your corrections, and turns the signs into a sentence ("i doctor need" → "I need a doctor.").
 - **Dictionary** of every recorded sign, searchable in English and Urdu.
 - **Teach a sign** that is missing, and it works in both directions.
-- Face-to-face mode, live calls, signed video captions, and a browser extension. Interface in English, Urdu and Pashto.
+- **Record signs:** a consent-first page for collecting recordings from more signers, and a script that learns from them.
+- **Install it on a phone.** Open the site in the phone's browser and choose "Add to Home screen"; what you have used once
+  also works without internet.
+- Face-to-face mode, live calls where you can sign to the camera, signed video captions, and a browser extension. Interface in English, Urdu and Pashto.
 
-**How well does it read signs?** On signs cut from real sentences by the same signer, the right word came first 50% of
+**How well does it read signs?** On signs cut from real sentences by the same signers, the right word came first 50% of
 the time and was in the top five 69% of the time (n = 26). It has not been measured on other people yet. See
 [EVAL](docs/EVAL.md) and the [honest list of gaps](docs/STUBS.md).
+
+The 3D signers are made from [MakeHuman](https://github.com/makehumancommunity/makehuman)'s CC0 data; they are not real people.
 
 Sign recordings: [sign-language-translator](https://github.com/sign-language-translator/sign-language-datasets), CC BY 4.0,
 signed at the Hamza Foundation Academy for the Deaf, Lahore.
@@ -86,6 +92,15 @@ are verified using the project's JWKS endpoint.
 
 The camera models are downloaded from Google on first use. For offline use run
 `pnpm --filter @signbridge/web assets --models` once.
+
+## How to teach it from more signers
+
+1. Print the consent form, then open **Teach a sign → Help SignBridge learn: record signs** with the signer (`/collect`).
+   Each person signs 50 words five times. Everything stays in that browser until you download the `.zip`.
+2. `node ml/train/train.mjs P01.zip P02.zip --out signs.json` prints how well signs are read for each person when
+   SignBridge has learned only from the *others*, and writes a file for **Teach a sign → Import**.
+
+Keep the `.zip` files private: they hold recordings of people. Never commit them.
 
 ## How to swap a model
 
